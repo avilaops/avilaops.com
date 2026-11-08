@@ -1,21 +1,142 @@
 ---
-import { products as catalog } from '../../data/site';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { railApplications } from '../../data/site';
 import { icons } from './icons';
-const products = catalog.map((p) => ({ ...p, icon: icons[p.icon] }));
+const applications = railApplications.map((application) => ({
+  ...application,
+  Icon: icons[application.icon],
+}));
 ---
 
-<div class="product-rail">
-  <div class="container">
-    <p>UMA EMPRESA. POSSIBILIDADES CONECTADAS.</p>
-    <div class="rail-items">
-      {products.map((p) => (
-        <a href={p.href}>
-          <p.icon size={23} strokeWidth={1.6} />
-          <span>
-            <strong>{p.name}</strong>
-          </span>
-        </a>
-      ))}
+<product-carousel class="product-rail product-carousel">
+  <section
+    class="container"
+    aria-label="Aplicações e integrações"
+    aria-roledescription="carrossel"
+  >
+    <div class="rail-heading">
+      <p>UMA EMPRESA. POSSIBILIDADES CONECTADAS.</p>
+      <div class="rail-controls" hidden>
+        <button
+          type="button"
+          data-previous
+          aria-label="Aplicações anteriores"
+          aria-controls="applications-track"
+          disabled
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          type="button"
+          data-next
+          aria-label="Próximas aplicações"
+          aria-controls="applications-track"
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
     </div>
-  </div>
-</div>
+    <div
+      class="rail-viewport"
+      id="applications-track"
+      role="group"
+      tabindex="0"
+      aria-label="Lista de aplicações, use as setas para navegar"
+    >
+      <ul class="rail-items">
+        {applications.map((application) => (
+          <li>
+            <a href={application.href}>
+              {application.image ? (
+                <img
+                  src={application.image}
+                  alt=""
+                  width="46"
+                  height="19"
+                  loading="lazy"
+                />
+              ) : (
+                <application.Icon
+                  size={23}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+              )}
+              <strong>{application.name}</strong>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</product-carousel>
+
+<script>
+  class ProductCarousel extends HTMLElement {
+    private controller?: AbortController;
+    private observer?: ResizeObserver;
+    connectedCallback() {
+      if (this.controller) return;
+      const track = this.querySelector<HTMLElement>('.rail-viewport');
+      const previous = this.querySelector<HTMLButtonElement>('[data-previous]');
+      const next = this.querySelector<HTMLButtonElement>('[data-next]');
+      const controls = this.querySelector<HTMLElement>('.rail-controls');
+      if (!track || !previous || !next || !controls) return;
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      const update = () => {
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled =
+          track.scrollWidth - track.clientWidth - track.scrollLeft <= 1;
+      };
+      const scroll = (left: number) =>
+        track.scrollTo({
+          left,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+            .matches
+            ? 'auto'
+            : 'smooth',
+        });
+      previous.addEventListener(
+        'click',
+        () => scroll(track.scrollLeft - track.clientWidth),
+        { signal },
+      );
+      next.addEventListener(
+        'click',
+        () => scroll(track.scrollLeft + track.clientWidth),
+        { signal },
+      );
+      track.addEventListener('scroll', update, { passive: true, signal });
+      track.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.target !== track) return;
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key))
+            return;
+          event.preventDefault();
+          if (event.key === 'Home') scroll(0);
+          else if (event.key === 'End') scroll(track.scrollWidth);
+          else
+            scroll(
+              track.scrollLeft +
+                (event.key === 'ArrowRight' ? 1 : -1) * track.clientWidth,
+            );
+        },
+        { signal },
+      );
+      this.observer = new ResizeObserver(update);
+      this.observer.observe(track);
+      controls.hidden = false;
+      this.dataset.ready = 'true';
+      update();
+    }
+    disconnectedCallback() {
+      this.controller?.abort();
+      this.controller = undefined;
+      this.observer?.disconnect();
+    }
+  }
+  if (!customElements.get('product-carousel'))
+    customElements.define('product-carousel', ProductCarousel);
+</script>

@@ -57,6 +57,28 @@ export const products = [
   },
 ] as const;
 
+export const railApplications = [
+  ...products.map(({ name, href, icon }) => ({ name, href, icon, image: '' })),
+  {
+    name: 'EngOps',
+    href: 'https://engops.avilaops.com/',
+    icon: 'HardHat',
+    image: '',
+  },
+  {
+    name: 'ArxisBIM',
+    href: 'https://app.arxisbim.com.br/',
+    icon: 'Layers3',
+    image: '',
+  },
+  {
+    name: 'n8n',
+    href: 'https://n8n.avilaops.com/',
+    icon: 'Workflow',
+    image: '/brand/n8n.svg',
+  },
+] as const;
+
 export const primaryLinks = [
   { label: 'Soluções', href: '/servicos/' },
   { label: 'Segmentos', href: '/segmentos/' },

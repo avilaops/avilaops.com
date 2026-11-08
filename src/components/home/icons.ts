@@ -9,6 +9,8 @@ import {
   Code2,
   Truck,
   Sparkles,
+  HardHat,
+  Layers3,
 } from 'lucide-react';
 export const icons = {
   Globe2,
@@ -21,4 +23,6 @@ export const icons = {
   Code2,
   Truck,
   Sparkles,
+  HardHat,
+  Layers3,
 };

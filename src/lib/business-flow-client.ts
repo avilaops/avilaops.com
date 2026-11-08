@@ -219,7 +219,10 @@ export function mountBusinessFlows() {
         }
         if (version !== ticket) return;
         graph.innerHTML = baseSvg;
-        decorateFlowGrid(graph.querySelector('svg')!, flow, next);
+        const svg = graph.querySelector('svg')!;
+        decorateFlowGrid(svg, flow, next);
+        // Sample the new SVG timeline before a paused state freezes its particles.
+        svg.setCurrentTime(0.001);
         fallback.hidden = true;
         readable.hidden = false;
         inspector.hidden = false;

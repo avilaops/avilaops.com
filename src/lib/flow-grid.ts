@@ -226,7 +226,7 @@ export function decorateFlowGrid(
         path: d,
         dur: '1.7s',
         repeatCount: 'indefinite',
-        begin: `${i * 0.18}s`,
+        begin: '0s',
       }),
     );
     route.append(particle);

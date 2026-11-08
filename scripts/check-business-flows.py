@@ -45,6 +45,7 @@ def rendered(page):
     flow = page.locator('[data-business-flow]')
     flow.scroll_into_view_if_needed()
     flow.locator('[data-bf-card]').first.wait_for(timeout=45000)
+    wait_for_condition(page, '()=>[...document.querySelectorAll("[data-bf-card]")].every(node=>getComputedStyle(node).opacity==="1")')
     page.mouse.move(0, 0)
     return flow
 
@@ -96,16 +97,18 @@ with sync_playwright() as p:
             canvas.focus()
             assert canvas.evaluate('(el)=>el.matches(":focus-visible")')
             assert flow.evaluate('(el)=>el.classList.contains("bf-paused")')
-            canvas.evaluate('(el)=>el.blur()')
             page.set_viewport_size({'width':390,'height':1000})
             wait_for_condition(page, '()=>document.querySelector("[data-bf-graph]>svg").dataset.gridMode==="mobile"')
             assert flow.locator('[data-bf-card]').count() == 5
             assert flow.locator('marker').count() > 0
             page.set_viewport_size({'width':1440,'height':1000})
             wait_for_condition(page, '()=>document.querySelector("[data-bf-graph]>svg").dataset.gridMode==="desktop"')
-            flow.screenshot(path='reports/mermaid-grid-desktop.png')
+            wait_for_condition(page, '()=>[...document.querySelectorAll("[data-bf-card]")].every(node=>getComputedStyle(node).opacity==="1")')
+            assert flow.evaluate('(el)=>[...el.querySelectorAll(".bf-route-active")].every(route=>{const dot=route.querySelector("circle").getBoundingClientRect();const path=route.querySelector("path");const matrix=path.getScreenCTM();const x=dot.x+dot.width/2,y=dot.y+dot.height/2;let distance=Infinity;for(let i=0;i<=40;i++){const p=path.getPointAtLength(path.getTotalLength()*i/40);const s=new DOMPoint(p.x,p.y).matrixTransform(matrix);distance=Math.min(distance,Math.hypot(s.x-x,s.y-y))}return distance<8})')
+            canvas.screenshot(path='reports/mermaid-grid-desktop.png', style='.site-header{visibility:hidden!important}')
+            canvas.evaluate('(el)=>el.blur()')
         if route == '/en/crm/':
-            flow.screenshot(path='reports/mermaid-grid-mobile.png')
+            flow.locator('.bf-canvas').screenshot(path='reports/mermaid-grid-mobile.png', style='.site-header{visibility:hidden!important}')
         page.close()
 
     page = browser.new_page(reduced_motion='reduce', viewport={'width':390,'height':1000})

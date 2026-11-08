@@ -90,11 +90,8 @@ with sync_playwright() as p:
     wait_for_condition(page, 'document.querySelector("[data-copy-code]").textContent.trim() === "Copied!"')
     assert 'Transform this image' in page.evaluate('navigator.clipboard.readText()')
     page.goto(origin+'/en/',wait_until='networkidle')
-    page.mouse.move(0,0)
-    wait_for_condition(page,'document.querySelector("product-carousel").dataset.motion === "running"')
-    assert page.locator('.rail-items:not(.rail-copy) a').first.get_attribute('href')=='/en/mail/'
-    page.get_by_role('button',name='Pause application strip',exact=True).click()
-    assert page.get_by_role('button',name='Resume application strip',exact=True).is_visible()
+    assert page.locator('.rail-items a').first.get_attribute('href')=='/en/mail/'
+    assert page.locator('.rail-toggle').count()==0
     assert not errors,errors
     browser.close()
 report={'englishPagesChecked':len(mapping),'responsiveRoutes':24,'browserErrors':errors,'failures':failures}

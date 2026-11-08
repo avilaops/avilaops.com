@@ -1,179 +1,70 @@
-.product-carousel {
-  display: block;
-  overflow: hidden;
-}
-.rail-heading {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
+.product-carousel .rail-heading {
   margin-bottom: 16px;
 }
 .rail-heading p {
   margin: 0;
-  padding-inline: 40px;
   text-align: center;
   color: #597086;
   font-size: 9px;
   letter-spacing: 0.16em;
   font-weight: 650;
 }
-.rail-toggle {
-  position: absolute;
-  right: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: white;
-  color: var(--muted);
-  cursor: pointer;
-}
-.rail-toggle[hidden] {
-  display: none;
-}
-.rail-toggle:hover {
-  color: var(--accent);
-  border-color: var(--accent-border);
-}
-.rail-play-icon,
-.rail-toggle[data-paused='true'] .rail-pause-icon {
-  display: none;
-}
-.rail-toggle[data-paused='true'] .rail-play-icon {
-  display: block;
-}
 .rail-viewport {
+  max-width: 1280px;
+  margin-inline: auto;
   overflow-x: auto;
+  scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
-.rail-track {
-  display: flex;
-  width: max-content;
-}
 .product-carousel .rail-items {
   display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 52px;
-  width: max-content;
+  gap: 0;
   list-style: none;
   margin: 0;
-  padding: 4px 26px;
+  padding: 4px 0;
 }
 .product-carousel .rail-items li {
-  flex: 0 0 156px;
+  flex: 0 0 calc(100% / 3);
+  min-width: 0;
+  scroll-snap-align: start;
 }
 .product-carousel .rail-items a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 8px;
-  min-height: 56px;
+  gap: 5px;
+  min-height: 44px;
   color: var(--ink);
-  font-size: 18px;
-  letter-spacing: -0.5px;
+  font-size: clamp(13px, 3.6vw, 16px);
+  letter-spacing: -0.35px;
   border-radius: 5px;
 }
 .product-carousel .rail-items a:hover {
   color: var(--accent);
 }
-.product-carousel .rail-items strong {
-  font-weight: 700;
-  white-space: nowrap;
-}
-.product-carousel .rail-items svg {
-  width: 23px;
-  height: 23px;
-  flex-shrink: 0;
-}
-.product-carousel .rail-items img {
-  width: 46px;
-  height: auto;
-  max-height: 23px;
-  flex-shrink: 0;
-  border-radius: 0;
-}
-.product-carousel .rail-copy {
-  display: none;
-}
-.product-carousel:is([data-motion='running'], [data-motion='paused'])
-  .rail-copy {
-  display: flex;
-}
-.product-carousel:is([data-motion='running'], [data-motion='paused'])
-  .rail-viewport {
-  overflow: hidden;
-}
-.product-carousel:is([data-motion='running'], [data-motion='paused'])
-  .rail-track {
-  animation: application-flow 48s linear infinite;
-  will-change: transform;
-}
-.product-carousel[data-motion='paused'] .rail-track,
-.rail-viewport:hover .rail-track {
-  animation-play-state: paused;
-}
-.product-carousel .rail-viewport:has(a:focus-visible) {
-  overflow-x: auto;
-}
-.product-carousel .rail-viewport:has(a:focus-visible) .rail-track {
-  animation: none;
-  transform: none;
-}
-.product-carousel .rail-viewport:has(a:focus-visible) .rail-copy {
-  display: none;
-}
-.rail-toggle:focus-visible,
 .product-carousel .rail-items a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-@keyframes application-flow {
-  to {
-    transform: translateX(-50%);
-  }
+.product-carousel .rail-items svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
-@media (max-width: 600px) {
-  .rail-heading p {
-    font-size: 8px;
-    letter-spacing: 0.1em;
-    line-height: 1.8;
-  }
-  .rail-toggle {
-    width: 36px;
-    height: 36px;
-  }
-  .product-carousel .rail-items {
-    gap: 28px;
-    padding-inline: 14px;
-  }
+.product-carousel .rail-items img {
+  width: 40px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 0;
+}
+@media (min-width: 720px) {
   .product-carousel .rail-items li {
-    flex-basis: 144px;
-  }
-  .product-carousel .rail-items a {
-    font-size: 16px;
-  }
-  .product-carousel .rail-items svg {
-    width: 21px;
-    height: 21px;
+    flex-basis: calc(100% / 6);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .product-carousel .rail-track {
-    animation: none !important;
-    transform: none;
-  }
-  .product-carousel .rail-copy {
-    display: none !important;
-  }
-  .product-carousel .rail-viewport {
-    overflow-x: auto !important;
+@media (min-width: 1152px) {
+  .product-carousel .rail-items li {
+    flex-basis: calc(100% / 9);
   }
 }

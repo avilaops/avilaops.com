@@ -1,5 +1,4 @@
 ---
-import { Pause, Play } from 'lucide-react';
 import { railApplications } from '../../data/site';
 import { icons } from './icons';
 import { languageLink } from '../../lib/i18n';
@@ -10,17 +9,11 @@ const english = Astro.props.language === 'en-US';
 const labels = english
   ? {
       region: 'Applications and integrations',
-      carousel: 'carousel',
       caption: 'ONE COMPANY. CONNECTED POSSIBILITIES.',
-      pause: 'Pause application strip',
-      resume: 'Resume application strip',
     }
   : {
       region: 'Aplicações e integrações',
-      carousel: 'carrossel',
       caption: 'UMA EMPRESA. POSSIBILIDADES CONECTADAS.',
-      pause: 'Pausar faixa de aplicações',
-      resume: 'Retomar faixa de aplicações',
     };
 const applications = railApplications.map((application) => ({
   ...application,
@@ -32,119 +25,42 @@ const applications = railApplications.map((application) => ({
 }));
 ---
 
-<product-carousel class="product-rail product-carousel">
-  <section aria-label={labels.region} aria-roledescription={labels.carousel}>
+<div class="product-rail product-carousel">
+  <section aria-label={labels.region}>
     <div class="container rail-heading">
       <p>{labels.caption}</p>
-      <button
-        class="rail-toggle"
-        type="button"
-        aria-label={labels.pause}
-        data-pause-label={labels.pause}
-        data-resume-label={labels.resume}
-        aria-pressed="false"
-        aria-controls="applications-track"
-        hidden
-      >
-        <Pause size={15} className="rail-pause-icon" />
-        <Play size={15} className="rail-play-icon" />
-      </button>
     </div>
-    <div class="rail-viewport" id="applications-track">
-      <div class="rail-track">
-        {[false, true].map((copy) => (
-          <ul
-            class:list={['rail-items', copy && 'rail-copy']}
-            aria-hidden={copy ? 'true' : undefined}
-          >
-            {applications.map((application) => (
-              <li>
-                <a
-                  href={application.href}
-                  tabindex={copy ? -1 : undefined}
-                  hreflang={
-                    english && application.href.startsWith('/')
-                      ? 'en-US'
-                      : undefined
-                  }
-                >
-                  {application.image ? (
-                    <img
-                      src={application.image}
-                      alt=""
-                      width="46"
-                      height="19"
-                    />
-                  ) : (
-                    <application.Icon
-                      size={23}
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <strong>{application.name}</strong>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <div class="rail-viewport">
+      <ul class="rail-items" role="list">
+        {applications.map((application) => (
+          <li>
+            <a
+              href={application.href}
+              hreflang={
+                english && application.href.startsWith('/')
+                  ? 'en-US'
+                  : undefined
+              }
+            >
+              {application.image ? (
+                <img
+                  src={application.image}
+                  alt=""
+                  width="46"
+                  height="19"
+                />
+              ) : (
+                <application.Icon
+                  size={23}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+              )}
+              <strong>{application.name}</strong>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
-</product-carousel>
-
-<script>
-  class ProductCarousel extends HTMLElement {
-    private controller?: AbortController;
-    connectedCallback() {
-      if (this.controller) return;
-      const toggle = this.querySelector<HTMLButtonElement>('.rail-toggle');
-      const copy = this.querySelector<HTMLElement>('.rail-copy');
-      if (!toggle || !copy) return;
-      this.controller = new AbortController();
-      const { signal } = this.controller;
-      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let paused = false;
-      const update = () => {
-        this.dataset.motion = motion.matches
-          ? 'reduced'
-          : paused
-            ? 'paused'
-            : 'running';
-        toggle.hidden = motion.matches;
-        toggle.dataset.paused = String(paused);
-        toggle.setAttribute('aria-pressed', String(paused));
-        toggle.setAttribute(
-          'aria-label',
-          (paused ? toggle.dataset.resumeLabel : toggle.dataset.pauseLabel) ??
-            '',
-        );
-      };
-      toggle.addEventListener(
-        'click',
-        () => {
-          paused = !paused;
-          update();
-        },
-        { signal },
-      );
-      // Copies remain clickable without moving focus into an aria-hidden group.
-      copy.addEventListener(
-        'pointerdown',
-        (event) => {
-          if (event.button === 0 && (event.target as Element).closest('a'))
-            event.preventDefault();
-        },
-        { signal },
-      );
-      motion.addEventListener('change', update, { signal });
-      update();
-    }
-    disconnectedCallback() {
-      this.controller?.abort();
-      this.controller = undefined;
-    }
-  }
-  if (!customElements.get('product-carousel'))
-    customElements.define('product-carousel', ProductCarousel);
-</script>
+</div>

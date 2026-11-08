@@ -30,3 +30,5 @@ Os relatórios temporários não substituem os arquivos MDX versionados. Depois 
 Foram integradas 509 versões inglesas, incluindo 373 artigos completos. A coleção bilíngue contém 1.018 páginas, e o build gera 1.019 contando a página 404. A auditoria de migração verificou todas as páginas e 820 imagens, sem falhas nem links internos sem destino.
 
 Os 21 testes de lógica, a checagem de tipos e o build passaram. O teste inglês verificou 509 páginas e 24 combinações de rota e largura, além de menu, busca, alternância de idioma, briefing, cópia de prompt e faixa automática. Os 24 testes de interface portuguesa e 15 de integração internacional também passaram. Os testes de briefing preparam a mensagem sem enviá-la.
+
+A publicação usa o código `0bc824ad93bc847185ae1fd418363b7bdf121c76`, aprovado no [workflow 42476709339](https://github.com/avilaops/avilaops.com/actions/runs/42476709339). O release está em `/var/www/avilaops-site-20261108T114331Z-0bc824ad93bc`, com backup do Caddy preservado em `/etc/caddy/Caddyfile.before-avilaops-site-20261108T114331Z-0bc824ad93bc`. O teste de saúde do deploy passou. A política de segurança não foi enfraquecida.

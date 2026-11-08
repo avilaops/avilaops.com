@@ -25,6 +25,6 @@ Usar inglês dos Estados Unidos, marca Avila sem acento, nomes Mail, CRM, ERP, E
 - [x] Traduzir páginas de produto, serviço, institucionais e legais.
 - [x] Implementar listagens e componentes localizados.
 - [x] Integrar conteúdo, revisar cobertura, links, metadados, idiomas e builds.
-- [ ] Publicar somente após a versão inglesa completa estar consistente.
+- [x] Publicar somente após a versão inglesa completa estar consistente.
 
 As traduções em andamento ficam inicialmente em `reports/english/staged/`, fora da coleção publicada, para não alterar a produção durante a execução.

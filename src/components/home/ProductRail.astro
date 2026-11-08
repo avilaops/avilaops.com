@@ -1,5 +1,5 @@
 ---
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { railApplications } from '../../data/site';
 import { icons } from './icons';
 const applications = railApplications.map((application) => ({
@@ -10,63 +10,54 @@ const applications = railApplications.map((application) => ({
 
 <product-carousel class="product-rail product-carousel">
   <section
-    class="container"
     aria-label="Aplicações e integrações"
     aria-roledescription="carrossel"
   >
-    <div class="rail-heading">
+    <div class="container rail-heading">
       <p>UMA EMPRESA. POSSIBILIDADES CONECTADAS.</p>
-      <div class="rail-controls" hidden>
-        <button
-          type="button"
-          data-previous
-          aria-label="Aplicações anteriores"
-          aria-controls="applications-track"
-          disabled
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          type="button"
-          data-next
-          aria-label="Próximas aplicações"
-          aria-controls="applications-track"
-        >
-          <ChevronRight size={18} />
-        </button>
-      </div>
+      <button
+        class="rail-toggle"
+        type="button"
+        aria-label="Pausar faixa de aplicações"
+        aria-pressed="false"
+        aria-controls="applications-track"
+        hidden
+      >
+        <Pause size={15} className="rail-pause-icon" />
+        <Play size={15} className="rail-play-icon" />
+      </button>
     </div>
-    <div
-      class="rail-viewport"
-      id="applications-track"
-      role="group"
-      tabindex="0"
-      aria-label="Lista de aplicações, use as setas para navegar"
-    >
-      <ul class="rail-items">
-        {applications.map((application) => (
-          <li>
-            <a href={application.href}>
-              {application.image ? (
-                <img
-                  src={application.image}
-                  alt=""
-                  width="46"
-                  height="19"
-                  loading="lazy"
-                />
-              ) : (
-                <application.Icon
-                  size={23}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-              )}
-              <strong>{application.name}</strong>
-            </a>
-          </li>
+    <div class="rail-viewport" id="applications-track">
+      <div class="rail-track">
+        {[false, true].map((copy) => (
+          <ul
+            class:list={['rail-items', copy && 'rail-copy']}
+            aria-hidden={copy ? 'true' : undefined}
+          >
+            {applications.map((application) => (
+              <li>
+                <a href={application.href} tabindex={copy ? -1 : undefined}>
+                  {application.image ? (
+                    <img
+                      src={application.image}
+                      alt=""
+                      width="46"
+                      height="19"
+                    />
+                  ) : (
+                    <application.Icon
+                      size={23}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <strong>{application.name}</strong>
+                </a>
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 </product-carousel>
@@ -74,67 +65,52 @@ const applications = railApplications.map((application) => ({
 <script>
   class ProductCarousel extends HTMLElement {
     private controller?: AbortController;
-    private observer?: ResizeObserver;
     connectedCallback() {
       if (this.controller) return;
-      const track = this.querySelector<HTMLElement>('.rail-viewport');
-      const previous = this.querySelector<HTMLButtonElement>('[data-previous]');
-      const next = this.querySelector<HTMLButtonElement>('[data-next]');
-      const controls = this.querySelector<HTMLElement>('.rail-controls');
-      if (!track || !previous || !next || !controls) return;
+      const toggle = this.querySelector<HTMLButtonElement>('.rail-toggle');
+      const copy = this.querySelector<HTMLElement>('.rail-copy');
+      if (!toggle || !copy) return;
       this.controller = new AbortController();
       const { signal } = this.controller;
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let paused = false;
       const update = () => {
-        previous.disabled = track.scrollLeft <= 1;
-        next.disabled =
-          track.scrollWidth - track.clientWidth - track.scrollLeft <= 1;
+        this.dataset.motion = motion.matches
+          ? 'reduced'
+          : paused
+            ? 'paused'
+            : 'running';
+        toggle.hidden = motion.matches;
+        toggle.dataset.paused = String(paused);
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.setAttribute(
+          'aria-label',
+          paused ? 'Retomar faixa de aplicações' : 'Pausar faixa de aplicações',
+        );
       };
-      const scroll = (left: number) =>
-        track.scrollTo({
-          left,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
-            .matches
-            ? 'auto'
-            : 'smooth',
-        });
-      previous.addEventListener(
+      toggle.addEventListener(
         'click',
-        () => scroll(track.scrollLeft - track.clientWidth),
-        { signal },
-      );
-      next.addEventListener(
-        'click',
-        () => scroll(track.scrollLeft + track.clientWidth),
-        { signal },
-      );
-      track.addEventListener('scroll', update, { passive: true, signal });
-      track.addEventListener(
-        'keydown',
-        (event) => {
-          if (event.target !== track) return;
-          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key))
-            return;
-          event.preventDefault();
-          if (event.key === 'Home') scroll(0);
-          else if (event.key === 'End') scroll(track.scrollWidth);
-          else
-            scroll(
-              track.scrollLeft +
-                (event.key === 'ArrowRight' ? 1 : -1) * track.clientWidth,
-            );
+        () => {
+          paused = !paused;
+          update();
         },
         { signal },
       );
-      this.observer = new ResizeObserver(update);
-      this.observer.observe(track);
-      controls.hidden = false;
-      this.dataset.ready = 'true';
+      // Copies remain clickable without moving focus into an aria-hidden group.
+      copy.addEventListener(
+        'pointerdown',
+        (event) => {
+          if (event.button === 0 && (event.target as Element).closest('a'))
+            event.preventDefault();
+        },
+        { signal },
+      );
+      motion.addEventListener('change', update, { signal });
       update();
     }
     disconnectedCallback() {
       this.controller?.abort();
       this.controller = undefined;
-      this.observer?.disconnect();
     }
   }
   if (!customElements.get('product-carousel'))

@@ -17,6 +17,7 @@ const pages = defineCollection({
     translationOf: z.string().default(''),
     canonical: z.url(),
     image: z.string().default(''),
+    socialImage: z.string().default(''),
     kind: z.enum(['article', 'landing', 'listing', 'legal']),
     category: z.string(),
     heading: z.string(),

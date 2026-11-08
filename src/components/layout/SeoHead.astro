@@ -8,6 +8,8 @@ interface Props {
 const { page } = Astro.props;
 const article = page.kind === 'article';
 const canonical = page.canonical;
+const socialImage = page.socialImage || page.image;
+const socialImageUrl = socialImage ? new URL(socialImage, site.origin).href : '';
 const schemas =
   page.language === 'en-US' && page.schemas.length === 0
     ? [
@@ -67,11 +69,15 @@ const schemas =
 <meta property="og:title" content={page.title} />
 <meta property="og:description" content={page.description} />
 <meta property="og:url" content={canonical} />
-{page.image && <meta property="og:image" content={page.image} />}
+{socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+{page.socialImage && <meta property="og:image:width" content="1200" />}
+{page.socialImage && <meta property="og:image:height" content="630" />}
+{socialImageUrl && <meta property="og:image:alt" content={page.title} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={page.title} />
 <meta name="twitter:description" content={page.description} />
-{page.image && <meta name="twitter:image" content={page.image} />}
+{socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+{socialImageUrl && <meta name="twitter:image:alt" content={page.title} />}
 {schemas.map((schema: unknown) => (
   <script
     type="application/ld+json"

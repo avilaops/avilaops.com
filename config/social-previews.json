@@ -1,0 +1,754 @@
+[
+  {
+    "path": "/automacao-para-pequenas-empresas",
+    "source": "src/content/pages/automacao-para-pequenas-empresas.mdx",
+    "title": "Automação para pequenas empresas",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/automacao-para-pequenas-empresas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/automatizar-minha-empresa",
+    "source": "src/content/pages/automatizar-minha-empresa.mdx",
+    "title": "Como automatizar minha empresa",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/automatizar-minha-empresa.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/automatizar-whatsapp",
+    "source": "src/content/pages/automatizar-whatsapp.mdx",
+    "title": "Automatizar WhatsApp para empresas",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/automatizar-whatsapp.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/autor/nicolas-avila",
+    "source": "src/content/pages/autor/nicolas-avila.mdx",
+    "title": "Nicolas Avila",
+    "theme": "author",
+    "socialImage": "https://avilaops.com/og/brand-2026/autor-nicolas-avila.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/blog/categoria/crescimento",
+    "source": "src/content/pages/blog/categoria/crescimento.mdx",
+    "title": "Crescimento",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/blog-categoria-crescimento.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/blog/categoria/operacao",
+    "source": "src/content/pages/blog/categoria/operacao.mdx",
+    "title": "Operação",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/blog-categoria-operacao.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/blog/categoria/presenca",
+    "source": "src/content/pages/blog/categoria/presenca.mdx",
+    "title": "Presença",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/blog-categoria-presenca.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/blog/categoria/vendas",
+    "source": "src/content/pages/blog/categoria/vendas.mdx",
+    "title": "Vendas",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/blog-categoria-vendas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/blog/depoimento-de-cliente-que-soa-verdadeiro",
+    "source": "src/content/pages/blog/depoimento-de-cliente-que-soa-verdadeiro.mdx",
+    "title": "Como publicar um depoimento de cliente com contexto",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/blog-depoimento-de-cliente-que-soa-verdadeiro.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/blog/tres-faixas-de-preco-por-que-a-do-meio-vende",
+    "source": "src/content/pages/blog/tres-faixas-de-preco-por-que-a-do-meio-vende.mdx",
+    "title": "Três faixas de preço: como comparar pacotes com clareza",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/blog-tres-faixas-de-preco-por-que-a-do-meio-vende.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/blog",
+    "source": "src/content/pages/blog.mdx",
+    "title": "Blog",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/blog.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/cms",
+    "source": "src/content/pages/cms.mdx",
+    "title": "CMS · Gestão de sites e conteúdo",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/cms.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/comanda-digital",
+    "source": "src/content/pages/comanda-digital.mdx",
+    "title": "Comanda digital: entenda o fluxo antes de escolher",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/comanda-digital.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/comparativos",
+    "source": "src/content/pages/comparativos.mdx",
+    "title": "Comparativos de operação digital",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/comparativos.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/contato",
+    "source": "src/content/pages/contato.mdx",
+    "title": "Falar com a Avila Ops",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/contato.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/criar-meu-resumo",
+    "source": "src/content/pages/criar-meu-resumo.mdx",
+    "title": "Protótipo grátis: conte sobre o seu negócio",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/criar-meu-resumo.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/crm-para-pequenas-empresas",
+    "source": "src/content/pages/crm-para-pequenas-empresas.mdx",
+    "title": "CRM para pequenas empresas",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/crm-para-pequenas-empresas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/crm",
+    "source": "src/content/pages/crm.mdx",
+    "title": "CRM · Relacionamento com clientes",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/crm.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/dominio-e-hospedagem",
+    "source": "src/content/pages/dominio-e-hospedagem.mdx",
+    "title": "Domínio e hospedagem para empresas",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/dominio-e-hospedagem.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/email-profissional",
+    "source": "src/content/pages/email-profissional.mdx",
+    "title": "E-mail profissional com o domínio da empresa",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/email-profissional.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/automacao-para-pequenas-empresas",
+    "source": "src/content/pages/en/automacao-para-pequenas-empresas.mdx",
+    "title": "Automation for small businesses",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-automacao-para-pequenas-empresas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/automatizar-minha-empresa",
+    "source": "src/content/pages/en/automatizar-minha-empresa.mdx",
+    "title": "How to automate your business",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-automatizar-minha-empresa.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/automatizar-whatsapp",
+    "source": "src/content/pages/en/automatizar-whatsapp.mdx",
+    "title": "WhatsApp automation for businesses",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-automatizar-whatsapp.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/autor/nicolas-avila",
+    "source": "src/content/pages/en/autor/nicolas-avila.mdx",
+    "title": "Nicolas Avila",
+    "theme": "author",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-autor-nicolas-avila.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/blog/categoria/crescimento",
+    "source": "src/content/pages/en/blog/categoria/crescimento.mdx",
+    "title": "Growth",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-blog-categoria-crescimento.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/blog/categoria/operacao",
+    "source": "src/content/pages/en/blog/categoria/operacao.mdx",
+    "title": "Operations",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-blog-categoria-operacao.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/blog/categoria/presenca",
+    "source": "src/content/pages/en/blog/categoria/presenca.mdx",
+    "title": "Digital presence",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-blog-categoria-presenca.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/blog/categoria/vendas",
+    "source": "src/content/pages/en/blog/categoria/vendas.mdx",
+    "title": "Sales",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-blog-categoria-vendas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/blog/depoimento-de-cliente-que-soa-verdadeiro",
+    "source": "src/content/pages/en/blog/depoimento-de-cliente-que-soa-verdadeiro.mdx",
+    "title": "How to publish customer testimonials with context",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-blog-depoimento-de-cliente-que-soa-verdadeiro.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/blog/tres-faixas-de-preco-por-que-a-do-meio-vende",
+    "source": "src/content/pages/en/blog/tres-faixas-de-preco-por-que-a-do-meio-vende.mdx",
+    "title": "Three price tiers: how to compare packages clearly",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-blog-tres-faixas-de-preco-por-que-a-do-meio-vende.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/blog",
+    "source": "src/content/pages/en/blog.mdx",
+    "title": "B2B library",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-blog.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/brand",
+    "source": "src/content/pages/en/brand.mdx",
+    "title": "Official Avila Ops Logo",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-brand.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/cms",
+    "source": "src/content/pages/en/cms.mdx",
+    "title": "CMS · Website and content management",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-cms.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/comanda-digital",
+    "source": "src/content/pages/en/comanda-digital.mdx",
+    "title": "Digital order management: understand the workflow before choosing",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-comanda-digital.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/comparativos",
+    "source": "src/content/pages/en/comparativos.mdx",
+    "title": "Digital operations comparisons",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-comparativos.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/contato",
+    "source": "src/content/pages/en/contato.mdx",
+    "title": "Talk to Avila Ops",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-contato.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/criar-meu-resumo",
+    "source": "src/content/pages/en/criar-meu-resumo.mdx",
+    "title": "Tell us about your project",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-criar-meu-resumo.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/crm-para-pequenas-empresas",
+    "source": "src/content/pages/en/crm-para-pequenas-empresas.mdx",
+    "title": "CRM for small businesses",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-crm-para-pequenas-empresas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/crm",
+    "source": "src/content/pages/en/crm.mdx",
+    "title": "CRM · Customer relationships",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-crm.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/dominio-e-hospedagem",
+    "source": "src/content/pages/en/dominio-e-hospedagem.mdx",
+    "title": "Business domains and hosting",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-dominio-e-hospedagem.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/email-profissional",
+    "source": "src/content/pages/en/email-profissional.mdx",
+    "title": "Professional email with your company's domain",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-email-profissional.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/erp",
+    "source": "src/content/pages/en/erp.mdx",
+    "title": "ERP",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-erp.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/exclusao-de-dados",
+    "source": "src/content/pages/en/exclusao-de-dados.mdx",
+    "title": "User Data Deletion",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-exclusao-de-dados.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/faq",
+    "source": "src/content/pages/en/faq.mdx",
+    "title": "Frequently asked questions",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-faq.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-automacao",
+    "source": "src/content/pages/en/glossario-automacao.mdx",
+    "title": "What is automation?",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-automacao.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-crm",
+    "source": "src/content/pages/en/glossario-crm.mdx",
+    "title": "What is CRM?",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-crm.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-dns",
+    "source": "src/content/pages/en/glossario-dns.mdx",
+    "title": "What is DNS?",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-dns.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-dominio",
+    "source": "src/content/pages/en/glossario-dominio.mdx",
+    "title": "What is a domain?",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-dominio.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-e-mail-profissional",
+    "source": "src/content/pages/en/glossario-e-mail-profissional.mdx",
+    "title": "What is professional email?",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-e-mail-profissional.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-funil-de-vendas",
+    "source": "src/content/pages/en/glossario-funil-de-vendas.mdx",
+    "title": "What is a sales funnel?",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-funil-de-vendas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-landing-page",
+    "source": "src/content/pages/en/glossario-landing-page.mdx",
+    "title": "What is a landing page?",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-landing-page.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-pixel-da-meta",
+    "source": "src/content/pages/en/glossario-pixel-da-meta.mdx",
+    "title": "What is Meta Pixel?",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-pixel-da-meta.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario-whatsapp-business-api",
+    "source": "src/content/pages/en/glossario-whatsapp-business-api.mdx",
+    "title": "What is WhatsApp Business API?",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario-whatsapp-business-api.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/glossario",
+    "source": "src/content/pages/en/glossario.mdx",
+    "title": "Digital operations glossary",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-glossario.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/instagram-meta-ads",
+    "source": "src/content/pages/en/instagram-meta-ads.mdx",
+    "title": "Instagram and Meta Ads for businesses",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-instagram-meta-ads.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/jornada",
+    "source": "src/content/pages/en/jornada.mdx",
+    "title": "From your idea to a live website",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-jornada.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/lojas",
+    "source": "src/content/pages/en/lojas.mdx",
+    "title": "E-Commerce · Online stores",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-lojas.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/mail",
+    "source": "src/content/pages/en/mail.mdx",
+    "title": "Mail · Email on your company's domain for R$ 10",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-mail.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/n8n",
+    "source": "src/content/pages/en/n8n.mdx",
+    "title": "Self-hosted n8n for businesses",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-n8n.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/pixel-da-meta",
+    "source": "src/content/pages/en/pixel-da-meta.mdx",
+    "title": "Meta Pixel and Conversions API",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-pixel-da-meta.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/politica-de-privacidade",
+    "source": "src/content/pages/en/politica-de-privacidade.mdx",
+    "title": "Privacy Policy",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-politica-de-privacidade.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/presenca-digital-para-pequenas-empresas",
+    "source": "src/content/pages/en/presenca-digital-para-pequenas-empresas.mdx",
+    "title": "Digital presence for small businesses",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-presenca-digital-para-pequenas-empresas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/segmentos",
+    "source": "src/content/pages/en/segmentos.mdx",
+    "title": "Industries we serve",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-segmentos.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/servicos",
+    "source": "src/content/pages/en/servicos.mdx",
+    "title": "Services to bring your business to life",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-servicos.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en/termos-de-servico",
+    "source": "src/content/pages/en/termos-de-servico.mdx",
+    "title": "Terms of Service",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-termos-de-servico.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/en/tms",
+    "source": "src/content/pages/en/tms.mdx",
+    "title": "TMS · Transportation management",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/en-tms.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/en",
+    "source": "src/content/pages/en.mdx",
+    "title": "Technology that grows with your business.",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/en.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/erp",
+    "source": "src/content/pages/erp.mdx",
+    "title": "ERP",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/erp.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/exclusao-de-dados",
+    "source": "src/content/pages/exclusao-de-dados.mdx",
+    "title": "Exclusão de Dados do Usuário",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/exclusao-de-dados.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/faq",
+    "source": "src/content/pages/faq.mdx",
+    "title": "Perguntas frequentes",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/faq.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-automacao",
+    "source": "src/content/pages/glossario-automacao.mdx",
+    "title": "O que é Automação?",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-automacao.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-crm",
+    "source": "src/content/pages/glossario-crm.mdx",
+    "title": "O que é CRM?",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-crm.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-dns",
+    "source": "src/content/pages/glossario-dns.mdx",
+    "title": "O que é DNS?",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-dns.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-dominio",
+    "source": "src/content/pages/glossario-dominio.mdx",
+    "title": "O que é Domínio?",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-dominio.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-e-mail-profissional",
+    "source": "src/content/pages/glossario-e-mail-profissional.mdx",
+    "title": "O que é E-mail profissional?",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-e-mail-profissional.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-funil-de-vendas",
+    "source": "src/content/pages/glossario-funil-de-vendas.mdx",
+    "title": "O que é Funil de vendas?",
+    "theme": "crm",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-funil-de-vendas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-landing-page",
+    "source": "src/content/pages/glossario-landing-page.mdx",
+    "title": "O que é Landing page?",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-landing-page.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-pixel-da-meta",
+    "source": "src/content/pages/glossario-pixel-da-meta.mdx",
+    "title": "O que é Pixel da Meta?",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-pixel-da-meta.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario-whatsapp-business-api",
+    "source": "src/content/pages/glossario-whatsapp-business-api.mdx",
+    "title": "O que é WhatsApp Business API?",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario-whatsapp-business-api.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/glossario",
+    "source": "src/content/pages/glossario.mdx",
+    "title": "Glossário de operação digital",
+    "theme": "knowledge",
+    "socialImage": "https://avilaops.com/og/brand-2026/glossario.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/",
+    "source": "src/content/pages/index.mdx",
+    "title": "Tecnologia que acompanha sua empresa.",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/home.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/instagram-meta-ads",
+    "source": "src/content/pages/instagram-meta-ads.mdx",
+    "title": "Instagram e Meta Ads para empresas",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/instagram-meta-ads.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/jornada",
+    "source": "src/content/pages/jornada.mdx",
+    "title": "Da sua ideia ao site no ar",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/jornada.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/lojas",
+    "source": "src/content/pages/lojas.mdx",
+    "title": "E-Commerce · E-commerce",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/lojas.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/mail",
+    "source": "src/content/pages/mail.mdx",
+    "title": "Mail · E-mail no domínio da empresa por R$ 10",
+    "theme": "communication",
+    "socialImage": "https://avilaops.com/og/brand-2026/mail.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/marca",
+    "source": "src/content/pages/marca.mdx",
+    "title": "Logo oficial Avila Ops",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/marca.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/n8n",
+    "source": "src/content/pages/n8n.mdx",
+    "title": "n8n self-hosted para empresas",
+    "theme": "automation",
+    "socialImage": "https://avilaops.com/og/brand-2026/n8n.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/pixel-da-meta",
+    "source": "src/content/pages/pixel-da-meta.mdx",
+    "title": "Pixel da Meta e API de Conversões",
+    "theme": "commerce",
+    "socialImage": "https://avilaops.com/og/brand-2026/pixel-da-meta.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/politica-de-privacidade",
+    "source": "src/content/pages/politica-de-privacidade.mdx",
+    "title": "Política de Privacidade",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/politica-de-privacidade.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/presenca-digital-para-pequenas-empresas",
+    "source": "src/content/pages/presenca-digital-para-pequenas-empresas.mdx",
+    "title": "Presença digital para pequenas empresas",
+    "theme": "business",
+    "socialImage": "https://avilaops.com/og/brand-2026/presenca-digital-para-pequenas-empresas.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/segmentos",
+    "source": "src/content/pages/segmentos.mdx",
+    "title": "Segmentos atendidos",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/segmentos.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/servicos",
+    "source": "src/content/pages/servicos.mdx",
+    "title": "Serviços para dar vida ao seu negócio",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/servicos.jpg",
+    "completedMissingImage": false
+  },
+  {
+    "path": "/termos-de-servico",
+    "source": "src/content/pages/termos-de-servico.mdx",
+    "title": "Termos de Serviço",
+    "theme": "infrastructure",
+    "socialImage": "https://avilaops.com/og/brand-2026/termos-de-servico.jpg",
+    "completedMissingImage": true
+  },
+  {
+    "path": "/tms",
+    "source": "src/content/pages/tms.mdx",
+    "title": "TMS · Gestão de transporte",
+    "theme": "operations",
+    "socialImage": "https://avilaops.com/og/brand-2026/tms.jpg",
+    "completedMissingImage": false
+  }
+]

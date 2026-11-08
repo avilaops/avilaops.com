@@ -1,0 +1,65 @@
+---
+path: "/blog/o-que-e-dns-sem-termo-tecnico"
+title: "O que é DNS, explicado sem termo técnico"
+description: "DNS é a lista de endereços que diz onde o seu site e o seu e-mail moram na internet. Entenda em linguagem simples e saiba quem deve controlar a sua."
+image: "https://avilaops.com/midia/o-que-e-dns-sem-termo-tecnico-5df516fb-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-dns-sem-termo-tecnico"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é DNS, sem termo técnico","description":"DNS é a lista de endereços que diz onde o seu site e o seu e-mail moram na internet. Entenda em linguagem simples e saiba quem deve controlar a sua.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-dns-sem-termo-tecnico-5df516fb-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-dns-sem-termo-tecnico-5df516fb-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “O que é DNS, explicado sem termo técnico” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-dns-sem-termo-tecnico","articleSection":"Presença","keywords":"Domínio","wordCount":496,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é DNS, sem termo técnico","item":"https://avilaops.com/blog/o-que-e-dns-sem-termo-tecnico"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DNS e domínio são a mesma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. O domínio é o nome que você registrou. O DNS é a lista que diz para onde esse nome aponta. Você pode trocar de hospedagem ou de e-mail mudando só o DNS, sem mexer no domínio."}},{"@type":"Question","name":"Preciso pagar pelo DNS?","acceptedAnswer":{"@type":"Answer","text":"Na maioria dos casos, não. O Registro.br oferece DNS sem custo para domínios .br, e a maioria das hospedagens também."}},{"@type":"Question","name":"Quanto tempo o DNS demora para mudar?","acceptedAnswer":{"@type":"Answer","text":"De alguns minutos até 48 horas, dependendo de como a lista estava configurada antes. Planeje a troca de site ou e-mail fora do horário de pico do seu negócio."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que é DNS, sem termo técnico"
+words: 507
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é DNS, sem termo técnico
+
+![Cartaz editorial com o título “O que é DNS, explicado sem termo técnico” e formas azul, vermelha e amarela da Avila Ops.](/midia/o-que-e-dns-sem-termo-tecnico-5df516fb-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+DNS é a lista de endereços do seu domínio. Quando alguém digita suaempresa.com.br, essa lista diz em qual computador o site está guardado e para onde os e-mails devem ir. O domínio é o nome; o DNS é o que liga o nome ao lugar certo. Se a lista está errada, o site some e o e-mail para, mesmo com tudo pago.
+
+O problema é que o DNS costuma ficar na mão de quem fez o site ou de um provedor esquecido. Quando o fornecedor muda, a lista precisa mudar junto. Antes da próxima revisão de contrato ou troca de fornecedor, vale saber onde a sua está.
+
+## Como funciona na prática?
+
+Funciona como uma lista telefônica da empresa. O nome "site" aponta para o número da hospedagem. O nome "e-mail" aponta para o número do serviço de e-mail. Cada linha dessa lista é um registro de DNS.
+
+Se uma padaria troca o fornecedor do site e mantém o e-mail no serviço antigo, só a linha do site passa a apontar para o servidor novo. A linha do e-mail continua igual, e nada para de funcionar. Se alguém apagasse a linha do e-mail por engano, as mensagens deixariam de chegar em horas.
+
+Uma mudança no DNS não vale no mesmo instante. A internet guarda cópia da lista por um tempo, por isso a troca pode levar de minutos até 48 horas para valer em todo lugar.
+
+## Quem deve ter a senha do DNS?
+
+Você. O DNS fica onde o domínio foi registrado (Registro.br, para domínios .br) ou num serviço que você escolheu apontar. O acesso precisa estar no CNPJ da empresa e num e-mail que você controla. O fornecedor pode ter permissão para editar, mas não pode ser o único dono.
+
+Quando o acesso fica só com o fornecedor, você depende dele para qualquer mudança. Se ele some, o site fica preso onde está. Os erros mais comuns estão no guia sobre o que quebra quando alguém mexe errado: [DNS: o que quebra quando alguém mexe errado](/blog/dns-o-que-quebra-quando-alguem-mexe-errado/). A definição resumida está no glossário: [avilaops.com/glossario/dns](/glossario-dns/).
+
+## O que fazer agora
+
+Descubra onde está o DNS do seu domínio e quem tem a senha. Se o acesso não está no seu nome, peça hoje, antes de precisar. Domínio no seu nome, renovação automática, sem susto: [avilaops.com/dominio-e-hospedagem](/dominio-e-hospedagem/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### DNS e domínio são a mesma coisa?
+
+Não. O domínio é o nome que você registrou. O DNS é a lista que diz para onde esse nome aponta. Você pode trocar de hospedagem ou de e-mail mudando só o DNS, sem mexer no domínio.
+
+### Preciso pagar pelo DNS?
+
+Na maioria dos casos, não. O Registro.br oferece DNS sem custo para domínios .br, e a maioria das hospedagens também.
+
+### Quanto tempo o DNS demora para mudar?
+
+De alguns minutos até 48 horas, dependendo de como a lista estava configurada antes. Planeje a troca de site ou e-mail fora do horário de pico do seu negócio.

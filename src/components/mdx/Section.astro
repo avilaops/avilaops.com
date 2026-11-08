@@ -1,0 +1,13 @@
+---
+const { variant = '', id } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'content-section',
+    variant.includes('s-faixa') && 'content-callout',
+  ]}
+>
+  <slot />
+</section>

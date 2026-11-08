@@ -1,0 +1,63 @@
+---
+path: "/blog/por-que-o-certificado-de-seguranca-vence"
+title: "Por que o certificado de segurança do site vence"
+description: "O certificado de segurança (o cadeado do site) tem prazo curto de propósito. Entenda por que vence, o que acontece quando expira e como evitar."
+image: "https://avilaops.com/midia/por-que-o-certificado-de-seguranca-vence-7fc805f7-1200.webp"
+canonical: "https://avilaops.com/blog/por-que-o-certificado-de-seguranca-vence"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"Por que o certificado de segurança vence","description":"O certificado de segurança (o cadeado do site) tem prazo curto de propósito. Entenda por que vence, o que acontece quando expira e como evitar.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/por-que-o-certificado-de-seguranca-vence-7fc805f7-1200.webp","contentUrl":"https://avilaops.com/midia/por-que-o-certificado-de-seguranca-vence-7fc805f7-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “Por que o certificado de segurança do site vence” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/por-que-o-certificado-de-seguranca-vence","articleSection":"Presença","keywords":"Segurança","wordCount":528,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"Por que o certificado de segurança vence","item":"https://avilaops.com/blog/por-que-o-certificado-de-seguranca-vence"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Certificado de segurança pago é melhor que o gratuito?","acceptedAnswer":{"@type":"Answer","text":"Para site de empresa pequena, não. O cadeado é o mesmo e a proteção da conexão é a mesma. Certificados pagos oferecem validação estendida e garantias que fazem diferença para banco ou grande varejo, não para um site institucional ou uma loja de bairro."}},{"@type":"Question","name":"Site sem certificado aparece no Google?","acceptedAnswer":{"@type":"Answer","text":"Aparece, mas em desvantagem. O Google usa HTTPS como sinal positivo há anos, e o Chrome marca sites sem certificado como \"não seguro\". Hoje não há motivo para ficar sem cadeado; o certificado básico é gratuito."}},{"@type":"Question","name":"Quanto tempo leva para renovar um certificado vencido?","acceptedAnswer":{"@type":"Answer","text":"Minutos, se o acesso ao servidor estiver em mãos. Horas ou dias, se o acesso estiver com um fornecedor que não responde. O tempo de reparo depende menos da técnica e mais de quem tem a senha."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Por que o certificado de segurança vence"
+words: 539
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Por que o certificado de segurança vence
+
+![Cartaz editorial com o título “Por que o certificado de segurança do site vence” e formas azul, vermelha e amarela da Avila Ops.](/midia/por-que-o-certificado-de-seguranca-vence-7fc805f7-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+O certificado de segurança, que mostra o cadeado ao lado do endereço do site (HTTPS), vence porque tem prazo de validade curto de propósito. Um certificado é uma prova de que aquele site é quem diz ser. Quanto menor o prazo, menor o estrago se a chave vazar. Os certificados gratuitos mais usados valem 90 dias, e o Let's Encrypt já anunciou a redução para 64 dias em fevereiro de 2027 e para 45 dias em 2028. Por isso a renovação precisa ser automática.
+
+Certificado vencido é um dos problemas mais visíveis e mais evitáveis de um site. O navegador abre uma tela vermelha dizendo que o site não é seguro. O cliente fecha a aba. E o motivo, quase sempre, é uma renovação automática que parou de funcionar sem ninguém perceber.
+
+## O que acontece quando o certificado vence?
+
+O site continua no ar, mas o navegador bloqueia a entrada com um aviso de risco. A maioria das pessoas não clica em "continuar mesmo assim". Para quem vende, é o mesmo que fechar a porta.
+
+Uma loja de suplementos tinha renovação automática configurada pela antiga hospedagem. Trocou de servidor em abril, e a renovação não foi junto. Semanas depois, o último certificado emitido venceu num sábado. A loja passou o fim de semana com tela vermelha e só soube na segunda, quando um cliente avisou pelo WhatsApp. Não foi ataque; foi esquecimento.
+
+## Como fazer o certificado nunca mais vencer?
+
+A renovação precisa ser automática, feita pelo servidor, sem depender de alguém lembrar. Se ela falhar, alguém precisa ser avisado num e-mail que é lido. E alguém precisa monitorar o site de fora, como um cliente faria, e alertar quando a tela vermelha aparecer: [O que é monitoramento de site](/blog/o-que-e-monitoramento-de-site/).
+
+Certificado vencido não é problema de segurança; é problema de manutenção. Um site sem dono técnico vence certificado, vence domínio e para de atualizar. Confira se a sua hospedagem inclui essa manutenção por escrito: [O que é hospedagem e o que ela inclui](/blog/o-que-e-hospedagem-e-o-que-ela-inclui/).
+
+## O que fazer agora
+
+Abra o seu site no celular, em rede móvel, e clique no cadeado. Veja a data de validade. Se vence em menos de 10 dias e você não sabe quem renova, descubra hoje. Diagnóstico do que está exposto, em uma conversa: [avilaops.com/contato](/contato/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Certificado de segurança pago é melhor que o gratuito?
+
+Para site de empresa pequena, não. O cadeado é o mesmo e a proteção da conexão é a mesma. Certificados pagos oferecem validação estendida e garantias que fazem diferença para banco ou grande varejo, não para um site institucional ou uma loja de bairro.
+
+### Site sem certificado aparece no Google?
+
+Aparece, mas em desvantagem. O Google usa HTTPS como sinal positivo há anos, e o Chrome marca sites sem certificado como "não seguro". Hoje não há motivo para ficar sem cadeado; o certificado básico é gratuito.
+
+### Quanto tempo leva para renovar um certificado vencido?
+
+Minutos, se o acesso ao servidor estiver em mãos. Horas ou dias, se o acesso estiver com um fornecedor que não responde. O tempo de reparo depende menos da técnica e mais de quem tem a senha.

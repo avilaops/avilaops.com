@@ -1,0 +1,99 @@
+.brief-form {
+  max-width: 720px;
+  display: grid;
+  gap: 22px;
+  margin-top: 40px;
+}
+.brief-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.brief-form input,
+.brief-form select,
+.brief-form textarea {
+  width: 100%;
+  border: 1px solid #ccd8e4;
+  padding: 12px 14px;
+  border-radius: 5px;
+  color: var(--ink);
+  background: white;
+  font-size: 15px;
+  min-width: 0;
+}
+.brief-form textarea {
+  resize: vertical;
+}
+.brief-form .form-note {
+  font-size: 12px;
+  margin: 0;
+}
+.brief-form .button {
+  justify-self: start;
+}
+.form-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #176944 !important;
+  font-size: 13px;
+}
+.brief-form .form-intro {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.optional-field {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.brief-form .field-hint {
+  margin: -12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.form-follow-up {
+  padding: 22px;
+  border: 1px solid var(--accent-border);
+  border-radius: 7px;
+  background: #f8faff;
+}
+.form-follow-up .form-success {
+  align-items: flex-start;
+  margin: 0 0 18px;
+}
+.form-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.form-copy-status {
+  min-height: 1.5em;
+  font-size: 12px !important;
+  margin: 12px 0 0 !important;
+}
+.form-preview {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+}
+.form-preview summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 550;
+  padding-top: 15px;
+}
+.form-preview pre {
+  font: inherit;
+  font-size: 13px;
+  background: white;
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

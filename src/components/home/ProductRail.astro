@@ -1,0 +1,21 @@
+---
+import { products as catalog } from '../../data/site';
+import { icons } from './icons';
+const products = catalog.map((p) => ({ ...p, icon: icons[p.icon] }));
+---
+
+<div class="product-rail">
+  <div class="container">
+    <p>UMA EMPRESA. POSSIBILIDADES CONECTADAS.</p>
+    <div class="rail-items">
+      {products.map((p) => (
+        <a href={p.href}>
+          <p.icon size={23} strokeWidth={1.6} />
+          <span>
+            <strong>{p.name}</strong>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>

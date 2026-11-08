@@ -1,0 +1,80 @@
+---
+path: "/blog/confirmar-separar-avisar-o-processo-minimo"
+title: "Confirmar, separar, avisar: o processo mínimo do pedido"
+description: "Todo pedido passa por três estados: confirmado, separado, avisado. Veja o processo mínimo que uma loja pequena precisa para não perder pedido em junho."
+image: "https://avilaops.com/midia/confirmar-separar-avisar-o-processo-minimo-67f25f7f-1200.webp"
+canonical: "https://avilaops.com/blog/confirmar-separar-avisar-o-processo-minimo"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"TechArticle","headline":"Confirmar, separar, avisar: o processo mínimo","description":"Todo pedido passa por três estados: confirmado, separado, avisado. Veja o processo mínimo que uma loja pequena precisa para não perder pedido em junho.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/confirmar-separar-avisar-o-processo-minimo-67f25f7f-1200.webp","contentUrl":"https://avilaops.com/midia/confirmar-separar-avisar-o-processo-minimo-67f25f7f-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “Confirmar, separar, avisar: o processo mínimo do pedido” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/confirmar-separar-avisar-o-processo-minimo","articleSection":"Operação","keywords":"Operação","wordCount":700,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"Confirmar, separar, avisar: o processo mínimo","item":"https://avilaops.com/blog/confirmar-separar-avisar-o-processo-minimo"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quais são as etapas de um pedido em loja virtual?","acceptedAnswer":{"@type":"Answer","text":"No mínimo, três: pagamento confirmado, pedido separado e embalado, cliente avisado com rastreio. Lojas maiores acrescentam \"em análise\", \"em trânsito\" e \"entregue\", mas as três primeiras são as que dependem de você."}},{"@type":"Question","name":"Quando o pedido deve ser separado?","acceptedAnswer":{"@type":"Answer","text":"No dia da confirmação do pagamento ou no próximo dia útil. Se o prazo de despacho anunciado é maior que isso, tudo bem, mas a fila precisa ser visível para ninguém estourar."}},{"@type":"Question","name":"Preciso mandar o código de rastreio para o cliente?","acceptedAnswer":{"@type":"Answer","text":"Precisa, e com prazo estimado. É a mensagem que mais reduz pergunta no WhatsApp. Um sistema manda sozinho no momento da postagem, por e-mail ou, no WhatsApp, pela API oficial com modelo aprovado e para quem aceitou receber; sem sistema, é uma tarefa de fim de dia que não pode ser pulada."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Confirmar, separar, avisar: o processo mínimo"
+words: 710
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Confirmar, separar, avisar: o processo mínimo
+
+![Cartaz editorial com o título “Confirmar, separar, avisar: o processo mínimo do pedido” e formas azul, vermelha e amarela da Avila Ops.](/midia/confirmar-separar-avisar-o-processo-minimo-67f25f7f-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+O processo mínimo de um pedido tem três estados: confirmado (o pagamento caiu), separado (a caixa está fechada e etiquetada) e avisado (o cliente recebeu o código de rastreio). Todo pedido está em um deles. Se você não sabe em qual, o pedido está perdido, mesmo que esteja em cima da bancada.
+
+Três estados bastam. Mais que isso vira burocracia que ninguém preenche. Menos que isso, e o pedido de 08/06 fica na bancada até o cliente perguntar no dia 11/06, véspera do Dia dos Namorados, onde está o presente.
+
+## Por que três estados e não um
+
+Com um único estado ("pedido"), você sabe que vendeu. Não sabe se já pode separar, se já separou, se já avisou. Cada pergunta dessas exige ir olhar: a conta do banco, a bancada, o WhatsApp.
+
+Com três estados, a pergunta "o que está atrasado?" tem resposta na tela. Confirmado há mais de um dia útil e não separado: fila de separação atrasada. Separado e não avisado: alguém esqueceu de mandar o rastreio. É o mínimo para saber onde a operação trava.
+
+E é o mínimo para dividir trabalho. Uma pessoa confirma, outra separa, uma automação avisa. Cada uma vê só a sua fila.
+
+## O que acontece em cada estado
+
+1.  Confirmar. O pagamento caiu de verdade. Pix é na hora. Cartão pode ter análise. Boleto compensa em até 3 dias úteis. O pedido só entra na fila de separação depois disso. Confirmar sem pagamento é separar o que pode não ser pago.
+2.  Separar. Pegar os itens conferindo variação (cor, tamanho), conferir a lista inteira antes de fechar, colar a etiqueta certa na caixa certa. Se a loja vende presente, aqui entra o cartão e a embalagem. Ao fechar, o estoque baixa, se ainda não baixou na venda.
+3.  Avisar. Postar e mandar o código de rastreio para o cliente, com o prazo estimado. Avisar não é "postei", é "aqui está o número, chega até tal dia". Isso corta a maior parte das mensagens de "cadê meu pedido".
+
+Cada transição tem um registro com hora. É isso que permite medir o prazo de despacho de verdade, não o que você acha que ele é.
+
+## Como fazer funcionar sem sistema e quando parar
+
+Sem sistema, funciona com três caixas físicas na bancada (confirmado, separado, pronto para postar) e uma lista impressa por pedido que vai junto. O rastreio é copiado à mão para o WhatsApp. Até uns 10 pedidos por dia, isso segura.
+
+Você sabe que passou do ponto quando:
+
+-   Um pedido pago ficou mais de dois dias sem separar e ninguém percebeu.
+-   Um cliente perguntou o rastreio e você precisou procurar.
+-   Duas pessoas separaram o mesmo pedido, ou nenhuma separou.
+-   Você não consegue dizer quantos pedidos estão em cada estado sem contar na mão.
+
+Qualquer um desses, em mês de pico, é o sinal. O sistema faz o que a caixa na bancada não faz: mostra a fila, marca o tempo e manda o rastreio sozinho.
+
+## O que fazer agora
+
+Escreva os três estados num papel e passe todos os pedidos abertos por eles hoje. O que não cabe em nenhum é o que estava perdido. Se sobrou pedido que você não sabia que existia, é hora de um sistema que mostra a fila e avisa o cliente sozinho. Sair da planilha sem perder o histórico: [avilaops.com/sistema-para-pequenas-empresas](/automacao-para-pequenas-empresas/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Quais são as etapas de um pedido em loja virtual?
+
+No mínimo, três: pagamento confirmado, pedido separado e embalado, cliente avisado com rastreio. Lojas maiores acrescentam "em análise", "em trânsito" e "entregue", mas as três primeiras são as que dependem de você.
+
+### Quando o pedido deve ser separado?
+
+No dia da confirmação do pagamento ou no próximo dia útil. Se o prazo de despacho anunciado é maior que isso, tudo bem, mas a fila precisa ser visível para ninguém estourar.
+
+### Preciso mandar o código de rastreio para o cliente?
+
+Precisa, e com prazo estimado. É a mensagem que mais reduz pergunta no WhatsApp. Um sistema manda sozinho no momento da postagem, por e-mail ou, no WhatsApp, pela API oficial com modelo aprovado e para quem aceitou receber; sem sistema, é uma tarefa de fim de dia que não pode ser pulada.

@@ -1,0 +1,68 @@
+---
+path: "/blog/o-que-e-reputacao-de-remetente"
+title: "O que é reputação de remetente de e-mail"
+description: "Reputação de remetente é a nota que Gmail e Outlook dão ao seu domínio pelo histórico de envios. Veja o que sobe, o que derruba e como proteger a sua."
+image: "https://avilaops.com/midia/o-que-e-reputacao-de-remetente-9c7ef5dd-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-reputacao-de-remetente"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é reputação de remetente","description":"Reputação de remetente é a nota que Gmail e Outlook dão ao seu domínio pelo histórico de envios. Veja o que sobe, o que derruba e como proteger a sua.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-reputacao-de-remetente-9c7ef5dd-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-reputacao-de-remetente-9c7ef5dd-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “O que é reputação de remetente de e-mail” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-reputacao-de-remetente","articleSection":"Presença","keywords":"E-mail","wordCount":520,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é reputação de remetente","item":"https://avilaops.com/blog/o-que-e-reputacao-de-remetente"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como consultar a reputação do meu domínio?","acceptedAnswer":{"@type":"Answer","text":"O Google oferece a ferramenta Postmaster Tools, gratuita, que mostra, para quem envia a contas Gmail, a taxa de marcação como spam, a autenticação e se o domínio cumpre as regras de envio. Desde 2025 ela não exibe mais a nota de reputação do domínio e do IP, e só mostra dados quando há volume relevante. Para empresa pequena, o teste prático de mandar para contas suas em Gmail, Outlook e Yahoo já diz muito."}},{"@type":"Question","name":"Reputação ruim tem conserto?","acceptedAnswer":{"@type":"Answer","text":"Tem, mas leva semanas. O caminho é parar o que derrubou, limpar a lista, enviar só para quem interage e subir o volume aos poucos. Não existe atalho pago."}},{"@type":"Question","name":"Trocar de domínio resolve?","acceptedAnswer":{"@type":"Answer","text":"Adia. Domínio novo começa sem histórico, o que também é ruim, e se o comportamento continuar o mesmo a nota cai de novo. Trocar de domínio só faz sentido quando o antigo foi comprometido por invasão."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que é reputação de remetente"
+words: 530
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é reputação de remetente
+
+![Cartaz editorial com o título “O que é reputação de remetente de e-mail” e formas azul, vermelha e amarela da Avila Ops.](/midia/o-que-e-reputacao-de-remetente-9c7ef5dd-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Reputação de remetente é a nota que cada provedor de e-mail atribui ao seu domínio e ao servidor que envia por você. Ela é calculada a partir do histórico: quantas pessoas abrem, quantas marcam como spam, quantos endereços não existem, se o volume muda de repente. Nota alta, caixa de entrada. Nota baixa, spam ou rejeição.
+
+Quem envia pouco sente o peso de cada envio. Um mês de e-mails bem-recebidos constrói uma reputação sólida, e um único disparo descuidado para uma lista velha pode derrubá-la em um dia.
+
+## O que sobe e o que derruba a reputação?
+
+Sobe quando o destinatário demonstra que quer a mensagem: abre, responde, clica, tira do spam, adiciona aos contatos. Sobe também quando o volume é regular e o domínio tem SPF, DKIM e DMARC corretos, que a gente explica em [O que são SPF, DKIM e DMARC, sem termo técnico](/blog/spf-dkim-dmarc-sem-termo-tecnico/).
+
+Derruba quando:
+
+-   alguém marca como spam. Uma marcação a cada 1.000 envios já é sinal amarelo para o Gmail.
+-   o endereço não existe e o servidor devolve a mensagem (bounce). Muitos endereços inválidos indicam lista comprada ou antiga.
+-   o volume salta. Domínio que manda 20 e-mails por dia e de repente manda 5.000 parece invadido.
+-   a mensagem cai numa armadilha: endereços mantidos por provedores e serviços antispam só para pegar quem envia sem permissão. Eles chegam a listas compradas, como mostramos em https://avilaops.com/guias/lista-comprada-destroi-a-entrega/.
+
+## A reputação é do domínio ou do endereço?
+
+Dos dois, e também do servidor. O Gmail avalia o domínio (suaempresa.com.br), o endereço de origem (IP) do servidor e o remetente específico. Se você usa um serviço de e-mail compartilhado, herda parte da reputação dos vizinhos. Se você usa e-mail gratuito, a reputação é do Google, não sua, e você não constrói nada.
+
+Por isso ter domínio próprio importa além da aparência. É ali que fica guardado o histórico de confiança que você constrói a cada e-mail entregue.
+
+## O que fazer agora
+
+Comece com o e-mail no seu domínio, autenticado desde o primeiro dia. Depois cuide da lista e do ritmo. A Avila Ops entrega contato@suaempresa.com.br por R$ 10 por caixa/mês, pronto hoje, sem taxa de instalação: [avilaops.com/email-profissional](/email-profissional/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Como consultar a reputação do meu domínio?
+
+O Google oferece a ferramenta Postmaster Tools, gratuita, que mostra, para quem envia a contas Gmail, a taxa de marcação como spam, a autenticação e se o domínio cumpre as regras de envio. Desde 2025 ela não exibe mais a nota de reputação do domínio e do IP, e só mostra dados quando há volume relevante. Para empresa pequena, o teste prático de mandar para contas suas em Gmail, Outlook e Yahoo já diz muito.
+
+### Reputação ruim tem conserto?
+
+Tem, mas leva semanas. O caminho é parar o que derrubou, limpar a lista, enviar só para quem interage e subir o volume aos poucos. Não existe atalho pago.
+
+### Trocar de domínio resolve?
+
+Adia. Domínio novo começa sem histórico, o que também é ruim, e se o comportamento continuar o mesmo a nota cai de novo. Trocar de domínio só faz sentido quando o antigo foi comprometido por invasão.

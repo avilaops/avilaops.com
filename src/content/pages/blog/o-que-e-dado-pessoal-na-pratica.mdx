@@ -1,0 +1,71 @@
+---
+path: "/blog/o-que-e-dado-pessoal-na-pratica"
+title: "O que é dado pessoal, na prática"
+description: "Dado pessoal é toda informação que identifica uma pessoa, do CPF à placa do carro. Veja o que entra, o que é dado sensível e como a empresa deve tratar."
+image: "https://avilaops.com/midia/o-que-e-dado-pessoal-na-pratica-a1c7fb5c-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-dado-pessoal-na-pratica"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é dado pessoal, na prática","description":"Dado pessoal é toda informação que identifica uma pessoa, do CPF à placa do carro. Veja o que entra, o que é dado sensível e como a empresa deve tratar.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-dado-pessoal-na-pratica-a1c7fb5c-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-dado-pessoal-na-pratica-a1c7fb5c-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “O que é dado pessoal, na prática” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-dado-pessoal-na-pratica","articleSection":"Operação","keywords":"Legal","wordCount":529,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é dado pessoal, na prática","item":"https://avilaops.com/blog/o-que-e-dado-pessoal-na-pratica"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Número de telefone é dado pessoal?","acceptedAnswer":{"@type":"Answer","text":"Sim. Telefone identifica uma pessoa, mesmo sem o nome ao lado. A lista de contatos do WhatsApp da empresa é um banco de dados pessoais e precisa de motivo e proteção."}},{"@type":"Question","name":"Dado público, como o que está no Instagram, ainda é protegido?","acceptedAnswer":{"@type":"Answer","text":"É. A pessoa ter publicado o dado não libera o uso para qualquer fim. Copiar seguidores de um concorrente para disparar mensagem é tratamento de dado pessoal que dificilmente encontra base legal."}},{"@type":"Question","name":"Dado anonimizado sai da LGPD?","acceptedAnswer":{"@type":"Answer","text":"Sai, se não houver como voltar à pessoa. Um relatório com \"120 clientes compraram em fevereiro\" é anônimo. Uma lista com nomes e valores não. Veja o que a lei exige em O que é a LGPD e a quem ela se aplica."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que é dado pessoal, na prática"
+words: 540
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é dado pessoal, na prática
+
+![Cartaz editorial com o título “O que é dado pessoal, na prática” e formas azul, vermelha e amarela da Avila Ops.](/midia/o-que-e-dado-pessoal-na-pratica-a1c7fb5c-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Dado pessoal é qualquer informação que identifique uma pessoa ou permita identificá-la. É a definição do art. 5 da LGPD, Lei 13.709/2018. Nome, CPF, telefone, e-mail, endereço, foto, placa do carro, número do pedido ligado a um cliente. Não precisa ser secreto para ser protegido.
+
+Quase todo pequeno negócio acha que "não guarda dado". Guarda. O caderno de fiado tem nome e valor devido. O WhatsApp tem número, foto e conversa. A maquininha tem os últimos dígitos do cartão. Cada um desses lugares está sob a lei.
+
+## O que conta como dado pessoal?
+
+Vale a regra do "dá para chegar na pessoa". Se, sozinha ou combinada com outra informação, ela leva a alguém, é dado pessoal. Um e-mail genérico como contato@empresa.com.br não é. O e-mail joao.silva@empresa.com.br é.
+
+Dados de pessoa jurídica não entram. O CNPJ da empresa fornecedora não é dado pessoal; no MEI, em que empresa e dono se confundem, trate como se fosse. O nome e o celular do vendedor que atende você são.
+
+Existe uma categoria com regra mais dura: o dado sensível. Saúde, biometria, convicção religiosa, opinião política, filiação a sindicato, vida sexual, origem racial ou étnica, dado genético (art. 5º, II). Uma nutricionista ou uma academia com catraca por digital tratam dado sensível todo dia. Para esses, a lei tem bases legais próprias, no art. 11, e pede cuidado redobrado.
+
+## Onde a pequena empresa guarda dado sem perceber?
+
+Estes aparecem nos diagnósticos que a gente faz:
+
+-   Planilha de clientes no Google Drive compartilhada com "qualquer pessoa com o link".
+-   Formulário do site que envia tudo para um e-mail pessoal.
+-   Foto do documento do cliente que ficou no WhatsApp do vendedor.
+-   Comprovante de Pix com nome e CPF salvo na galeria do celular.
+-   Lista de aniversariantes no caderno da recepção.
+
+Nenhum desses é proibido. O que a lei pede é saber que o dado está ali, ter motivo para ele estar e protegê-lo. Foto de RG guardada "por via das dúvidas" não tem motivo. Apaga.
+
+## O que fazer agora
+
+Abra o celular da empresa e o Drive e anote os cinco lugares onde há nome, telefone ou documento de cliente. Marque qual deles guarda dado sensível. Esse é o mapa que os guias seguintes usam, começando por [Quem é o titular dos dados e quais direitos ele tem](/blog/titular-dos-dados-quem-e-e-direitos/). Se quiser uma conversa para ver o que está exposto, chame: [avilaops.com/contato](/contato/) ou WhatsApp [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Número de telefone é dado pessoal?
+
+Sim. Telefone identifica uma pessoa, mesmo sem o nome ao lado. A lista de contatos do WhatsApp da empresa é um banco de dados pessoais e precisa de motivo e proteção.
+
+### Dado público, como o que está no Instagram, ainda é protegido?
+
+É. A pessoa ter publicado o dado não libera o uso para qualquer fim. Copiar seguidores de um concorrente para disparar mensagem é tratamento de dado pessoal que dificilmente encontra base legal.
+
+### Dado anonimizado sai da LGPD?
+
+Sai, se não houver como voltar à pessoa. Um relatório com "120 clientes compraram em fevereiro" é anônimo. Uma lista com nomes e valores não. Veja o que a lei exige em O que é a LGPD e a quem ela se aplica.

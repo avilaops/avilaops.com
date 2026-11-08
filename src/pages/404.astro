@@ -1,0 +1,33 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+const page: CollectionEntry<'pages'>['data'] = {
+  path: '/404',
+  language: 'pt-BR',
+  title: 'Página não encontrada | Avila Ops',
+  description: 'Encontre soluções e conhecimento para sua empresa.',
+  kind: 'landing',
+  canonical: 'https://avilaops.com/404/',
+  schemas: [],
+  image: '',
+  category: '',
+  heading: 'Vamos encontrar o que você precisa.',
+  words: 0,
+  author: 'Equipe Avila Ops',
+  published: '',
+  modified: '',
+};
+---
+
+<PageLayout page={page}>
+  <p class="eyebrow">404 · Um caminho diferente</p>
+  <h1>Vamos encontrar o que você precisa.</h1>
+  <p>
+    Esta página não está disponível. Explore a biblioteca ou converse com a
+    nossa equipe.
+  </p>
+  <div class="content-actions">
+    <a href="/blog/">Explorar a biblioteca</a>
+    <a href="/contato/">Falar com a equipe</a>
+  </div>
+</PageLayout>

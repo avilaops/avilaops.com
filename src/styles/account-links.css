@@ -1,0 +1,73 @@
+.account-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.account-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid var(--accent-border);
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background 0.2s;
+}
+.account-links .account-login {
+  color: var(--ink);
+  background: white;
+}
+.account-links .account-login:hover {
+  background: var(--accent-soft);
+}
+.account-links .account-signup {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.account-links .account-signup:hover {
+  background: var(--accent-strong);
+}
+.menu-account-links {
+  grid-column: 1 / -1;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  .header-inner {
+    gap: 18px;
+  }
+  .header-contact {
+    display: none;
+  }
+  .header-inner > .language-link {
+    margin-left: auto;
+  }
+  .desktop-nav {
+    gap: 18px;
+    margin-left: 0;
+  }
+}
+@media (max-width: 900px) {
+  .header-account-links {
+    display: none;
+  }
+  .international-header,
+  .inner-page .international-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 15px;
+    gap: 14px;
+  }
+  .international-header .header-account-links {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+  .menu-account-links a {
+    flex: 1;
+  }
+}

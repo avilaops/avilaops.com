@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import { services as catalog } from '../../data/home';
+import { icons } from './icons';
+const services = catalog.map((s) => ({ ...s, icon: icons[s.icon] }));
+---
+
+<section class="home-section solutions-section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Comece pelo que faz diferença</p>
+        <h2>
+          Tecnologia que entende
+          <br />o seu próximo passo.
+        </h2>
+      </div>
+      <p>
+        Você não precisa fazer tudo de uma vez. Precisa de uma estrutura que
+        faça sentido agora e acompanhe o que vem depois.
+      </p>
+    </div>
+    <div class="solution-grid">
+      {services.map((s) => (
+        <a class="solution-card" href={s.href}>
+          <div class="service-icon">
+            <s.icon size={25} strokeWidth={1.5} />
+          </div>
+          <small>{s.label}</small>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <span>
+            Conheça a solução <ArrowUpRight size={17} />
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

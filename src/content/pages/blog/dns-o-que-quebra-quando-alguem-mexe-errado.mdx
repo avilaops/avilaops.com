@@ -1,0 +1,86 @@
+---
+path: "/blog/dns-o-que-quebra-quando-alguem-mexe-errado"
+title: "DNS: o que quebra quando alguém mexe errado"
+description: "Um registro de DNS apagado ou trocado por engano derruba site, e-mail ou os dois. Os cinco erros mais comuns, o que cada um quebra e como evitar."
+image: "https://avilaops.com/midia/dns-o-que-quebra-quando-alguem-mexe-errado-9cfef475-1200.webp"
+canonical: "https://avilaops.com/blog/dns-o-que-quebra-quando-alguem-mexe-errado"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"TechArticle","headline":"DNS: o que quebra quando alguém mexe errado","description":"Um registro de DNS apagado ou trocado por engano derruba site, e-mail ou os dois. Os cinco erros mais comuns, o que cada um quebra e como evitar.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/dns-o-que-quebra-quando-alguem-mexe-errado-9cfef475-1200.webp","contentUrl":"https://avilaops.com/midia/dns-o-que-quebra-quando-alguem-mexe-errado-9cfef475-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “DNS: o que quebra quando alguém mexe errado” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/dns-o-que-quebra-quando-alguem-mexe-errado","articleSection":"Presença","keywords":"Domínio","wordCount":849,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"DNS: o que quebra quando alguém mexe errado","item":"https://avilaops.com/blog/dns-o-que-quebra-quando-alguem-mexe-errado"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mudei o DNS e o site saiu do ar. O que fazer?","acceptedAnswer":{"@type":"Answer","text":"Compare a lista atual com a anterior. Se o registro do site (A ou CNAME) aponta para um lugar onde o site não existe, volte ao valor antigo. Se você não tem a lista anterior, peça à hospedagem antiga o endereço correto. A volta também leva até 48h para valer em todo lugar."}},{"@type":"Question","name":"Por que meu e-mail parou de funcionar depois de mudar o site?","acceptedAnswer":{"@type":"Answer","text":"Quase sempre porque o registro MX foi apagado ou trocado junto com os do site. Recrie o MX com os valores que o seu serviço de e-mail informa e confira os registros SPF e DKIM. As mensagens enviadas no intervalo podem ter sido devolvidas ao remetente."}},{"@type":"Question","name":"Quanto tempo o DNS leva para propagar?","acceptedAnswer":{"@type":"Answer","text":"De minutos a 48 horas, dependendo do tempo de vida (TTL) configurado antes da mudança. Reduzir o TTL um dia antes acelera a troca. Se passou de 48h e ainda não funciona, o problema não é propagação; é o registro."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "DNS: o que quebra quando alguém mexe errado"
+words: 866
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# DNS: o que quebra quando alguém mexe errado
+
+![Cartaz editorial com o título “DNS: o que quebra quando alguém mexe errado” e formas azul, vermelha e amarela da Avila Ops.](/midia/dns-o-que-quebra-quando-alguem-mexe-errado-9cfef475-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Um registro de DNS errado quebra uma coisa de cada vez, e a coisa quebrada diz qual registro foi: site fora do ar aponta para o registro do endereço (A ou CNAME); e-mail que parou de chegar aponta para o registro de correio (MX); e-mail que vai para spam aponta para os registros de autenticação (SPF, DKIM, DMARC); tudo fora do ar de uma vez aponta para os servidores de nome (NS) trocados. Saber isso reduz um dia de pânico a 15 minutos de conferência.
+
+A lista de endereços que o DNS representa está explicada no guia básico: [O que é DNS, sem termo técnico](/blog/o-que-e-dns-sem-termo-tecnico/). O problema começa quando alguém edita essa lista sem saber o que cada linha faz.
+
+## Quais são os cinco erros mais comuns?
+
+Os casos abaixo são o que chega para a Avila Ops resolver.
+
+1.  Apagar o registro MX ao trocar de hospedagem. O fornecedor novo configura o site e "limpa" o DNS. O site sobe, o e-mail para. Ninguém percebe até um cliente avisar que o e-mail voltou.
+2.  Apontar o site para o servidor novo antes de o site existir lá. O DNS muda, o visitante chega numa página em branco ou numa tela padrão da hospedagem. Ordem certa: site pronto no novo, depois o DNS.
+3.  Trocar os servidores de nome (NS) inteiros para o novo fornecedor sem copiar os registros antigos. Todos os apontamentos somem de uma vez: site, e-mail, loja, subdomínios, verificação do Google.
+4.  Duplicar registro com o mesmo nome. Dois registros A para o mesmo endereço, um para o servidor velho e outro para o novo. O site abre para parte das pessoas e dá erro para as outras.
+5.  Esquecer os registros de autenticação de e-mail (SPF, DKIM) ao mudar de serviço de e-mail. O e-mail sai, mas cai em spam ou é recusado. Quando cai em spam, ninguém avisa o remetente.
+
+## O que cada erro quebra e como reconhecer?
+
+| Sintoma | Registro provável | Primeira conferência |
+| --- | --- | --- |
+| Site fora do ar, e-mail funcionando | A ou CNAME do site | O endereço aponta para a hospedagem certa? |
+| E-mail parou de chegar, site no ar | MX | Os servidores de correio do seu serviço de e-mail estão lá? |
+| E-mail sai mas cai em spam | SPF, DKIM, DMARC | Os registros do serviço de e-mail existem e estão iguais ao que ele pede? |
+| Site e e-mail fora do ar juntos | NS ou domínio vencido | Os servidores de nome são os esperados? O domínio está pago? |
+| Site abre para uns e não para outros | Registro duplicado ou propagação em curso | Há dois registros com o mesmo nome? Faz menos de 48h da mudança? |
+| Loja, blog ou subdomínio sumiu, resto normal | Registro do subdomínio apagado | O nome (loja., blog.) ainda está na lista? |
+
+A definição de cada tipo de registro está no glossário: [avilaops.com/glossario/dns](/glossario-dns/).
+
+## Como mexer no DNS sem quebrar nada?
+
+Exporte ou fotografe a lista atual. É a única forma de voltar atrás se algo der errado. Sem cópia, a lista antiga desaparece com o primeiro salvar.
+
+Mude um registro por vez e teste. Trocou o do site, confira o site. Trocou o MX, mande um e-mail de teste de uma conta externa. Nunca mude cinco linhas de uma vez.
+
+Nunca troque os servidores de nome (NS) sem antes recriar todos os registros no destino. O NS é o endereço da própria lista; trocar sem copiar é jogar a lista fora.
+
+Reduza o tempo de vida (TTL) do registro um dia antes da mudança. Isso faz a internet consultar a lista com mais frequência e a troca valer mais rápido. Depois, volte ao valor normal.
+
+Mexa em horário de movimento baixo e com alguém [monitorando](/blog/o-que-e-monitoramento-de-site/). E se o fornecedor de site pede acesso ao DNS para "só apontar", peça antes a lista do que ele vai mudar.
+
+## O que fazer agora
+
+Exporte a lista de DNS do seu domínio hoje e guarde num lugar seu. Se alguém vai mexer nela neste mês, peça a lista de mudanças por escrito e confira contra a tabela acima. Domínio no seu nome, renovação automática, sem susto: [avilaops.com/dominio-e-hospedagem](/dominio-e-hospedagem/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Mudei o DNS e o site saiu do ar. O que fazer?
+
+Compare a lista atual com a anterior. Se o registro do site (A ou CNAME) aponta para um lugar onde o site não existe, volte ao valor antigo. Se você não tem a lista anterior, peça à hospedagem antiga o endereço correto. A volta também leva até 48h para valer em todo lugar.
+
+### Por que meu e-mail parou de funcionar depois de mudar o site?
+
+Quase sempre porque o registro MX foi apagado ou trocado junto com os do site. Recrie o MX com os valores que o seu serviço de e-mail informa e confira os registros SPF e DKIM. As mensagens enviadas no intervalo podem ter sido devolvidas ao remetente.
+
+### Quanto tempo o DNS leva para propagar?
+
+De minutos a 48 horas, dependendo do tempo de vida (TTL) configurado antes da mudança. Reduzir o TTL um dia antes acelera a troca. Se passou de 48h e ainda não funciona, o problema não é propagação; é o registro.

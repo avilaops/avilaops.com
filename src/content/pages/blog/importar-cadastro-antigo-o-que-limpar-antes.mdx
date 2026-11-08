@@ -1,0 +1,81 @@
+---
+path: "/blog/importar-cadastro-antigo-o-que-limpar-antes"
+title: "Importar cadastro antigo: o que limpar antes"
+description: "Cadastro antigo importado sem limpeza vira cliente em triplicado e produto sem preço. Veja os sete problemas mais comuns e a ordem certa de limpar cada um."
+image: "https://avilaops.com/midia/importar-cadastro-antigo-o-que-limpar-antes-9bc1da79-1200.webp"
+canonical: "https://avilaops.com/blog/importar-cadastro-antigo-o-que-limpar-antes"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"TechArticle","headline":"Importar cadastro antigo: o que limpar antes","description":"Cadastro antigo importado sem limpeza vira cliente em triplicado e produto sem preço. Veja os sete problemas mais comuns e a ordem certa de limpar cada um.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/importar-cadastro-antigo-o-que-limpar-antes-9bc1da79-1200.webp","contentUrl":"https://avilaops.com/midia/importar-cadastro-antigo-o-que-limpar-antes-9bc1da79-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “Importar cadastro antigo: o que limpar antes” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/importar-cadastro-antigo-o-que-limpar-antes","articleSection":"Operação","keywords":"Sistema","wordCount":756,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"Importar cadastro antigo: o que limpar antes","item":"https://avilaops.com/blog/importar-cadastro-antigo-o-que-limpar-antes"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como limpar cadastro de clientes duplicados?","acceptedAnswer":{"@type":"Answer","text":"Ordene por telefone e por e-mail, não por nome. Registros com o mesmo contato são a mesma pessoa. Escolha um como principal, mova o histórico dos outros para ele e apague o resto. Faça isso antes de importar, na planilha."}},{"@type":"Question","name":"Preciso importar todos os clientes antigos para o sistema?","acceptedAnswer":{"@type":"Answer","text":"Não. Importe quem comprou nos últimos 12 a 24 meses e quem tem relação ativa. O restante fica arquivado na planilha congelada. Cadastro menor e limpo é mais útil que cadastro grande e sujo."}},{"@type":"Question","name":"Posso importar CPF e dados pessoais do cadastro antigo?","acceptedAnswer":{"@type":"Answer","text":"Só o que tem finalidade hoje: emitir nota, entregar, atender. CPF de quem não compra há anos e sem obrigação fiscal de guardar não deve ser importado. Pela LGPD, dado sem finalidade não deveria ficar guardado, e o sistema novo é o momento de reduzir esse risco."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Importar cadastro antigo: o que limpar antes"
+words: 774
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Importar cadastro antigo: o que limpar antes
+
+![Cartaz editorial com o título “Importar cadastro antigo: o que limpar antes” e formas azul, vermelha e amarela da Avila Ops.](/midia/importar-cadastro-antigo-o-que-limpar-antes-9bc1da79-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Antes de importar um cadastro antigo, limpe sete coisas: duplicados, nomes escritos de jeitos diferentes, campos obrigatórios vazios, formatos misturados (telefone, CEP, valor), registros de teste, registros mortos e dados que você não tem mais motivo para guardar. Nessa ordem. Cadastro importado sujo é cadastro sujo com mais custo.
+
+Para pequena empresa, o cadastro antigo é a soma de anos de pressa: o cliente anotado no WhatsApp, o produto cadastrado duas vezes com nomes diferentes, o telefone com e sem DDD. Nada disso doía na planilha porque a planilha aceita tudo. O sistema vai recusar ou, pior, aceitar e multiplicar.
+
+## Os sete problemas, na ordem de limpar
+
+| Ordem | Problema | Como aparece | O que fazer |
+| --- | --- | --- | --- |
+| 1 | Registros de teste e lixo | "Teste", "asdf", cliente com telefone 000 | Apagar |
+| 2 | Registros mortos | Produto que não vende há 2 anos, cliente sem compra há mais de 2 | Arquivar fora do sistema, não importar |
+| 3 | Duplicados exatos | Mesma linha repetida | Manter uma |
+| 4 | Duplicados por escrita | "Maria Silva", "maria silva", "M. Silva", mesmo telefone | Unificar em um, mantendo o histórico de todos |
+| 5 | Formato misturado | Telefone com e sem DDD, CEP com e sem hífen, valor "R$ 79,00" e "79" | Padronizar cada coluna para um formato só |
+| 6 | Campo obrigatório vazio | Produto sem preço, cliente sem contato, pedido sem data | Preencher ou decidir que não entra |
+| 7 | Dado sem motivo para guardar | CPF de quem comprou uma vez em 2022, data de nascimento que ninguém usa | Não importar |
+
+A ordem importa porque cada etapa reduz o trabalho da seguinte. Apagar teste e arquivar morto antes de unificar duplicados pode cortar a lista pela metade.
+
+## Como achar duplicado quando o nome é diferente
+
+Nome não identifica pessoa. Telefone e e-mail identificam. Para cliente, ordene a lista por telefone: dois nomes com o mesmo número são a mesma pessoa. Depois por e-mail. O que sobrar sem telefone nem e-mail é cliente que você não consegue contatar, e a pergunta é se ele deve entrar.
+
+Para produto, o identificador é o código de barras ou o código interno. Sem código, é nome mais variação. "Caneca branca 300ml" e "Caneca 300 ml branca" são o mesmo produto, e o sistema vai criar dois se você não unificar antes.
+
+Um limite: unificar exige decidir qual registro é o principal e o que fazer com o histórico do outro. Pedidos da "M. Silva" precisam ir para a "Maria Silva" unificada, não sumir.
+
+## O que não importar, e por que isso é uma decisão
+
+O item 7 da tabela costuma ser pulado, e é o mais importante. A LGPD pede que todo dado pessoal tenha uma finalidade e que você guarde só o necessário para ela (art. 6º). CPF de quem comprou uma vez há três anos, sem nota fiscal a manter, dificilmente tem finalidade. Importar é aumentar o que você precisa proteger.
+
+Regra prática: para cada coluna de dado pessoal, pergunte "para que uso isso hoje?". Se a resposta é "pode ser útil um dia", não importa. Guarde na planilha congelada, no arquivo, e importe só o que tem uso.
+
+O mesmo vale para o registro morto. Cliente sem compra há mais de dois anos entra no sistema como um contato que você não vai usar, mas que aparece em toda busca e em toda contagem. Arquivar é mais honesto que importar.
+
+## O que fazer agora
+
+Exporte a sua lista de clientes e ordene por telefone. O número de linhas com telefone repetido é a medida da limpeza que falta. Se passa de 10%, a limpeza vem antes de qualquer importação. A Avila Ops faz a migração com a limpeza incluída no escopo, e o escopo vem em 48h: [avilaops.com/sistema-para-pequenas-empresas](/automacao-para-pequenas-empresas/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Como limpar cadastro de clientes duplicados?
+
+Ordene por telefone e por e-mail, não por nome. Registros com o mesmo contato são a mesma pessoa. Escolha um como principal, mova o histórico dos outros para ele e apague o resto. Faça isso antes de importar, na planilha.
+
+### Preciso importar todos os clientes antigos para o sistema?
+
+Não. Importe quem comprou nos últimos 12 a 24 meses e quem tem relação ativa. O restante fica arquivado na planilha congelada. Cadastro menor e limpo é mais útil que cadastro grande e sujo.
+
+### Posso importar CPF e dados pessoais do cadastro antigo?
+
+Só o que tem finalidade hoje: emitir nota, entregar, atender. CPF de quem não compra há anos e sem obrigação fiscal de guardar não deve ser importado. Pela LGPD, dado sem finalidade não deveria ficar guardado, e o sistema novo é o momento de reduzir esse risco.

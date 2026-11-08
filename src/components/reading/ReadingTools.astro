@@ -1,0 +1,50 @@
+---
+import { ArrowUp } from 'lucide-react';
+---
+
+<progress
+  class="reading-progress"
+  max="100"
+  value="0"
+  aria-label="Progresso da leitura"
+></progress>
+<a
+  class="back-to-reading"
+  href="#conteudo"
+  aria-label="Voltar ao início do artigo"
+  hidden
+>
+  <ArrowUp size={19} />
+</a>
+<script>
+  import { readingProgress } from '../../lib/reading';
+  const content = document.querySelector<HTMLElement>('.reading-content');
+  const meter =
+    document.querySelector<HTMLProgressElement>('.reading-progress');
+  const back = document.querySelector<HTMLAnchorElement>('.back-to-reading');
+  if (content && meter && back) {
+    let scheduled = false;
+    const update = () => {
+      scheduled = false;
+      const box = content.getBoundingClientRect();
+      meter.value = readingProgress(
+        window.scrollY,
+        box.top + window.scrollY,
+        box.height,
+        window.innerHeight,
+      );
+      meter.classList.toggle('is-reading', window.scrollY > 100);
+      back.hidden = window.scrollY < 600;
+    };
+    const schedule = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    document.addEventListener('toggle', schedule, true);
+    new ResizeObserver(schedule).observe(content);
+    update();
+  }
+</script>

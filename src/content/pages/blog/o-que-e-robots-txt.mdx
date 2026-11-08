@@ -1,0 +1,65 @@
+---
+path: "/blog/o-que-e-robots-txt"
+title: "O que é o arquivo robots.txt"
+description: "O robots.txt é o arquivo que diz aos robôs de busca por onde podem passar no seu site. Saiba o que ele controla e o erro que tira você do Google."
+image: "https://avilaops.com/midia/o-que-e-robots-txt-424735e4-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-robots-txt"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é o arquivo robots.txt","description":"O robots.txt é o arquivo que diz aos robôs de busca por onde podem passar no seu site. Saiba o que ele controla e o erro que tira você do Google.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-robots-txt-424735e4-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-robots-txt-424735e4-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “O que é o arquivo robots.txt” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-robots-txt","articleSection":"Presença","keywords":"SEO","wordCount":485,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é o arquivo robots.txt","item":"https://avilaops.com/blog/o-que-e-robots-txt"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso usar o robots.txt para esconder uma página do Google?","acceptedAnswer":{"@type":"Answer","text":"Não com segurança. Ele impede a leitura, não a indexação. Para uma página não aparecer, use a marcação noindex e deixe o robô ler a página."}},{"@type":"Question","name":"O robots.txt vale para as inteligências artificiais também?","acceptedAnswer":{"@type":"Answer","text":"Vale para os robôs que respeitam o padrão, e os principais coletores de IA declaram respeitar. Há um arquivo separado, o llms.txt, pensado para orientar IAs; a gente explica no guia sobre o que é o llms.txt."}},{"@type":"Question","name":"Meu site não tem robots.txt. Preciso criar?","acceptedAnswer":{"@type":"Answer","text":"Não é obrigatório. Sem o arquivo, o Google rastreia tudo. Crie quando tiver algo a bloquear (área de login, filtros de loja) ou para apontar o sitemap."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que é o arquivo robots.txt"
+words: 495
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é o arquivo robots.txt
+
+![Cartaz editorial com o título “O que é o arquivo robots.txt” e formas azul, vermelha e amarela da Avila Ops.](/midia/o-que-e-robots-txt-424735e4-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+O robots.txt é um arquivo de texto simples, que fica na raiz do seu domínio (suaempresa.com.br/robots.txt), com instruções para os robôs de busca sobre quais partes do site eles podem ou não visitar. É a primeira coisa que o robô do Google lê ao chegar. Serve para poupar o robô de áreas inúteis, não para esconder páginas.
+
+Ele importa mais pelo que pode dar errado do que pelo que faz de bom. Um único comando errado nesse arquivo bloqueia o site inteiro para o Google, e o site continua abrindo normalmente para você.
+
+## O que o robots.txt controla e o que não controla?
+
+Ele controla o rastreio: diz "não entre nessa pasta" ou "pode entrar em tudo". Uso comum: bloquear a área administrativa, resultados de busca interna, carrinho de compras, páginas de filtro que geram milhares de combinações inúteis.
+
+Ele não controla a indexação. Se uma página bloqueada no robots.txt recebe links de fora, o Google pode indexá-la mesmo sem ler o conteúdo, mostrando só o endereço. Para tirar uma página do Google de verdade, o comando é outro: a marcação noindex dentro da própria página, que o robô precisa conseguir ler. Bloquear no robots.txt e colocar noindex ao mesmo tempo anula o noindex, porque o robô nunca chega a vê-lo.
+
+Uma escola de idiomas em Rio Preto trocou de site em janeiro. O desenvolvedor deixou o site novo em ambiente de teste com Disallow: / (bloqueia tudo) e esqueceu de remover ao publicar. Em março, o site havia sumido do Google.
+
+## Como confiro o meu?
+
+Digite seudominio.com.br/robots.txt no navegador. Se abrir um texto curto, leia. A linha perigosa é Disallow: / logo abaixo de User-agent: \*. Isso bloqueia tudo para todos.
+
+É bom incluir no arquivo a linha Sitemap: com o endereço do seu [mapa do site](/blog/para-que-serve-o-sitemap/); assim o robô acha os dois de uma vez.
+
+## O que fazer agora
+
+Abra o seu robots.txt agora e procure por Disallow: /. Se estiver lá e o site é público, isso precisa sair hoje. Na Avila Ops, o robots.txt é revisado antes de todo site ir ao ar e depois de toda migração; faz parte do site que o Google entende: [avilaops.com/presenca-digital-para-pequenas-empresas](/presenca-digital-para-pequenas-empresas/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Posso usar o robots.txt para esconder uma página do Google?
+
+Não com segurança. Ele impede a leitura, não a indexação. Para uma página não aparecer, use a marcação noindex e deixe o robô ler a página.
+
+### O robots.txt vale para as inteligências artificiais também?
+
+Vale para os robôs que respeitam o padrão, e os principais coletores de IA declaram respeitar. Há um arquivo separado, o llms.txt, pensado para orientar IAs; a gente explica no guia sobre o que é o llms.txt.
+
+### Meu site não tem robots.txt. Preciso criar?
+
+Não é obrigatório. Sem o arquivo, o Google rastreia tudo. Crie quando tiver algo a bloquear (área de login, filtros de loja) ou para apontar o sitemap.

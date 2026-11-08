@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import KnowledgeHub from '../components/KnowledgeHub.jsx';
+import CodeBlock from '../components/mdx/CodeBlock.astro';
+import {
+  assertUniquePagePaths,
+  createLibraryIndex,
+  relatedArticles,
+  toPageSlug,
+} from '../lib/content';
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  assertUniquePagePaths(pages);
+  return pages.map((page) => ({
+    params: { slug: toPageSlug(page.data.path) },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const all = await getCollection('pages');
+const contentIndex = page.data.path === '/blog' ? createLibraryIndex(all) : [];
+const related = page.data.kind === 'article' ? relatedArticles(all, page) : [];
+---
+
+<PageLayout page={page.data} toc={headings} related={related}>
+  {page.data.path === '/blog' ? (
+    <KnowledgeHub client:load entries={contentIndex} />
+  ) : (
+    <Content components={{ pre: CodeBlock }} />
+  )}
+</PageLayout>

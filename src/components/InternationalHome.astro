@@ -1,0 +1,68 @@
+---
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { site } from '../data/site';
+const services = [
+  {
+    title: 'Websites & e-commerce',
+    text: 'Fast, accessible websites and online stores built around your business.',
+  },
+  {
+    title: 'CRM & business systems',
+    text: 'Connect customer relationships, sales processes and daily operations.',
+  },
+  {
+    title: 'Automation & integration',
+    text: 'Reduce repetitive work with dependable workflows and connected applications.',
+  },
+];
+---
+
+<div class="home-gradient" aria-hidden="true"></div>
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <p class="eyebrow">Digital operations for growing businesses</p>
+    <h1 id="hero-title">Technology that works for your business.</h1>
+    <p class="hero-description">
+      Avila Ops builds business websites, online stores, digital experiences,
+      workflow automations and connected software that help companies build
+      trust, work smarter and grow.
+    </p>
+    <div class="hero-actions">
+      <a
+        class="button primary"
+        href={`mailto:${site.email}?subject=Let's%20work%20together`}
+      >
+        Talk to us <ArrowUpRight size={17} />
+      </a>
+      <a class="hero-secondary" href="#services">
+        What we do <ArrowRight size={16} />
+      </a>
+    </div>
+    <p class="hero-note">
+      Serving businesses remotely, including clients in the United States.
+    </p>
+  </div>
+</section>
+<section
+  class="container international-services"
+  id="services"
+  aria-labelledby="services-title"
+>
+  <p class="eyebrow">What we do</p>
+  <h2 id="services-title">Connected technology for your operation.</h2>
+  <div class="resource-grid">
+    {services.map((service) => (
+      <article class="resource-card">
+        <h3>{service.title}</h3>
+        <p>{service.text}</p>
+      </article>
+    ))}
+  </div>
+  <div class="international-contact">
+    <h2>Build with Avila Ops</h2>
+    <p>Tell us about your business and the experience you want to create.</p>
+    <a class="button primary" href={`mailto:${site.email}`}>
+      Contact Avila Ops <ArrowUpRight size={16} />
+    </a>
+  </div>
+</section>

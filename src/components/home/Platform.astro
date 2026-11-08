@@ -1,0 +1,44 @@
+---
+import { ArrowUpRight, Layers3 } from 'lucide-react';
+import { products as catalog } from '../../data/site';
+import { icons } from './icons';
+const products = catalog.map((p) => ({ ...p, icon: icons[p.icon] }));
+---
+
+<section class="platform-section">
+  <div class="container platform-inner">
+    <div class="platform-intro">
+      <p class="eyebrow">Uma operação mais conectada</p>
+      <h2>
+        Ferramentas diferentes.
+        <br />
+        <span>A mesma direção.</span>
+      </h2>
+      <p>
+        Seu negócio tem seu próprio jeito de funcionar. Nossos produtos ajudam a
+        organizar cada parte, sem perder a visão do todo.
+      </p>
+      <a class="button light" href="/contato/">
+        Encontre a sua combinação <ArrowUpRight size={16} />
+      </a>
+      <div class="platform-caption">
+        <Layers3 size={19} />
+        <span>
+          Da primeira presença digital
+          <br />à gestão do dia a dia.
+        </span>
+      </div>
+    </div>
+    <div class="product-grid">
+      {products.map((p) => (
+        <a href={p.href} class="product-card">
+          <p.icon size={24} strokeWidth={1.5} />
+          <h3>{p.name}</h3>
+          <strong>{p.text}</strong>
+          <p>{p.detail}</p>
+          <ArrowUpRight className="product-arrow" size={18} />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

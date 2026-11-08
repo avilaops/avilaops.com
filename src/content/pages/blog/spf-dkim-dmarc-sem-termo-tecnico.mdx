@@ -1,0 +1,67 @@
+---
+path: "/blog/spf-dkim-dmarc-sem-termo-tecnico"
+title: "SPF, DKIM e DMARC explicados sem termo técnico"
+description: "SPF, DKIM e DMARC são três registros que provam que o e-mail saiu da sua empresa. Entenda cada um em uma frase e confira se o seu domínio tem os três."
+image: "https://avilaops.com/midia/spf-dkim-dmarc-sem-termo-tecnico-03b8ab98-1200.webp"
+canonical: "https://avilaops.com/blog/spf-dkim-dmarc-sem-termo-tecnico"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que são SPF, DKIM e DMARC, sem termo técnico","description":"SPF, DKIM e DMARC são três registros que provam que o e-mail saiu da sua empresa. Entenda cada um em uma frase e confira se o seu domínio tem os três.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/spf-dkim-dmarc-sem-termo-tecnico-03b8ab98-1200.webp","contentUrl":"https://avilaops.com/midia/spf-dkim-dmarc-sem-termo-tecnico-03b8ab98-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “SPF, DKIM e DMARC explicados sem termo técnico” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/spf-dkim-dmarc-sem-termo-tecnico","articleSection":"Presença","keywords":"E-mail","wordCount":488,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que são SPF, DKIM e DMARC, sem termo técnico","item":"https://avilaops.com/blog/spf-dkim-dmarc-sem-termo-tecnico"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Preciso configurar SPF, DKIM e DMARC eu mesmo?","acceptedAnswer":{"@type":"Answer","text":"Não. Quem administra o seu domínio e o seu e-mail faz isso em minutos, desde que tenha acesso ao DNS. O que você precisa é cobrar que os três estejam ativos."}},{"@type":"Question","name":"SPF, DKIM e DMARC funcionam para e-mail gratuito, como Gmail?","acceptedAnswer":{"@type":"Answer","text":"Não do seu lado. Em um endereço @gmail.com, o domínio é do Google, e os registros são dele. Você só controla esses registros quando o e-mail está no seu próprio domínio."}},{"@type":"Question","name":"Configurei os três e ainda cai no spam. Por quê?","acceptedAnswer":{"@type":"Answer","text":"Os registros resolvem a identidade. Sobram reputação (histórico de envios), conteúdo e lista, que derrubam a entrega mesmo com tudo verificado."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que são SPF, DKIM e DMARC, sem termo técnico"
+words: 507
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que são SPF, DKIM e DMARC, sem termo técnico
+
+![Cartaz editorial com o título “SPF, DKIM e DMARC explicados sem termo técnico” e formas azul, vermelha e amarela da Avila Ops.](/midia/spf-dkim-dmarc-sem-termo-tecnico-03b8ab98-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+SPF, DKIM e DMARC são três anotações gravadas no seu domínio que respondem, para o Gmail e o Outlook, a pergunta "esse e-mail saiu mesmo da empresa dona do domínio?". SPF diz quem pode enviar. DKIM assina cada mensagem. DMARC diz o que fazer quando a resposta é "não". Sem os três, seu e-mail chega com cara de falsificação.
+
+O filtro de spam confere a identidade antes de ler o texto. Uma empresa pequena com os três registros certos tende a entregar mais e-mail do que uma grande que esqueceu de configurar.
+
+## O que cada um faz, em uma frase?
+
+| Registro | O que faz | Analogia |
+| --- | --- | --- |
+| SPF | Lista quais servidores têm permissão para enviar e-mail com o seu domínio | Lista de quem pode usar o papel timbrado |
+| DKIM | Coloca uma assinatura digital em cada mensagem, que só o seu domínio consegue gerar | Assinatura com firma reconhecida |
+| DMARC | Instrui o provedor: se nem SPF nem DKIM confirmarem o seu domínio, aceitar, mandar para o spam ou rejeitar, e para onde mandar o relatório | Regra do porteiro quando o crachá não bate |
+
+Os três ficam gravados no DNS do domínio, que é a lista telefônica que diz onde cada serviço do seu domínio mora. A gente explica isso em [avilaops.com/glossario/dns](/glossario-dns/).
+
+## Como saber se o meu domínio tem os três?
+
+No Gmail, abra um e-mail enviado pela sua empresa, clique nos três pontos e em "Mostrar original". No topo aparecem três linhas: SPF, DKIM e DMARC, cada uma com PASS ou FAIL. Três PASS é o cenário certo. Se aparecer FAIL ou "none", alguma anotação falta ou está errada.
+
+Um erro comum: a empresa contratou um serviço de e-mail e depois passou a disparar promoções por outra ferramenta. O SPF só conhece o primeiro serviço. Cada ferramenta que envia em seu nome precisa estar na lista, senão as mensagens dela tendem a cair no spam. Veja os outros motivos em [O que é caixa de spam e por que sua mensagem cai lá](/blog/o-que-e-caixa-de-spam/).
+
+## O que fazer agora
+
+Se você tem domínio mas não sabe o que está gravado nele, peça o diagnóstico. Se ainda usa e-mail gratuito, o caminho é contato@suaempresa.com.br com os três registros configurados de fábrica, por R$ 10 por caixa/mês, pronto hoje: [avilaops.com/email-profissional](/email-profissional/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Preciso configurar SPF, DKIM e DMARC eu mesmo?
+
+Não. Quem administra o seu domínio e o seu e-mail faz isso em minutos, desde que tenha acesso ao DNS. O que você precisa é cobrar que os três estejam ativos.
+
+### SPF, DKIM e DMARC funcionam para e-mail gratuito, como Gmail?
+
+Não do seu lado. Em um endereço @gmail.com, o domínio é do Google, e os registros são dele. Você só controla esses registros quando o e-mail está no seu próprio domínio.
+
+### Configurei os três e ainda cai no spam. Por quê?
+
+Os registros resolvem a identidade. Sobram reputação (histórico de envios), conteúdo e lista, que derrubam a entrega mesmo com tudo verificado.

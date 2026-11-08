@@ -1,0 +1,88 @@
+---
+path: "/blog/automatizar-o-que-primeiro-os-cinco-candidatos-obvios"
+title: "Automatizar o quê primeiro: os cinco candidatos óbvios"
+description: "As cinco primeiras automações de uma empresa pequena quase sempre são: confirmação, rastreio, resposta fora do horário, lembrete e alerta de estoque."
+image: "https://avilaops.com/midia/automatizar-o-que-primeiro-os-cinco-candidatos-obvios-70738cda-1200.webp"
+canonical: "https://avilaops.com/blog/automatizar-o-que-primeiro-os-cinco-candidatos-obvios"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"TechArticle","headline":"Automatizar o quê primeiro: os cinco candidatos óbvios","description":"As cinco primeiras automações de uma empresa pequena quase sempre são: confirmação, rastreio, resposta fora do horário, lembrete e alerta de estoque.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/automatizar-o-que-primeiro-os-cinco-candidatos-obvios-70738cda-1200.webp","contentUrl":"https://avilaops.com/midia/automatizar-o-que-primeiro-os-cinco-candidatos-obvios-70738cda-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “Automatizar o quê primeiro: os cinco candidatos óbvios” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/automatizar-o-que-primeiro-os-cinco-candidatos-obvios","articleSection":"Operação","keywords":"Automação","wordCount":739,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"Automatizar o quê primeiro: os cinco candidatos óbvios","item":"https://avilaops.com/blog/automatizar-o-que-primeiro-os-cinco-candidatos-obvios"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual a primeira coisa a automatizar em uma loja pequena?","acceptedAnswer":{"@type":"Answer","text":"A confirmação de pagamento no WhatsApp, com resumo do pedido e prazo. É a mensagem mais repetida, tem gatilho claro e elimina a primeira pergunta de todo cliente."}},{"@type":"Question","name":"Automatizar WhatsApp precisa da API oficial?","acceptedAnswer":{"@type":"Answer","text":"Para mensagem automática ligada a evento (pagamento, rastreio), sim: a API oficial (WhatsApp Business Platform) é o caminho estável, com modelos de mensagem aprovados e o cliente tendo aceitado receber. Mensagem de ausência simples o aplicativo WhatsApp Business já faz, mas sem ligar com o sistema da loja."}},{"@type":"Question","name":"Quanto tempo leva para colocar a primeira automação no ar?","acceptedAnswer":{"@type":"Answer","text":"Se a loja e o WhatsApp já estão ligados, a confirmação de pagamento é questão de escrever a mensagem e ativar. Se não estão, a ligação entre os dois é o trabalho, e o escopo vem em 48h depois de uma conversa."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Automatizar o quê primeiro: os cinco candidatos óbvios"
+words: 758
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Automatizar o quê primeiro: os cinco candidatos óbvios
+
+![Cartaz editorial com o título “Automatizar o quê primeiro: os cinco candidatos óbvios” e formas azul, vermelha e amarela da Avila Ops.](/midia/automatizar-o-que-primeiro-os-cinco-candidatos-obvios-70738cda-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+As cinco primeiras automações de uma empresa pequena são quase sempre as mesmas: confirmação de pagamento, envio do código de rastreio, resposta fora do horário no WhatsApp, lembrete para quem não respondeu e alerta de estoque no mínimo. Elas têm regra clara, acontecem todo dia e o erro é barato. Começar por outra coisa é começar pelo difícil.
+
+A pergunta "o que automatizar" costuma ser respondida pelo que parece mais impressionante: IA que atende, funil inteiro, integração com tudo. Em junho, com pedido acumulando, a resposta útil é outra: o que você repete 20 vezes por dia e esquece na hora errada.
+
+## O critério para escolher o primeiro
+
+Uma tarefa é boa candidata quando passa em quatro testes:
+
+-   A regra cabe em uma frase. "Quando X, faça Y." Se precisa de "depende", não é a primeira.
+-   Acontece todo dia. Tarefa mensal não paga o esforço de automatizar agora.
+-   O erro custa pouco. Se a automação mandar a mensagem com um minuto de atraso, ninguém se machuca.
+-   A informação já existe em algum sistema. Se o gatilho está na cabeça de alguém, não há o que ligar.
+
+As cinco abaixo passam nos quatro. É por isso que são as mesmas em quase toda empresa.
+
+## Os cinco candidatos
+
+| Ordem | Automação | Gatilho | Ação | O que economiza |
+| --- | --- | --- | --- | --- |
+| 1 | Confirmação de pagamento | Pix ou cartão confirmado | Mensagem no WhatsApp com resumo do pedido e prazo | A primeira pergunta de todo cliente |
+| 2 | Código de rastreio | Etiqueta gerada ou postagem registrada | Mensagem com código e prazo estimado | O "cadê meu pedido" |
+| 3 | Resposta fora do horário | Mensagem recebida fora do expediente | Resposta com horário de retorno e link para o que resolve sozinho (cardápio, loja, prazo) | O cliente que some porque ninguém respondeu às 22h |
+| 4 | Lembrete de conversa parada | Cliente sem responder há 2 dias com orçamento aberto | Uma mensagem, uma só, perguntando se ainda tem interesse | O orçamento esquecido |
+| 5 | Alerta de estoque | Saldo cruzou o mínimo | Aviso para quem compra | O produto que acabou sem ninguém ver |
+
+No WhatsApp, as mensagens das linhas 1, 2 e 4 saem sozinhas só pela API oficial, com modelo aprovado e para quem aceitou receber. A linha 3 o aplicativo WhatsApp Business resolve com a mensagem de ausência.
+
+A ordem importa. As duas primeiras cortam mensagens recebidas. A terceira segura cliente. A quarta recupera venda. A quinta protege a operação. Uma por semana, em cinco semanas você saiu do zero.
+
+Em junho, as duas primeiras sozinhas mudam a semana do Dia dos Namorados. O cliente que recebe confirmação com prazo e depois o rastreio não manda mensagem. Você atende só quem tem dúvida de verdade.
+
+## O que deixar para depois
+
+IA que responde dúvida aberta. Ela precisa de base de conhecimento, teste e um caminho para chamar uma pessoa. Vale, mas não é a primeira.
+
+Funil de vendas com várias etapas. Antes de automatizar o funil, você precisa saber quais são as etapas, e a maioria das empresas pequenas descobre isso depois de ter CRM por alguns meses.
+
+Integração com sistema de gestão antigo. Costuma ser cara e frágil. Vale quando as cinco primeiras já rodam e o retrabalho restante está claramente ali.
+
+Qualquer coisa que dependa de decisão: desconto, aprovação de devolução, negociação. Isso continua com gente, e a automação só entrega a informação para a pessoa decidir.
+
+## O que fazer agora
+
+Escolha a primeira da tabela e escreva a mensagem que ela vai mandar, com o seu tom, hoje. Se a loja e o WhatsApp já estão ligados, amanhã ela pode estar rodando. Responder rápido sem ficar acordado: [avilaops.com/automatizar-whatsapp](/automatizar-whatsapp/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Qual a primeira coisa a automatizar em uma loja pequena?
+
+A confirmação de pagamento no WhatsApp, com resumo do pedido e prazo. É a mensagem mais repetida, tem gatilho claro e elimina a primeira pergunta de todo cliente.
+
+### Automatizar WhatsApp precisa da API oficial?
+
+Para mensagem automática ligada a evento (pagamento, rastreio), sim: a API oficial (WhatsApp Business Platform) é o caminho estável, com modelos de mensagem aprovados e o cliente tendo aceitado receber. Mensagem de ausência simples o aplicativo WhatsApp Business já faz, mas sem ligar com o sistema da loja.
+
+### Quanto tempo leva para colocar a primeira automação no ar?
+
+Se a loja e o WhatsApp já estão ligados, a confirmação de pagamento é questão de escrever a mensagem e ativar. Se não estão, a ligação entre os dois é o trabalho, e o escopo vem em 48h depois de uma conversa.

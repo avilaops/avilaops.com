@@ -1,0 +1,35 @@
+<section class="process-section">
+  <div class="container">
+    <p class="eyebrow">Simples desde o primeiro contato</p>
+    <h2>
+      Uma boa conversa.
+      <br />
+      Três próximos passos.
+    </h2>
+    <div class="process-grid">
+      {[
+        [
+          '01',
+          'Conte sua ideia.',
+          'Seu negócio, seu público e o que você quer conquistar. Esse é o nosso ponto de partida.',
+        ],
+        [
+          '02',
+          'Veja e ajuste.',
+          'Alinhamos a ideia, o escopo e o investimento antes de seguir. Sem promessas genéricas.',
+        ],
+        [
+          '03',
+          'Publique e evolua.',
+          'Construímos o projeto aprovado. Suporte e melhorias podem acompanhar a próxima fase.',
+        ],
+      ].map(([n, title, text]) => (
+        <div class="process-step">
+          <span>{n}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

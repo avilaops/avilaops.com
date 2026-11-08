@@ -1,0 +1,30 @@
+<div class="code-block">
+  <pre><slot /></pre>
+  <button type="button" data-copy-code>
+    Copiar
+  </button>
+  <span class="sr-only" role="status" aria-live="polite"></span>
+</div>
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-copy-code]')
+    .forEach((button) => {
+      button.addEventListener('click', async () => {
+        const code = button.parentElement?.querySelector('pre');
+        const status = button.parentElement?.querySelector('[role="status"]');
+        try {
+          await navigator.clipboard.writeText(code?.textContent ?? '');
+          button.textContent = 'Copiado!';
+          if (status)
+            status.textContent =
+              'Conteúdo copiado para a área de transferência.';
+          setTimeout(() => {
+            button.textContent = 'Copiar';
+          }, 2500);
+        } catch {
+          if (status)
+            status.textContent = 'Selecione o texto e copie manualmente.';
+        }
+      });
+    });
+</script>

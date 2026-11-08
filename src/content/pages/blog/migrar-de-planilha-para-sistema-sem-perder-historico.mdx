@@ -1,0 +1,89 @@
+---
+path: "/blog/migrar-de-planilha-para-sistema-sem-perder-historico"
+title: "Migrar de planilha para sistema sem perder histórico"
+description: "Migrar da planilha para um sistema sem perder histórico: congelar, limpar, importar e conferir. Veja o roteiro em quatro etapas e o que costuma dar errado."
+image: "https://avilaops.com/midia/migrar-de-planilha-para-sistema-sem-perder-historico-7e9b879f-1200.webp"
+canonical: "https://avilaops.com/blog/migrar-de-planilha-para-sistema-sem-perder-historico"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"TechArticle","headline":"Migrar de planilha para sistema sem perder histórico","description":"Migrar da planilha para um sistema sem perder histórico: congelar, limpar, importar e conferir. Veja o roteiro em quatro etapas e o que costuma dar errado.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/migrar-de-planilha-para-sistema-sem-perder-historico-7e9b879f-1200.webp","contentUrl":"https://avilaops.com/midia/migrar-de-planilha-para-sistema-sem-perder-historico-7e9b879f-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “Migrar de planilha para sistema sem perder histórico” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/migrar-de-planilha-para-sistema-sem-perder-historico","articleSection":"Operação","keywords":"Sistema","wordCount":792,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"Migrar de planilha para sistema sem perder histórico","item":"https://avilaops.com/blog/migrar-de-planilha-para-sistema-sem-perder-historico"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Perco os dados antigos ao migrar da planilha para um sistema?","acceptedAnswer":{"@type":"Answer","text":"Não, se a planilha for congelada e guardada, e se pedidos, clientes e produtos forem importados e conferidos por totais. O que se perde é o que ninguém conferiu. A planilha original fica como arquivo."}},{"@type":"Question","name":"Quanto tempo leva para migrar uma planilha para um sistema?","acceptedAnswer":{"@type":"Answer","text":"De uma semana a um mês, dependendo do estado da planilha. A limpeza do cadastro é o que define o prazo. Uma planilha com cadastro consistente migra rápido; uma com anos de nomes repetidos e campos livres leva mais."}},{"@type":"Question","name":"Posso continuar usando a planilha depois da migração?","acceptedAnswer":{"@type":"Answer","text":"Como arquivo, sim. Como registro ativo, não. Se dois lugares registram pedido, o histórico se divide de novo, e você volta ao problema que a migração resolveu. A partir da data de corte, o sistema é a única fonte."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Migrar de planilha para sistema sem perder histórico"
+words: 814
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Migrar de planilha para sistema sem perder histórico
+
+![Cartaz editorial com o título “Migrar de planilha para sistema sem perder histórico” e formas azul, vermelha e amarela da Avila Ops.](/midia/migrar-de-planilha-para-sistema-sem-perder-historico-7e9b879f-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Migrar de planilha para sistema sem perder histórico é um roteiro de quatro etapas: congelar a planilha numa data, limpar o que vai ser importado, importar em blocos (clientes, produtos, pedidos) e conferir os totais antes de desligar a planilha. O histórico só se perde quando alguém pula a primeira ou a última etapa.
+
+O medo da migração tem motivo: anos de pedidos, clientes e preços numa planilha que "funciona". O erro é achar que migrar é copiar e colar. É mais parecido com mudança de casa. Você não leva tudo, leva o que serve, e confere se chegou. Junho, apesar do movimento, é um mês bom para planejar a migração de julho, com a temporada registrada por inteiro.
+
+## O que é histórico e o que não é
+
+Nem tudo que está na planilha é histórico. Antes de migrar, separe:
+
+-   Histórico que vale: pedidos com data, cliente, produto e valor. Cadastro de clientes com contato. Cadastro de produtos com custo e preço. Movimentação de estoque, se você registrava.
+-   Histórico que parece valer mas não: colunas de "observação" livres, abas de rascunho, cálculos intermediários, versões antigas da mesma lista.
+-   O que não é histórico, é lixo: linhas duplicadas, clientes de teste, produtos que não existem mais e nunca venderam.
+
+O sistema recebe o primeiro grupo. O segundo fica guardado como arquivo, a planilha original, congelada. O terceiro é apagado na limpeza.
+
+Uma regra prática: se você não consultou aquela informação nos últimos 12 meses, ela não precisa entrar no sistema. Precisa estar guardada.
+
+## As quatro etapas
+
+1.  Congelar. Escolha uma data e hora. A partir dela, ninguém edita a planilha. Faça uma cópia com o nome "planilha-final-AAAA-MM-DD" e guarde em dois lugares. Essa cópia é o seu seguro; toda dúvida futura volta nela.
+2.  Limpar. Padronizar nome de cliente (um cadastro por pessoa), unificar produto escrito de três jeitos, corrigir valor com texto no meio, preencher campo obrigatório que falta. Essa é a etapa mais longa, e é onde a migração é feita ou perdida.
+3.  Importar em blocos, nessa ordem: produtos, clientes, pedidos. Pedido aponta para cliente e produto, então os dois precisam existir antes. Cada bloco importado é conferido antes do próximo.
+4.  Conferir totais. Número de clientes na planilha e no sistema. Número de pedidos. Soma dos valores de pedido por mês, nos últimos 12 meses. Se bate, a migração está certa. Se não bate, o sistema ainda não é a fonte oficial.
+
+| Etapa | Quem faz | Tempo típico para planilha de loja pequena |
+| --- | --- | --- |
+| Congelar | Você | Uma hora |
+| Limpar | Você, com apoio de quem migra | Alguns dias, em paralelo à operação |
+| Importar | Quem faz a migração | Um dia |
+| Conferir | Você e quem migra | Meio dia |
+
+Os tempos dependem do estado da planilha. Uma planilha com cadastro limpo migra em uma semana. Uma com cinco anos de "observações" leva mais, e a diferença está toda na etapa 2.
+
+## O que costuma dar errado
+
+Operar nos dois ao mesmo tempo. Durante a migração, alguém continua lançando pedido na planilha "só hoje". Esses pedidos não entram no sistema, e o histórico perde exatamente a semana da migração. Congelar significa congelar.
+
+Importar sem limpar. O cliente "Maria Silva", "maria silva" e "M. Silva" entram como três clientes. O sistema herda a sujeira, e a migração parece ter piorado tudo.
+
+Não conferir. A importação "deu certo" porque não deu erro. Erro é diferente de estar certo. Uma linha com data no formato errado pode ter entrado como pedido de 1900.
+
+Jogar a planilha fora. Ela é o seguro. Fica guardada, congelada, pelo tempo que o contador exigir, e serve para toda dúvida do tipo "mas em maio não era outro preço?".
+
+## O que fazer agora
+
+Abra a sua planilha e conte: quantos clientes, quantos produtos, quantos pedidos nos últimos 12 meses. Esses três números são o que você vai conferir depois da importação, e são o começo de qualquer conversa sobre migrar. Sair da planilha sem perder o histórico: [avilaops.com/sistema-para-pequenas-empresas](/automacao-para-pequenas-empresas/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Perco os dados antigos ao migrar da planilha para um sistema?
+
+Não, se a planilha for congelada e guardada, e se pedidos, clientes e produtos forem importados e conferidos por totais. O que se perde é o que ninguém conferiu. A planilha original fica como arquivo.
+
+### Quanto tempo leva para migrar uma planilha para um sistema?
+
+De uma semana a um mês, dependendo do estado da planilha. A limpeza do cadastro é o que define o prazo. Uma planilha com cadastro consistente migra rápido; uma com anos de nomes repetidos e campos livres leva mais.
+
+### Posso continuar usando a planilha depois da migração?
+
+Como arquivo, sim. Como registro ativo, não. Se dois lugares registram pedido, o histórico se divide de novo, e você volta ao problema que a migração resolveu. A partir da data de corte, o sistema é a única fonte.

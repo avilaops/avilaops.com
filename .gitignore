@@ -1,0 +1,19 @@
+public/
+standalone/
+reports/
+.dev/
+node_modules/
+dist/
+.astro/
+.cloudflare/
+*.pem
+*.key
+__pycache__/
+*.pyc
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

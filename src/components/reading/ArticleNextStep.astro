@@ -1,0 +1,27 @@
+---
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { articleNextStep } from '../../lib/marketing';
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const next = articleNextStep(title, description);
+---
+
+<section class="article-cta" data-topic={next.topic}>
+  <span class="eyebrow">Da leitura à prática</span>
+  <h2>{next.title}</h2>
+  <p>{next.description}</p>
+  <div class="article-next-actions">
+    <a class="button primary" href={next.briefingHref}>
+      Descrever minha necessidade <ArrowUpRight size={16} />
+    </a>
+    <a class="text-link" href={next.resourceHref}>
+      {next.resourceLabel} <ArrowRight size={16} />
+    </a>
+  </div>
+  <p class="article-next-note">
+    Você revisa a mensagem no WhatsApp antes de enviar.
+  </p>
+</section>

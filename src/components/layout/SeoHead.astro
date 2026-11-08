@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../../data/site';
+import { languageAlternates } from '../../lib/i18n';
+interface Props {
+  page: CollectionEntry<'pages'>['data'];
+}
+const { page } = Astro.props;
+const article = page.kind === 'article';
+const canonical = page.canonical;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{page.title}</title>
+<meta name="description" content={page.description} />
+<meta
+  name="robots"
+  content={
+    page.path === '/404' || page.path.startsWith('/us/demo/')
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large'
+  }
+/>
+<link rel="canonical" href={canonical} />
+{languageAlternates(page.path).map((alternate) => (
+  <link
+    rel="alternate"
+    hreflang={alternate.language}
+    href={new URL(alternate.href, site.origin).href}
+  />
+))}
+<link rel="icon" type="image/png" href="/favicon-32.png" />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={page.language.replace('-', '_')} />
+<meta property="og:title" content={page.title} />
+<meta property="og:description" content={page.description} />
+<meta property="og:url" content={canonical} />
+{page.image && <meta property="og:image" content={page.image} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={page.title} />
+<meta name="twitter:description" content={page.description} />
+{page.image && <meta name="twitter:image" content={page.image} />}
+{page.schemas.map((schema: unknown) => (
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+  />
+))}

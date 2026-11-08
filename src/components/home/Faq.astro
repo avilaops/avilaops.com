@@ -1,0 +1,34 @@
+---
+import { ArrowRight } from 'lucide-react';
+interface Props {
+  faq?: { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+}
+const { faq } = Astro.props;
+---
+
+{faq && (
+  <section class="home-faq container">
+    <div>
+      <p class="eyebrow">Para começar com clareza</p>
+      <h2>
+        Uma dúvida antes
+        <br />
+        da próxima ideia?
+      </h2>
+      <a class="text-link" href="/faq/">
+        Mais respostas <ArrowRight size={16} />
+      </a>
+    </div>
+    <div>
+      {faq.mainEntity.map((item) => (
+        <details>
+          <summary>
+            {item.name}
+            <span aria-hidden="true">+</span>
+          </summary>
+          <p>{item.acceptedAnswer.text}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

@@ -1,0 +1,81 @@
+---
+path: "/blog/email-caindo-no-spam-sem-saber"
+title: "Seu e-mail está caindo no spam e você não sabe"
+description: "Teste em 10 minutos se o e-mail da sua empresa cai no spam: três contas de teste, leitura do cabeçalho e os quatro reparos em ordem. Sem ferramenta paga."
+image: "https://avilaops.com/midia/email-caindo-no-spam-sem-saber-02b2a3d8-1200.webp"
+canonical: "https://avilaops.com/blog/email-caindo-no-spam-sem-saber"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"TechArticle","headline":"Seu e-mail está caindo no spam e você não sabe","description":"Teste em 10 minutos se o e-mail da sua empresa cai no spam: três contas de teste, leitura do cabeçalho e os quatro reparos em ordem. Sem ferramenta paga.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/email-caindo-no-spam-sem-saber-02b2a3d8-1200.webp","contentUrl":"https://avilaops.com/midia/email-caindo-no-spam-sem-saber-02b2a3d8-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “Seu e-mail está caindo no spam e você não sabe” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/email-caindo-no-spam-sem-saber","articleSection":"Presença","keywords":"E-mail","wordCount":761,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"Seu e-mail está caindo no spam e você não sabe","item":"https://avilaops.com/blog/email-caindo-no-spam-sem-saber"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Existe ferramenta gratuita para testar se meu e-mail cai no spam?","acceptedAnswer":{"@type":"Answer","text":"Existem sites que dão uma nota ao seu e-mail a partir de uma mensagem enviada para um endereço temporário. Eles ajudam a ler o cabeçalho, mas o teste com contas reais em Gmail, Outlook e Yahoo continua sendo o mais próximo do que o seu cliente vê."}},{"@type":"Question","name":"Meu e-mail cai no spam só no Outlook. Por quê?","acceptedAnswer":{"@type":"Answer","text":"O Outlook tem filtro próprio e costuma ser mais rígido com domínios sem DMARC e com servidores compartilhados. Se só ele filtra, verifique o DMARC primeiro e depois o histórico de envios para endereços @hotmail e @outlook."}},{"@type":"Question","name":"Quanto tempo leva para sair do spam depois de corrigir?","acceptedAnswer":{"@type":"Answer","text":"Os registros SPF, DKIM e DMARC em geral passam a valer em poucas horas. A reputação leva mais: de uma a quatro semanas de envios regulares e bem-recebidos para o provedor atualizar a nota."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Seu e-mail está caindo no spam e você não sabe"
+words: 778
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Seu e-mail está caindo no spam e você não sabe
+
+![Cartaz editorial com o título “Seu e-mail está caindo no spam e você não sabe” e formas azul, vermelha e amarela da Avila Ops.](/midia/email-caindo-no-spam-sem-saber-02b2a3d8-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Se cliente diz "não recebi" mais de uma vez por mês, ou responde dias depois com "estava no spam", parte dos seus e-mails está sendo filtrada. Você não é avisado quando isso acontece. O provedor do destinatário decide sozinho, em silêncio, e a mensagem some numa pasta que quase ninguém abre. Dá para descobrir em 10 minutos, sem ferramenta paga.
+
+Isso pesa mais nas datas em que o e-mail carrega o que importa: o aviso de horário de feriado, como o Carnaval, a retomada de um orçamento parado, a cobrança de um boleto. Cada um desses e-mails que cai no spam vira uma conversa que não acontece.
+
+## Como testar se meu e-mail cai no spam?
+
+1.  Crie ou use três contas que você controle: uma no Gmail, uma no Outlook (ou Hotmail) e uma no Yahoo. Elas cobrem os filtros mais comuns.
+2.  Envie, do e-mail da empresa, uma mensagem real: um orçamento, uma confirmação, o texto que você normalmente manda. Não use "teste" como assunto.
+3.  Veja onde chegou em cada conta. Se caiu na caixa de entrada nas três, o problema é pontual e tem a ver com o destinatário. Se caiu no spam em uma ou mais, o problema é seu.
+4.  No Gmail, abra a mensagem, clique nos três pontos e em "Mostrar original". Anote o que aparece em SPF, DKIM e DMARC: PASS, FAIL ou "none".
+
+Repita o teste com a ferramenta de disparo, se você usa uma para promoções. É comum o e-mail do dia a dia passar e o disparo cair, porque a ferramenta não está autorizada no domínio.
+
+## O que corrigir, e em que ordem?
+
+A ordem importa, porque cada reparo depende do anterior.
+
+| Ordem | Sintoma | Reparo |
+| --- | --- | --- |
+| 1 | SPF, DKIM ou DMARC com FAIL ou none | Configurar os três registros no DNS do domínio e incluir toda ferramenta que envia em seu nome |
+| 2 | Registros PASS, mas envio de endereço @gmail.com ou @hotmail.com em nome da empresa | Migrar para e-mail no domínio próprio |
+| 3 | Tudo PASS, e ainda cai | Olhar o conteúdo: assunto em caixa alta, link encurtado, só imagem, anexo .exe ou .zip |
+| 4 | Conteúdo limpo, e ainda cai | Olhar a lista e a reputação: endereços velhos, disparo em volume, marcações de spam anteriores |
+
+O que cada registro faz e por que o filtro olha para eles antes do texto está em [O que são SPF, DKIM e DMARC, sem termo técnico](/blog/spf-dkim-dmarc-sem-termo-tecnico/). Os motivos gerais de um e-mail ser filtrado estão em [O que é caixa de spam e por que sua mensagem cai lá](/blog/o-que-e-caixa-de-spam/).
+
+## O que fazer quando o cliente já disse que não recebeu?
+
+Não peça para ele "olhar no spam" e encerrar.
+
+Primeiro, reenvie pelo WhatsApp o que era urgente. O cliente não precisa esperar você consertar o DNS. Segundo, peça para ele mover a mensagem para a caixa de entrada e adicionar o seu endereço aos contatos. Isso ensina ao provedor dele que você é legítimo. Terceiro, anote o caso: data, provedor do cliente, tipo de mensagem. Se três casos no mesmo mês forem do mesmo provedor, você sabe onde está o problema.
+
+E se o e-mail que caiu tinha link de pagamento ou boleto, avise o cliente pelo WhatsApp que o e-mail é seu, antes de ele desconfiar de golpe. Nesse caso a desconfiança é boa para ele e ruim para a sua venda.
+
+## O que fazer agora
+
+Rode o teste das três contas hoje. Se qualquer registro der FAIL, ou se o seu e-mail de trabalho ainda é gratuito, o reparo é o mesmo: e-mail no seu domínio com SPF, DKIM e DMARC prontos, migração inclusa, por R$ 10 por caixa/mês, pronto hoje: [avilaops.com/email-profissional](/email-profissional/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Existe ferramenta gratuita para testar se meu e-mail cai no spam?
+
+Existem sites que dão uma nota ao seu e-mail a partir de uma mensagem enviada para um endereço temporário. Eles ajudam a ler o cabeçalho, mas o teste com contas reais em Gmail, Outlook e Yahoo continua sendo o mais próximo do que o seu cliente vê.
+
+### Meu e-mail cai no spam só no Outlook. Por quê?
+
+O Outlook tem filtro próprio e costuma ser mais rígido com domínios sem DMARC e com servidores compartilhados. Se só ele filtra, verifique o DMARC primeiro e depois o histórico de envios para endereços @hotmail e @outlook.
+
+### Quanto tempo leva para sair do spam depois de corrigir?
+
+Os registros SPF, DKIM e DMARC em geral passam a valer em poucas horas. A reputação leva mais: de uma a quatro semanas de envios regulares e bem-recebidos para o provedor atualizar a nota.

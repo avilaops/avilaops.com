@@ -1,0 +1,56 @@
+---
+path: "/glossario-pixel-da-meta"
+title: "O que é Pixel da Meta? | Glossário Avila Ops"
+description: "Código instalado no site que registra ações dos visitantes para medir e otimizar campanhas da Meta."
+image: ""
+canonical: "https://avilaops.com/glossario-pixel-da-meta"
+kind: "landing"
+category: "Gestão e operação"
+schemas: [{"@context":"https://schema.org","@type":"WebPage","name":"Pixel da Meta","url":"https://avilaops.com/glossario-pixel-da-meta","description":"Código instalado no site que registra ações dos visitantes para medir e otimizar campanhas da Meta.","inLanguage":"pt-BR","datePublished":"2026-10-12T13:03:57Z","dateModified":"2026-10-12T13:03:57Z","isPartOf":{"@id":"https://avilaops.com/#site"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Glossário","item":"https://avilaops.com/glossario"},{"@type":"ListItem","position":3,"name":"Pixel da Meta","item":"https://avilaops.com/glossario-pixel-da-meta"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O Pixel da Meta ainda funciona com as restrições de privacidade?","acceptedAnswer":{"@type":"Answer","text":"Funciona, mas enxerga menos do que antes, porque navegadores e sistemas bloqueiam parte do rastreamento. Por isso ele costuma ser usado junto com a API de Conversões, que envia os mesmos eventos a partir do servidor."}},{"@type":"Question","name":"Preciso avisar o visitante sobre o Pixel?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Pixel trata dados de navegação, então a política de privacidade do site deve informar o uso e a finalidade, e o consentimento deve seguir o que a LGPD pede para esse tipo de dado."}},{"@type":"Question","name":"Dá para usar o Pixel sem site?","acceptedAnswer":{"@type":"Answer","text":"Não. O Pixel mede o que acontece em páginas da empresa. Quem vende só pelo WhatsApp ou pelo próprio Instagram usa outros sinais, como as conversas iniciadas e os eventos enviados pela API de Conversões."}}]}]
+author: "Equipe Avila Ops"
+published: ""
+modified: ""
+heading: "Pixel da Meta"
+words: 360
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Pixel da Meta
+
+Código instalado no site que registra ações dos visitantes para medir e otimizar campanhas da Meta.
+
+## O que significa na prática
+
+O Pixel da Meta é um trecho de código inserido no site que envia eventos (visita, clique, cadastro, compra) de volta para o Gerenciador de Anúncios da Meta. Ele permite medir quantas conversões vieram de cada campanha, montar públicos personalizados e criar públicos semelhantes (lookalike) para novas campanhas. Sem o Pixel configurado corretamente, o anúncio pode gerar alcance, mas a empresa perde a capacidade de saber quais campanhas realmente geraram resultado.
+
+## Um exemplo do dia a dia
+
+Uma escola de idiomas anuncia no Instagram e leva as pessoas para uma página de matrícula. Sem o Pixel, o anúncio é otimizado para clique e a escola só sabe quantas pessoas visitaram a página. Com o Pixel registrando o envio do formulário, a campanha passa a buscar gente parecida com quem de fato se inscreveu, e o custo por matrícula aparece no relatório.
+
+## Sinais de que isso já é assunto da sua empresa
+
+-   A empresa anuncia na Meta e não sabe quais anúncios geraram contato
+-   As campanhas são otimizadas para clique ou alcance, não para conversão
+-   Não existe público de remarketing com quem visitou o site
+-   O número de leads do relatório não bate com o que chegou de verdade
+
+## Perguntas frequentes sobre Pixel da Meta
+
+### O Pixel da Meta ainda funciona com as restrições de privacidade?
+
+Funciona, mas enxerga menos do que antes, porque navegadores e sistemas bloqueiam parte do rastreamento. Por isso ele costuma ser usado junto com a API de Conversões, que envia os mesmos eventos a partir do servidor.
+
+### Preciso avisar o visitante sobre o Pixel?
+
+Sim. O Pixel trata dados de navegação, então a política de privacidade do site deve informar o uso e a finalidade, e o consentimento deve seguir o que a LGPD pede para esse tipo de dado.
+
+### Dá para usar o Pixel sem site?
+
+Não. O Pixel mede o que acontece em páginas da empresa. Quem vende só pelo WhatsApp ou pelo próprio Instagram usa outros sinais, como as conversas iniciadas e os eventos enviados pela API de Conversões.

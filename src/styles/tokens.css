@@ -1,0 +1,17 @@
+:root {
+  --ink: #0a2540;
+  --muted: #52677b;
+  --brand-blue: #0054fe;
+  --brand-red: #f82926;
+  --brand-yellow: #fdc401;
+  --accent: var(--brand-blue);
+  --accent-strong: #0043cc;
+  --accent-soft: #edf3ff;
+  --accent-border: #bfd4ff;
+  --line: #e3ebf1;
+  --soft: #f6f9fc;
+  --max: 1160px;
+  --header-height: 85px;
+  --font: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
+  --display: 'Manrope Variable', var(--font);
+}

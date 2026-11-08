@@ -1,0 +1,53 @@
+{
+  "name": "avilaops-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "check:brand": "node scripts/check-brand.mjs",
+    "precheck": "npm run check:brand",
+    "prebuild": "npm run check:brand",
+    "test": "node --test tests/*.test.ts",
+    "format": "prettier --write src/components src/layouts src/styles src/pages src/lib src/data src/content.config.ts astro.config.mjs config/*.json",
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "migrate:collect": "python scripts/collect-content.py",
+    "migrate:mdx": "node scripts/migrate-mdx.mjs",
+    "test:design": "python scripts/check-design.py",
+    "test:experience": "python scripts/check-experience.py",
+    "test:marketing": "python scripts/check-marketing.py",
+    "test:international": "python scripts/check-international.py",
+    "export:public": "node scripts/export-public-site.mjs",
+    "manifest:routes": "node scripts/create-route-manifest.mjs",
+    "verify:export": "node scripts/verify-export.mjs",
+    "verify:preview": "node scripts/verify-preview.mjs",
+    "prepare:standalone": "node scripts/prepare-standalone.mjs",
+    "deploy:legacy-preview": "cf deploy"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.0.0-beta.27",
+    "postcss": "^8.5.32",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.6",
+    "wrangler": "^4.158.0"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.3",
+    "@astrojs/react": "^7.1.4",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "astro": "^7.4.7",
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}

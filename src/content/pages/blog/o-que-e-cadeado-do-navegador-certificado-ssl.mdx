@@ -1,0 +1,67 @@
+---
+path: "/blog/o-que-e-cadeado-do-navegador-certificado-ssl"
+title: "O que é o cadeado do navegador (certificado SSL)"
+description: "O cadeado indica que o site usa certificado de segurança (SSL/TLS): a conexão é cifrada. Veja o que ele garante, o que não garante e como ter no seu site."
+image: "https://avilaops.com/midia/o-que-e-cadeado-do-navegador-certificado-ssl-78feffec-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-cadeado-do-navegador-certificado-ssl"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é o cadeado do navegador, o certificado de segurança","description":"O cadeado indica que o site usa certificado de segurança (SSL/TLS): a conexão é cifrada. Veja o que ele garante, o que não garante e como ter no seu site.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-cadeado-do-navegador-certificado-ssl-78feffec-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-cadeado-do-navegador-certificado-ssl-78feffec-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “O que é o cadeado do navegador (certificado SSL)” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-cadeado-do-navegador-certificado-ssl","articleSection":"Operação","keywords":"Segurança","wordCount":466,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é o cadeado do navegador, o certificado de segurança","item":"https://avilaops.com/blog/o-que-e-cadeado-do-navegador-certificado-ssl"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Certificado SSL é pago?","acceptedAnswer":{"@type":"Answer","text":"Existe versão paga, mas o certificado gratuito, do tipo emitido pela Let's Encrypt, cifra a conexão do mesmo jeito. Para site institucional e loja pequena, o gratuito com renovação automática resolve."}},{"@type":"Question","name":"Meu site mostra \"não seguro\" só em algumas páginas. Por quê?","acceptedAnswer":{"@type":"Answer","text":"Quase sempre é conteúdo misto: uma imagem, fonte ou script daquela página carrega por http. Corrija o endereço do recurso para https."}},{"@type":"Question","name":"Cadeado tem a ver com domínio?","acceptedAnswer":{"@type":"Answer","text":"Tem. O certificado é emitido para o nome do domínio, e o DNS precisa apontar certo. Veja avilaops.com/glossario/dominio e avilaops.com/glossario/dns."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que é o cadeado do navegador, o certificado de segurança"
+words: 481
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é o cadeado do navegador, o certificado de segurança
+
+![Cartaz editorial com o título “O que é o cadeado do navegador (certificado SSL)” e formas azul, vermelha e amarela da Avila Ops.](/midia/o-que-e-cadeado-do-navegador-certificado-ssl-78feffec-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+O cadeado ao lado do endereço mostra que o site tem um certificado de segurança, chamado SSL ou TLS, e que a conexão entre o visitante e o site é cifrada. O que a pessoa digita no formulário viaja embaralhado e só o servidor lê. O endereço começa com https em vez de http. Sem o certificado, o navegador avisa "não seguro".
+
+Cliente que vê "não seguro" ao abrir o site não digita o telefone e não compra. O Google também trata o https como padrão. E hoje o certificado é gratuito na maioria das hospedagens, então não ter é descuido, não economia.
+
+## O que o cadeado garante e o que não garante?
+
+Garante que ninguém no meio do caminho lê ou altera o que passa entre o visitante e o site. No Wi-Fi da padaria, a senha que o cliente digita na sua loja não fica visível para quem está na mesma rede.
+
+Não garante que o site é honesto. Um site de golpe pode ter cadeado, e muitos têm. O cadeado diz "a conexão é segura", não "a empresa é séria". Por isso ele é o mínimo, não o suficiente: o resto vem do CNPJ no rodapé, do endereço real, dos termos e da política de privacidade.
+
+## Como ter o certificado no site da empresa?
+
+Na maioria dos casos a hospedagem emite e renova sozinha, com certificado gratuito. O que costuma dar errado:
+
+-   Certificado vence e ninguém renova. O site passa a mostrar aviso vermelho de um dia para o outro.
+-   Site tem https, mas uma imagem ou script carrega por http. O cadeado some ou fica com alerta de "conteúdo misto".
+-   O domínio com www tem certificado e o sem www não, ou o contrário.
+
+Exemplo: um escritório de contabilidade migrou o site e o certificado antigo expirou. Por duas semanas, quem abria o endereço via alerta de perigo e desistia. O conserto levou 10 minutos.
+
+## O que fazer agora
+
+Abra o seu site com e sem www, no celular e no computador. Se aparecer aviso, ou se o cadeado tiver alerta, é assunto de hospedagem e DNS. Domínio no seu nome, hospedagem com certificado renovado sozinho e sem susto: [avilaops.com/dominio-e-hospedagem](/dominio-e-hospedagem/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Certificado SSL é pago?
+
+Existe versão paga, mas o certificado gratuito, do tipo emitido pela Let's Encrypt, cifra a conexão do mesmo jeito. Para site institucional e loja pequena, o gratuito com renovação automática resolve.
+
+### Meu site mostra "não seguro" só em algumas páginas. Por quê?
+
+Quase sempre é conteúdo misto: uma imagem, fonte ou script daquela página carrega por http. Corrija o endereço do recurso para https.
+
+### Cadeado tem a ver com domínio?
+
+Tem. O certificado é emitido para o nome do domínio, e o DNS precisa apontar certo. Veja avilaops.com/glossario/dominio e avilaops.com/glossario/dns.

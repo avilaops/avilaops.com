@@ -1,0 +1,73 @@
+---
+path: "/blog/o-que-e-sku"
+title: "O que é SKU e como criar o código dos produtos"
+description: "SKU é o código interno de cada variação de produto. Veja por que ele evita erro de estoque, como montar um padrão e a diferença para o código de barras."
+image: "https://avilaops.com/midia/o-que-e-sku-432301cf-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-sku"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é SKU, o código interno de cada produto","description":"SKU é o código interno de cada variação de produto. Veja por que ele evita erro de estoque, como montar um padrão e a diferença para o código de barras.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-sku-432301cf-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-sku-432301cf-1200.webp","width":1200,"height":630,"description":"Variações de camisetas e suas etiquetas mostram a identificação individual dos produtos no estoque.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"},{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-sku-2-c1d31dfa-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-sku-2-c1d31dfa-1200.webp","width":1200,"height":800,"description":"Lojista compara a variação pedida com a peça no estoque para separar o produto correto.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-10T14:48:28Z","dateModified":"2026-10-10T14:48:28Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-sku","articleSection":"Operação","keywords":"Operação","wordCount":478,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é SKU, o código interno de cada produto","item":"https://avilaops.com/blog/o-que-e-sku"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Preciso de SKU se vendo só cinco produtos?","acceptedAnswer":{"@type":"Answer","text":"Precisa, mas pode ser simples. Cinco códigos sequenciais bastam. O que importa é que cada produto tenha um, para que a loja baixe o estoque certo quando vender."}},{"@type":"Question","name":"O cliente vê o SKU?","acceptedAnswer":{"@type":"Answer","text":"Pode ver, na ficha do produto. Não atrapalha e ajuda quando ele liga perguntando de \"aquele modelo\"."}},{"@type":"Question","name":"Posso mudar o SKU depois?","acceptedAnswer":{"@type":"Answer","text":"Evite. Mudar quebra o histórico de vendas e de estoque daquele item. Se o padrão ficou ruim, use o novo só nos produtos novos."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-10T14:48:28Z"
+modified: "2026-10-10T14:48:28Z"
+heading: "O que é SKU, o código interno de cada produto"
+words: 496
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é SKU, o código interno de cada produto
+
+![Variações de camisetas e suas etiquetas mostram a identificação individual dos produtos no estoque.](/midia/o-que-e-sku-432301cf-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+SKU (unidade de manutenção de estoque, do inglês stock keeping unit) é o código que identifica cada variação de produto dentro da sua empresa. Camiseta preta tamanho M é um SKU; a mesma camiseta em G é outro. Ele serve para que loja, estoque e nota fiscal falem do mesmo item sem depender do nome.
+
+O SKU é o que impede vender o que não tem. Quando o site, a planilha e a prateleira usam nomes diferentes para a mesma peça ("blusa preta", "camiseta básica preta", "basic preta M"), o estoque desencontra. Com um código único, a venda no site baixa o item certo e você sabe o que repor.
+
+## Como montar um padrão de SKU?
+
+![Lojista compara a variação pedida com a peça no estoque para separar o produto correto.](/midia/o-que-e-sku-2-c1d31dfa-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Não existe regra oficial. Existe o padrão que você define e não muda mais. O que evita a maior parte dos problemas:
+
+-   Curto e sem acento ou espaço: letras, números e hífen.
+-   Com a lógica visível: categoria, modelo, cor, tamanho. Exemplo: CAM-BAS-PRE-M para camiseta básica preta M.
+-   Nunca reaproveitado: se o produto sai de linha, o código morre com ele.
+
+Numa loja de cosméticos com 12 tons de base, sem SKU o pedido chega como "base tom 4"; com SKU, como BASE-LIQ-04, e quem separa o pacote não interpreta nada.
+
+O código aparece na ficha de produto, explicada em [o que é ficha de produto e o que ela precisa ter](/blog/o-que-e-ficha-de-produto/).
+
+## SKU e código de barras são a mesma coisa?
+
+Não. O código de barras (EAN ou GTIN) é dado pela GS1 Brasil, custa dinheiro e identifica o produto no mercado inteiro, em qualquer loja. O SKU é seu e só vale dentro da sua empresa. Um produto pode ter os dois: o EAN do fabricante e o SKU que você criou.
+
+Use o EAN na ficha quando houver, porque marketplaces e o Google pedem, e o SKU para o controle interno. O guia [estoque no site: o que o cliente vê quando acaba](/blog/estoque-no-site-quando-acaba/) mostra o que acontece depois que o código está no lugar.
+
+## O que fazer agora
+
+Abra a sua lista de produtos e veja se cada variação tem um código único que aparece igual na loja e no controle de estoque. Se a resposta for "mais ou menos", padronize antes de crescer o catálogo. Para sair da planilha sem perder o histórico: [avilaops.com/sistema-para-pequenas-empresas](/automacao-para-pequenas-empresas/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Preciso de SKU se vendo só cinco produtos?
+
+Precisa, mas pode ser simples. Cinco códigos sequenciais bastam. O que importa é que cada produto tenha um, para que a loja baixe o estoque certo quando vender.
+
+### O cliente vê o SKU?
+
+Pode ver, na ficha do produto. Não atrapalha e ajuda quando ele liga perguntando de "aquele modelo".
+
+### Posso mudar o SKU depois?
+
+Evite. Mudar quebra o histórico de vendas e de estoque daquele item. Se o padrão ficou ruim, use o novo só nos produtos novos.

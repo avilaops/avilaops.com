@@ -1,0 +1,67 @@
+---
+path: "/blog/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um"
+title: "O que é banco de dados e por que a planilha não é um"
+description: "Banco de dados guarda informação com regra, histórico e acesso simultâneo. Planilha guarda o que alguém digitou. Veja a diferença que aparece em junho."
+image: "https://avilaops.com/midia/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um-7cf24b11-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um"
+kind: "article"
+category: "Operação"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é banco de dados e por que a planilha não é um","description":"Banco de dados guarda informação com regra, histórico e acesso simultâneo. Planilha guarda o que alguém digitou. Veja a diferença que aparece em junho.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um-7cf24b11-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um-7cf24b11-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “O que é banco de dados e por que a planilha não é um” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um","articleSection":"Operação","keywords":"Sistema","wordCount":497,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é banco de dados e por que a planilha não é um","item":"https://avilaops.com/blog/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Planilha compartilhada na nuvem não resolve o problema de acesso simultâneo?","acceptedAnswer":{"@type":"Answer","text":"Resolve o de duas pessoas abrirem ao mesmo tempo. Não resolve regra de preenchimento, histórico de alteração por registro nem relação entre cadastros. É uma planilha melhor, não um banco de dados."}},{"@type":"Question","name":"Preciso saber programar para ter um banco de dados?","acceptedAnswer":{"@type":"Answer","text":"Não. Todo sistema de gestão tem um banco de dados por baixo. Você usa telas, o sistema cuida das regras. O que você precisa saber é quais informações importam e como elas se ligam."}},{"@type":"Question","name":"Perco a planilha quando migro para sistema?","acceptedAnswer":{"@type":"Answer","text":"Não. O histórico da planilha entra no sistema como dado inicial. A partir daí, o registro oficial é o sistema, e a planilha vira arquivo."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que é banco de dados e por que a planilha não é um"
+words: 515
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é banco de dados e por que a planilha não é um
+
+![Cartaz editorial com o título “O que é banco de dados e por que a planilha não é um” e formas azul, vermelha e amarela da Avila Ops.](/midia/o-que-e-banco-de-dados-e-por-que-a-planilha-nao-e-um-7cf24b11-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Banco de dados é um lugar que guarda informação com regras: cada campo tem um tipo, um registro se liga a outro (o pedido ao cliente), duas pessoas podem mexer ao mesmo tempo sem uma apagar a outra, e o sistema pode guardar quem alterou o quê. Planilha guarda o que alguém digitou na célula, sem regra de preenchimento e sem trava.
+
+A planilha dá conta até o dia em que duas pessoas precisam dela ao mesmo tempo. Esse dia, em muitas lojas, é a semana do Dia dos Namorados: uma pessoa separa pedido, outra atualiza estoque, e as duas abriram a mesma planilha. Uma delas pode perder o que digitou.
+
+## O que o banco de dados tem que a planilha não tem
+
+Regra de preenchimento. O campo "CEP" só aceita CEP. O campo "valor" só aceita número. Na planilha, "79", "79 reais" e "setenta e nove" convivem na mesma coluna, e a soma no rodapé ignora os dois últimos sem avisar.
+
+Histórico. Quando o preço do produto muda, um sistema bem feito guarda no banco o preço antigo e a data. A planilha sobrescreve, e você não sabe mais quanto cobrava em maio.
+
+Acesso ao mesmo tempo. Cinco pessoas podem registrar venda no mesmo instante. Cada uma vê o saldo real do estoque, não a cópia que baixou de manhã.
+
+## Quando a planilha ainda serve
+
+Serve para o que é temporário, pessoal e pequeno. Simular preço do kit de festa junina. Comparar três orçamentos de fornecedor.
+
+Deixa de servir quando vira o registro oficial de alguma coisa que outra pessoa depende. Estoque, cadastro de cliente, histórico de pedido. No momento em que você diz "está na planilha" para responder um cliente, a planilha virou banco de dados sem ter as proteções de um.
+
+Trocar planilha por sistema não organiza a empresa sozinho. Se o cadastro está sujo, ele vai continuar sujo em um banco de dados. A migração é o momento de limpar.
+
+## O que fazer agora
+
+Abra a planilha que você mais usa e procure a mesma coisa escrita de dois jeitos: um cliente, um produto, um valor. Se encontrou em menos de um minuto, essa planilha já pede um sistema. Sair da planilha sem perder o histórico: [avilaops.com/sistema-para-pequenas-empresas](/automacao-para-pequenas-empresas/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### Planilha compartilhada na nuvem não resolve o problema de acesso simultâneo?
+
+Resolve o de duas pessoas abrirem ao mesmo tempo. Não resolve regra de preenchimento, histórico de alteração por registro nem relação entre cadastros. É uma planilha melhor, não um banco de dados.
+
+### Preciso saber programar para ter um banco de dados?
+
+Não. Todo sistema de gestão tem um banco de dados por baixo. Você usa telas, o sistema cuida das regras. O que você precisa saber é quais informações importam e como elas se ligam.
+
+### Perco a planilha quando migro para sistema?
+
+Não. O histórico da planilha entra no sistema como dado inicial. A partir daí, o registro oficial é o sistema, e a planilha vira arquivo.

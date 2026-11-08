@@ -1,0 +1,53 @@
+---
+import { site } from '../data/site';
+const { language = 'pt-BR' } = Astro.props;
+const en = language === 'en-US';
+---
+
+<p class="eyebrow">{en ? 'Official brand assets' : 'Identidade oficial'}</p>
+<h1>{en ? 'Avila Ops brand' : 'Marca Avila Ops'}</h1>
+<p>
+  {en
+    ? 'Meet the official Avila Ops brand identity. Our name is written without accents in every market.'
+    : 'Conheça a identidade visual oficial da Avila Ops. O nome da empresa é escrito sem acento, em português e em inglês.'}
+</p>
+<div class="brand-asset-preview">
+  <img
+    src="/avila-ops-logo.webp"
+    alt={en ? 'Official Avila Ops logo' : 'Logotipo oficial da Avila Ops'}
+    width="512"
+    height="462"
+  />
+</div>
+<a
+  class="button primary"
+  href="/avila-ops-logo.webp"
+  download="avila-ops-logo.webp"
+>
+  {en ? 'Download logo (WebP)' : 'Baixar logotipo (WebP)'}
+</a>
+<p>
+  {en
+    ? 'Please preserve the original proportions, colors and lettering.'
+    : 'Use o arquivo oficial sem alterar suas proporções, cores ou tipografia.'}
+</p>
+<h2 id="uso-da-marca">{en ? 'Brand guidelines' : 'Uso da marca'}</h2>
+<dl>
+  <dt>{en ? 'Official name' : 'Nome oficial'}</dt>
+  <dd>Avila Ops</dd>
+  <dt>{en ? 'Official file' : 'Arquivo original'}</dt>
+  <dd>
+    <a href="/avila-ops-logo.webp">
+      {en ? 'Avila Ops logo (WebP)' : 'Logo Avila Ops (WebP)'}
+    </a>
+  </dd>
+  <dt>{en ? 'Contact' : 'Contato'}</dt>
+  <dd>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </dd>
+</dl>
+<p>
+  {en
+    ? 'The Avila Ops name and logo belong to Avila Ops Tecnologia. For permission to use the brand, contact our team.'
+    : 'O nome e o logotipo Avila Ops pertencem à Avila Ops Tecnologia. Para autorização de uso da marca, entre em contato com a equipe.'}
+</p>

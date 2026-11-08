@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Hero from './home/Hero.astro';
+import ProductRail from './home/ProductRail.astro';
+import Solutions from './home/Solutions.astro';
+import Platform from './home/Platform.astro';
+import Knowledge from './home/Knowledge.astro';
+import Process from './home/Process.astro';
+import Testimonials from './home/Testimonials.astro';
+import Faq from './home/Faq.astro';
+import FinalCta from './home/FinalCta.astro';
+const home = (await getCollection('pages')).find(
+  (entry) => entry.data.path === '/',
+);
+const faq = home?.data.schemas.find(
+  (schema: any) => schema?.['@type'] === 'FAQPage',
+) as
+  | { mainEntity: { name: string; acceptedAnswer: { text: string } }[] }
+  | undefined;
+---
+
+<Hero />
+<ProductRail />
+<Solutions />
+<Platform />
+<Knowledge />
+<Process />
+<Testimonials />
+<Faq faq={faq} />
+<FinalCta />

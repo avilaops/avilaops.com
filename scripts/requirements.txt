@@ -1,0 +1,4 @@
+beautifulsoup4>=4.14,<5
+lxml>=6,<7
+playwright>=1.58,<2
+Pillow>=12,<13

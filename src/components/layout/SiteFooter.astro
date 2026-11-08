@@ -1,0 +1,55 @@
+---
+import { brand, site, footerGroups } from '../../data/site';
+const { language = 'pt-BR' } = Astro.props;
+const english = language === 'en-US';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href={english ? '/en/' : '/'} class="brand">
+        {brand.primary}
+        <span class="brand-light"> {brand.secondary}</span>
+      </a>
+      <p>
+        {english ? 'Technology with purpose.' : 'Tecnologia com intenção.'}
+        <br />
+        {english
+          ? 'Your business moving forward.'
+          : 'Sua empresa em movimento.'}
+      </p>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {!english && <a href="/marca/">Marca e logotipo</a>}
+    </div>
+    {english ? (
+      <div>
+        <h2>Avila Ops</h2>
+        <a href="/en/">Home</a>
+        <a href="/en/brand/">Brand & logo</a>
+        <a href={`mailto:${site.email}`}>Contact us</a>
+        <a href="/politica-de-privacidade/" lang="pt-BR">
+          Privacy policy (Português)
+        </a>
+      </div>
+    ) : (
+      footerGroups.map((group) => (
+        <div>
+          <h2>{group.title}</h2>
+          {group.links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </div>
+      ))
+    )}
+  </div>
+  <div class="container footer-bottom">
+    <span>
+      © {new Date().getFullYear()} {site.legalName}
+    </span>
+    <span>
+      {english
+        ? 'Based in Brazil · Remote service'
+        : `${site.location} · ${site.coverage}`}
+    </span>
+  </div>
+</footer>

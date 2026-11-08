@@ -1,0 +1,12 @@
+{
+  "name": "Avila Ops",
+  "legalName": "Avila Ops Tecnologia",
+  "origin": "https://avilaops.com",
+  "email": "comercial@avilaops.com",
+  "whatsapp": "5517997811471",
+  "accountLoginUrl": "https://auth.avilaops.com/login?app=conta&returnTo=https%3A%2F%2Fconta.avilaops.com%2F",
+  "accountSignupUrl": "https://auth.avilaops.com/criar?app=conta&returnTo=https%3A%2F%2Fconta.avilaops.com%2F",
+  "logo": "/brand/simbolo-128.png",
+  "location": "Ribeirão Preto, SP",
+  "coverage": "Atendemos todo o Brasil"
+}

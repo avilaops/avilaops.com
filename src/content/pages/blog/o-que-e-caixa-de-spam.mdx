@@ -1,0 +1,66 @@
+---
+path: "/blog/o-que-e-caixa-de-spam"
+title: "O que é caixa de spam e por que seu e-mail cai lá"
+description: "Caixa de spam é o filtro que separa e-mail indesejado. Entenda os quatro motivos que mandam a mensagem da sua empresa para lá e o que corrigir primeiro."
+image: "https://avilaops.com/midia/o-que-e-caixa-de-spam-f2118d1a-1200.webp"
+canonical: "https://avilaops.com/blog/o-que-e-caixa-de-spam"
+kind: "article"
+category: "Presença"
+schemas: [{"@context":"https://schema.org","@type":"Article","headline":"O que é caixa de spam e por que sua mensagem cai lá","description":"Caixa de spam é o filtro que separa e-mail indesejado. Entenda os quatro motivos que mandam a mensagem da sua empresa para lá e o que corrigir primeiro.","image":[{"@type":"ImageObject","url":"https://avilaops.com/midia/o-que-e-caixa-de-spam-f2118d1a-1200.webp","contentUrl":"https://avilaops.com/midia/o-que-e-caixa-de-spam-f2118d1a-1200.webp","width":1200,"height":630,"description":"Cartaz editorial com o título “O que é caixa de spam e por que seu e-mail cai lá” e formas azul, vermelha e amarela da Avila Ops.","creditText":"Avila Ops","creator":{"@type":"Person","name":"Avila Ops Tecnologia"},"copyrightNotice":"© 2026 Avila Ops Tecnologia","license":"https://avilaops.com/licenca-de-imagens","acquireLicensePage":"https://avilaops.com/licenca-de-imagens"}],"datePublished":"2026-10-09T12:00:00Z","dateModified":"2026-10-09T12:00:00Z","author":{"@type":"Person","name":"Nicolas Avila","jobTitle":"Fundador da Avila Ops Tecnologia","description":"Fundador da Avila Ops Tecnologia, engenheiro civil de formação e desenvolvedor. Atua em produto, tecnologia e operação, criando sites, integrações e automações para pequenas empresas.","image":"https://avilaops.com/midia/foto-nicolas-851a1569-565.webp","sameAs":["https://linkedin.com/company/avilaops","https://instagram.com/avila.ops"]},"publisher":{"@id":"https://avilaops.com/#organizacao"},"mainEntityOfPage":"https://avilaops.com/blog/o-que-e-caixa-de-spam","articleSection":"Presença","keywords":"E-mail","wordCount":460,"inLanguage":"pt-BR"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://avilaops.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://avilaops.com/blog"},{"@type":"ListItem","position":3,"name":"O que é caixa de spam e por que sua mensagem cai lá","item":"https://avilaops.com/blog/o-que-e-caixa-de-spam"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"E-mail que cai no spam é culpa do Gmail?","acceptedAnswer":{"@type":"Answer","text":"Não. O Gmail aplica regras a todos os remetentes. Quem decide se a mensagem passa é o conjunto de sinais que o seu domínio e o seu histórico mandam."}},{"@type":"Question","name":"Pedir para o cliente \"olhar no spam\" resolve?","acceptedAnswer":{"@type":"Answer","text":"Resolve aquele caso, não o problema. Cada mensagem que o cliente tira do spam ajuda um pouco a reputação, mas a maioria não faz isso. O trabalho tem de ser feito do seu lado."}},{"@type":"Question","name":"E-mail gratuito da empresa cai mais no spam?","acceptedAnswer":{"@type":"Answer","text":"Para conversa pessoal, não. Para envio em nome de empresa, sim, especialmente quando a mensagem tem link de pagamento ou pedido de dados. O provedor reconhece o padrão de golpe e aplica o filtro mais rígido. Saiba mais em avilaops.com/glossario/e-mail-profissional."}}]}]
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "O que é caixa de spam e por que sua mensagem cai lá"
+words: 477
+---
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# O que é caixa de spam e por que sua mensagem cai lá
+
+![Cartaz editorial com o título “O que é caixa de spam e por que seu e-mail cai lá” e formas azul, vermelha e amarela da Avila Ops.](/midia/o-que-e-caixa-de-spam-f2118d1a-1200.webp)
+
+*Foto: Avila Ops Tecnologia*
+
+Caixa de spam é a pasta onde o provedor de e-mail (Gmail, Outlook, Yahoo) guarda mensagens que ele julga indesejadas ou suspeitas. A decisão é automática e acontece antes de o destinatário ver qualquer coisa. Sua mensagem cai lá quando o provedor não confia em quem enviou, no conteúdo ou no histórico do remetente.
+
+Isso é dinheiro parado. O orçamento que você mandou, a confirmação do pedido, o aviso de que a loja fecha no Carnaval: tudo pode estar numa pasta que o cliente nunca abre.
+
+## Quais são os motivos que levam um e-mail para o spam?
+
+São quatro.
+
+1.  Remetente sem identidade verificada. O provedor pergunta ao seu domínio "esse e-mail é seu mesmo?". Se o domínio não responde (falta SPF, DKIM e DMARC), a mensagem perde pontos. A gente explica esses três nomes sem termo técnico em https://avilaops.com/guias/spf-dkim-dmarc-sem-termo-tecnico/.
+2.  Reputação ruim. Se muita gente já marcou seus e-mails como spam, ou se você enviou para endereços que não existem, o provedor lembra disso.
+3.  Conteúdo com cara de golpe. Texto só em caixa alta, muitos links encurtados, anexo executável, imagem grande sem nenhuma palavra, assunto com "URGENTE" e cifrão.
+4.  Endereço gratuito falando em nome de empresa. Um pedido de pagamento vindo de umaempresa2020@gmail.com dispara desconfiança tanto no filtro quanto na pessoa.
+
+## Como saber se meu e-mail está caindo no spam?
+
+Mande uma mensagem normal de trabalho para um Gmail, um Outlook e um Yahoo que você controle. Veja onde ela chega. Depois abra a mensagem no Gmail, clique em "Mostrar original" e procure as linhas SPF, DKIM e DMARC. Se aparecer "fail" ou "none", você achou o problema.
+
+Um sinal indireto: cliente diz "não recebi" com frequência, ou responde dias depois dizendo "estava no spam".
+
+## O que fazer agora
+
+O primeiro passo é ter e-mail no seu domínio, com SPF, DKIM e DMARC configurados de fábrica. A Avila Ops entrega contato@suaempresa.com.br por R$ 10 por caixa/mês, pronto no mesmo dia, com a migração inclusa: [avilaops.com/email-profissional](/email-profissional/) ou chame no WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Perguntas frequentes
+
+### E-mail que cai no spam é culpa do Gmail?
+
+Não. O Gmail aplica regras a todos os remetentes. Quem decide se a mensagem passa é o conjunto de sinais que o seu domínio e o seu histórico mandam.
+
+### Pedir para o cliente "olhar no spam" resolve?
+
+Resolve aquele caso, não o problema. Cada mensagem que o cliente tira do spam ajuda um pouco a reputação, mas a maioria não faz isso. O trabalho tem de ser feito do seu lado.
+
+### E-mail gratuito da empresa cai mais no spam?
+
+Para conversa pessoal, não. Para envio em nome de empresa, sim, especialmente quando a mensagem tem link de pagamento ou pedido de dados. O provedor reconhece o padrão de golpe e aplica o filtro mais rígido. Saiba mais em avilaops.com/glossario/e-mail-profissional.

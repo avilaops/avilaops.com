@@ -48,195 +48,272 @@
 .bf-canvas {
   position: relative;
   border: 1px solid #dce5f1;
-  border-radius: 18px;
-  background-color: #fbfcff;
-  background-image: radial-gradient(#c8d8ed 0.65px, transparent 0.65px);
-  background-size: 18px 18px;
-  box-shadow: 0 24px 60px -38px #1c416c66;
+  border-radius: 20px;
+  background: #f8faff;
+  box-shadow: 0 20px 65px -40px #1b416d55;
   overflow: hidden;
+}
+.bf-canvas:focus-visible {
+  outline: 3px solid #0054fe;
+  outline-offset: 5px;
 }
 .bf-toolbar {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   align-items: center;
-  padding: 17px 23px;
-  border-bottom: 1px solid #e4ebf5;
-  background: #ffffffc9;
+  padding: 18px 24px;
+  border-bottom: 1px solid #e5ebf4;
+  background: #ffffffdb;
 }
 .bf-toolbar-title {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-size: 12px;
   font-weight: 650;
   color: #24425e;
 }
 .bf-brand-mark {
-  width: 25px;
-  height: 25px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  background: #0054fe0b;
-  color: var(--bf-blue);
-  border: 1px solid #0054fe16;
-  border-radius: 7px;
+  background: #edf3ff;
+  color: #0054fe;
+  border: 1px solid #dfe9ff;
+  border-radius: 9px;
 }
 .bf-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 9px;
-  letter-spacing: 0.04em;
-  color: #5b7189;
-  background: #f4f7fb;
+  letter-spacing: 0.025em;
+  color: #60758e;
+  background: #f8fafd;
   border: 1px solid #e2e9f1;
   border-radius: 20px;
-  padding: 5px 8px;
+  padding: 6px 10px;
   white-space: nowrap;
+}
+.bf-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0054fe;
+  box-shadow: 0 0 0 3px #0054fe08;
+}
+.bf-paused .bf-badge i {
+  background: #8fa1b7;
+  box-shadow: none;
 }
 .bf-graph {
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 35px 26px;
-  min-height: 185px;
+  justify-content: center;
+  padding: 30px 22px;
+  background-image:
+    linear-gradient(#dfe8f36b 1px, transparent 1px),
+    linear-gradient(90deg, #dfe8f36b 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 30%, #eef4ff, transparent 70%);
+  background-size:
+    24px 24px,
+    24px 24px,
+    100% 100%;
+  min-height: 240px;
 }
 .bf-graph:empty {
   display: none;
 }
-.bf-graph svg {
+.bf-graph > svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 470px;
+  max-width: 960px;
   overflow: visible;
 }
-.bf-graph .node rect {
-  rx: 10px;
-  ry: 10px;
-  transition:
-    stroke 0.25s,
-    stroke-width 0.25s,
-    filter 0.25s;
+.bf-graph .node {
+  filter: none !important;
 }
-.bf-graph .node .nodeLabel p {
-  margin: 0;
-  line-height: 1.5;
-  color: inherit;
-}
-.bf-graph .hub text,
-.bf-graph .hub .nodeLabel {
+.bf-graph .bf-card {
   fill: #fff !important;
+  stroke: #dbe5f1 !important;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 3px 3px #244d7a0b) !important;
+  transition:
+    stroke 0.35s,
+    filter 0.35s;
+}
+.bf-graph .bf-card-hub .bf-card {
+  fill: #0054fe !important;
+  stroke: #0054fe !important;
+  filter: drop-shadow(0 6px 10px #0054fe20) !important;
+}
+.bf-graph .bf-node-halo {
+  fill: #0054fe !important;
+  stroke: none !important;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.bf-graph .bf-node-active .bf-node-halo {
+  opacity: 0.07;
+}
+.bf-graph .bf-node-active .bf-card {
+  stroke: #0054fe !important;
+  stroke-width: 1.8px !important;
+  filter: drop-shadow(0 5px 9px #0054fe15) !important;
+}
+.bf-graph .bf-icon-tile {
+  filter: none !important;
+  fill: #eef4ff !important;
+  stroke: #e2ebff !important;
+  stroke-width: 0.7px !important;
+}
+.bf-graph .bf-card-hub .bf-icon-tile {
+  fill: #ffffff18 !important;
+  stroke: #ffffff2b !important;
+}
+.bf-graph .bf-card-icon {
+  color: #0054fe !important;
+}
+.bf-graph .bf-card-hub .bf-card-icon {
   color: #fff !important;
 }
-.bf-graph .bf-node-active > :is(rect, polygon, path) {
-  stroke: #0054fe !important;
-  stroke-width: 3px !important;
-  filter: drop-shadow(0 3px 5px #0054fe22);
+.bf-graph .bf-card-icon * {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.6px !important;
+}
+.bf-graph .bf-card-label {
+  font:
+    650 14px 'Manrope Variable',
+    sans-serif !important;
+  fill: #173752 !important;
+}
+.bf-graph .bf-card-order {
+  font:
+    500 10px 'Manrope Variable',
+    sans-serif !important;
+  fill: #8fa1b8 !important;
+  letter-spacing: 0.05em;
+}
+.bf-graph .bf-card-hub .bf-card-label {
+  fill: #fff !important;
+}
+.bf-graph .bf-card-hub .bf-card-order {
+  fill: #c8dbff !important;
+}
+.bf-graph .bf-route > .flowchart-link {
+  stroke: #afc0d6 !important;
+  stroke-width: 1.5px !important;
+  fill: none !important;
+  stroke-dasharray: none !important;
+  transition: stroke 0.4s;
+}
+.bf-graph .bf-route-active > .flowchart-link,
+.bf-graph .bf-route-complete > .flowchart-link {
+  stroke: #6595ff !important;
+}
+.bf-particle {
+  fill: #0054fe;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px #0054fe55);
+  transition: opacity 0.35s;
+}
+.bf-route-active .bf-particle {
+  opacity: 1;
+}
+.bf-graph .bf-route-label-bg {
+  fill: #f8faff;
+  stroke: none;
+}
+.bf-graph .bf-route-label {
+  font:
+    500 10px 'Manrope Variable',
+    sans-serif;
+  fill: #6782a2 !important;
+}
+.bf-graph .arrowMarkerPath {
+  fill: #9bb3d1 !important;
+  stroke: #9bb3d1 !important;
 }
 .bf-inspector {
-  border-top: 1px solid #e1e9f3;
   background: #fff;
+  border-top: 1px solid #e2eaf4;
+  padding: 0 25px;
 }
 .bf-inspector[hidden],
-.bf-fallback[hidden] {
+.business-flow .bf-fallback[hidden] {
   display: none;
 }
-.bf-step-choices {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
-  padding: 12px 17px 0;
-}
-.bf-step-choices button {
-  font:
-    600 11px 'Manrope Variable',
-    sans-serif;
+.bf-progress {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  padding: 12px 5px;
-  color: #58718c;
-  cursor: pointer;
-  transition:
-    color 0.2s,
-    background 0.2s,
-    border-color 0.2s;
+  gap: 5px;
+  padding-top: 21px;
 }
-.bf-step-choices button > span {
-  font-size: 9px;
-  color: #8d9fb4;
-  font-variant-numeric: tabular-nums;
+.bf-progress > span {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: #edf1f7;
+  overflow: hidden;
 }
-.bf-step-choices button[aria-pressed='true'] {
-  color: #0054fe;
-  border-bottom-color: #0054fe;
-  background: linear-gradient(0deg, #0054fe06, transparent);
+.bf-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #0054fe;
+  opacity: 0;
+  transition: opacity 0.5s;
 }
-.bf-step-choices button[aria-pressed='true'] > span {
-  color: #0054fe;
+.bf-progress [data-state='complete'] i {
+  opacity: 0.35;
+}
+.bf-progress [data-state='active'] i {
+  opacity: 1;
 }
 .bf-detail {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  padding: 20px 26px 12px;
-  min-height: 100px;
+  gap: 14px;
+  padding: 21px 0 23px;
+  min-height: 118px;
+}
+.bf-detail-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border: 1px solid #e2eaff;
+  border-radius: 13px;
+  background: #f1f5ff;
+  color: #0054fe;
+}
+.bf-detail > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
 }
 .business-flow .bf-detail-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #123250;
-  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #143550;
+  margin: 0 0 4px;
 }
 .business-flow [data-bf-description] {
   font-size: 12px;
   line-height: 1.8;
-  color: #526c86;
+  color: #61758d;
   margin: 0;
-  max-width: 650px;
+  max-width: 680px;
 }
-.bf-play {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font:
-    650 11px 'Manrope Variable',
-    sans-serif;
-  white-space: nowrap;
-  background: #0054fe;
-  color: #fff;
-  border: 1px solid #0054fe;
-  border-radius: 7px;
-  padding: 11px 15px;
-  cursor: pointer;
-  box-shadow: 0 3px 8px #0054fe15;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-.bf-play:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 12px #0054fe25;
-}
-.bf-play[aria-disabled='true'] {
-  opacity: 0.65;
-  cursor: progress;
-}
-.bf-play > span:first-child {
-  font-size: 9px;
-}
-.business-flow .bf-status {
+.bf-counter {
   font-size: 10px;
-  line-height: 1.6;
-  color: #56708b;
-  margin: 0;
-  padding: 0 26px 12px;
-  min-height: 28px;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  color: #8d9fb4;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
 }
 .bf-footnote {
   padding: 14px 24px;
@@ -245,9 +322,9 @@
   gap: 11px;
   font-size: 10px;
   line-height: 1.7;
-  color: #71849c;
+  color: #8191a7;
   border-top: 1px solid #e5ecf5;
-  background: #f8fafd;
+  background: #fbfcfe;
 }
 .bf-legend {
   display: flex;
@@ -266,32 +343,39 @@
 .bf-legend i:nth-child(3) {
   background: #fdc401;
 }
+.bf-pause-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .bf-pause-desktop {
+    display: none;
+  }
+  .bf-pause-touch {
+    display: inline;
+  }
+}
 .business-flow .bf-fallback {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   list-style: none;
-  padding: 30px 24px;
+  padding: 28px 22px;
   margin: 0;
   gap: 12px;
-  counter-reset: bf;
 }
 .business-flow .bf-fallback li {
   background: #fff;
   border: 1px solid #dce5f1;
-  border-radius: 10px;
+  border-radius: 13px;
   padding: 18px 14px;
   font-size: 11px;
   color: #526c86;
   line-height: 1.8;
   margin: 0;
-  counter-increment: bf;
 }
-.bf-fallback li:before {
-  content: '0' counter(bf);
+.bf-fallback-icon {
   display: block;
   color: #0054fe;
-  font-size: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 .bf-fallback strong {
   display: block;
@@ -302,50 +386,36 @@
 .bf-fallback span {
   display: block;
 }
-.business-flow button:focus-visible {
-  outline: 3px solid #0054fe;
-  outline-offset: 3px;
-}
 .bf-compact {
   margin: 45px 0;
 }
 .business-flow.bf-compact .bf-intro h2 {
   font-size: 27px;
 }
-.bf-compact .bf-step-choices button {
-  font-size: 10px;
-}
-.bf-compact .bf-graph {
-  padding: 24px;
-}
-.bf-compact .bf-graph svg {
-  max-height: 450px;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .bf-ready .bf-graph {
-    animation: bf-appear 0.5s ease both;
+  .bf-ready .bf-grid-layer .node {
+    animation: bf-card-enter 0.55s ease both;
   }
-  .bf-running .edgePaths path {
-    stroke-dasharray: 5 5 !important;
-    animation: bf-travel 0.85s linear infinite;
+  .bf-ready .bf-grid-layer .node:nth-child(2) {
+    animation-delay: 0.07s;
   }
-  .bf-ready .node {
-    animation: bf-appear 0.45s ease both;
+  .bf-ready .bf-grid-layer .node:nth-child(3) {
+    animation-delay: 0.14s;
   }
-  .bf-ready .node:nth-child(2) {
-    animation-delay: 0.05s;
+  .bf-ready .bf-grid-layer .node:nth-child(4) {
+    animation-delay: 0.21s;
   }
-  .bf-ready .node:nth-child(3) {
-    animation-delay: 0.1s;
+  .bf-ready .bf-grid-layer .node:nth-child(5) {
+    animation-delay: 0.28s;
   }
-  .bf-ready .node:nth-child(4) {
-    animation-delay: 0.15s;
+  .bf-autoplay .bf-node-active .bf-node-halo {
+    animation: bf-halo 1.7s ease-in-out infinite;
   }
-  .bf-ready .node:nth-child(5) {
-    animation-delay: 0.2s;
+  .bf-paused .bf-node-halo {
+    animation-play-state: paused !important;
   }
 }
-@keyframes bf-appear {
+@keyframes bf-card-enter {
   from {
     opacity: 0;
   }
@@ -353,36 +423,27 @@
     opacity: 1;
   }
 }
-@keyframes bf-travel {
-  to {
-    stroke-dashoffset: -20;
+@keyframes bf-halo {
+  0%,
+  100% {
+    opacity: 0.04;
+  }
+  50% {
+    opacity: 0.11;
   }
 }
 @media (max-width: 800px) {
-  .bf-step-choices button {
-    font-size: 10px;
-    flex-direction: column;
-    gap: 4px;
-  }
   .business-flow .bf-fallback {
     grid-template-columns: 1fr;
   }
-  .bf-compact .bf-fallback {
-    grid-template-columns: 1fr;
-  }
   .bf-toolbar {
-    padding: 15px 17px;
+    padding: 15px 18px;
   }
-  .bf-detail {
-    padding: 19px;
-    gap: 15px;
+  .bf-inspector {
+    padding: 0 19px;
   }
   .bf-footnote {
-    padding: 13px 17px;
-  }
-  .business-flow .bf-status {
-    padding-left: 19px;
-    padding-right: 19px;
+    padding: 13px 18px;
   }
 }
 @media (max-width: 480px) {
@@ -396,41 +457,46 @@
     font-size: 14px;
   }
   .bf-toolbar-title {
-    font-size: 10px;
+    font-size: 11px;
   }
   .bf-badge {
     font-size: 8px;
-    padding: 4px 6px;
+    padding: 5px 7px;
   }
   .bf-graph {
-    padding: 23px 16px;
+    padding: 15px 10px;
+    background-size:
+      20px 20px,
+      20px 20px,
+      100% 100%;
   }
-  .bf-graph svg {
-    max-height: 450px;
-  }
-  .bf-step-choices {
-    padding: 10px 8px 0;
-  }
-  .bf-step-choices button {
-    font-size: 9px;
-    padding: 9px 2px;
-    overflow-wrap: anywhere;
+  .bf-canvas {
+    border-radius: 16px;
   }
   .bf-detail {
-    align-items: stretch;
-    flex-direction: column;
-    min-height: 155px;
-    gap: 15px;
+    align-items: flex-start;
+    gap: 11px;
+    min-height: 148px;
+    padding: 21px 0;
   }
-  .bf-play {
+  .bf-detail-icon {
+    flex-basis: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+  .bf-detail-label {
+    font-size: 12px;
+  }
+  .bf-counter {
+    font-size: 9px;
     align-self: flex-start;
-    min-height: 40px;
+    padding-top: 4px;
+  }
+  .business-flow [data-bf-description] {
+    font-size: 11px;
   }
   .bf-footnote {
     font-size: 9px;
-  }
-  .bf-canvas {
-    border-radius: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -438,8 +504,10 @@
     animation: none !important;
     transition: none !important;
   }
-}
-
-.business-flow .bf-fallback[hidden] {
-  display: none;
+  .bf-particle {
+    display: none;
+  }
+  .bf-node-halo {
+    opacity: 0 !important;
+  }
 }

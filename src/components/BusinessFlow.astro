@@ -1,6 +1,7 @@
 ---
 import { getBusinessFlow, type FlowTopic } from '../lib/business-flows';
 import '../styles/business-flow.css';
+import { flowIconMarkup } from '../lib/flow-icons';
 interface Props {
   topic: FlowTopic;
   english?: boolean;
@@ -25,7 +26,15 @@ const t = (pt: string, en: string) => (english ? en : pt);
     <h2>{flow.title}</h2>
     <p>{flow.intro}</p>
   </div>
-  <div class="bf-canvas">
+  <div
+    class="bf-canvas"
+    role="group"
+    tabindex="0"
+    aria-label={t(
+      'Fluxo ilustrativo automático. Use o foco do teclado para pausar.',
+      'Automatic illustrative workflow. Keyboard focus pauses the animation.',
+    )}
+  >
     <div class="bf-toolbar">
       <span class="bf-toolbar-title">
         <span class="bf-brand-mark" aria-hidden="true">
@@ -34,63 +43,63 @@ const t = (pt: string, en: string) => (english ? en : pt);
         {t('Visão do processo', 'Process overview')}
       </span>
       <span class="bf-badge">
-        {t('Exemplo ilustrativo', 'Illustrative example')}
+        <i aria-hidden="true"></i>
+        {t('Fluxo ilustrativo', 'Illustrative workflow')}
       </span>
     </div>
     <div class="bf-graph" data-bf-graph aria-busy="false"></div>
     <ol class="bf-fallback" data-bf-fallback>
       {flow.steps.map((step) => (
         <li>
+          <svg
+            class="bf-fallback-icon"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            set:html={flowIconMarkup(step.icon)}
+          />
           <strong>{step.label}</strong>
           <span>{step.description}</span>
         </li>
       ))}
     </ol>
+    <ol class="sr-only" data-bf-readable hidden>
+      {flow.steps.map((step) => (
+        <li>
+          <strong>{step.label}.</strong> {step.description}
+        </li>
+      ))}
+    </ol>
     <div class="bf-inspector" data-bf-controls hidden>
-      <div
-        class="bf-step-choices"
-        role="group"
-        aria-label={t('Explore as etapas', 'Explore the steps')}
-      >
-        {flow.steps.map((step, i) => (
-          <button
-            type="button"
-            data-bf-step={i}
-            aria-pressed={i === 0 ? 'true' : 'false'}
-            aria-label={`${i + 1}. ${step.label}`}
-          >
-            <span>{String(i + 1).padStart(2, '0')}</span>
-            {step.label}
-          </button>
+      <div class="bf-progress" aria-hidden="true">
+        {flow.steps.map((_, i) => (
+          <span data-bf-progress={i}>
+            <i></i>
+          </span>
         ))}
       </div>
-      <div class="bf-detail">
+      <div class="bf-detail" aria-live="off">
+        <div
+          class="bf-detail-icon"
+          data-bf-detail-icon
+          aria-hidden="true"
+        ></div>
         <div>
           <p class="bf-detail-label" data-bf-label>
             {flow.steps[0].label}
           </p>
           <p data-bf-description>{flow.steps[0].description}</p>
         </div>
-        <button
-          class="bf-play"
-          type="button"
-          data-bf-play
-          data-play={t('Percorrer fluxo', 'Walk through')}
-          data-again={t('Rever fluxo', 'Replay workflow')}
-        >
-          <span aria-hidden="true">▶</span>
-          <span data-bf-play-label>{t('Percorrer fluxo', 'Walk through')}</span>
-        </button>
+        <span class="bf-counter" data-bf-counter aria-hidden="true">
+          01 / 05
+        </span>
       </div>
-      <p
-        class="bf-status"
-        role="status"
-        data-bf-status
-        data-complete={t(
-          'Percurso ilustrativo concluído. Nenhuma ação foi executada nos sistemas.',
-          'Illustrative walkthrough complete. No actions were performed in the systems.',
-        )}
-      ></p>
     </div>
     <div class="bf-footnote">
       <span class="bf-legend" aria-hidden="true">
@@ -98,10 +107,16 @@ const t = (pt: string, en: string) => (english ? en : pt);
         <i></i>
         <i></i>
       </span>
-      <span>
+      <span class="bf-pause-desktop">
         {t(
-          'As etapas e integrações são definidas conforme o escopo de cada projeto.',
-          'Steps and integrations are defined according to each project’s scope.',
+          'Demonstração automática. Passe o cursor ou use o foco do teclado para pausar.',
+          'Automatic illustration. Hover or use keyboard focus to pause.',
+        )}
+      </span>
+      <span class="bf-pause-touch">
+        {t(
+          'Demonstração automática. Toque e segure para pausar.',
+          'Automatic illustration. Touch and hold to pause.',
         )}
       </span>
     </div>
@@ -109,7 +124,14 @@ const t = (pt: string, en: string) => (english ? en : pt);
   <script
     type="application/json"
     data-bf-data
-    set:html={JSON.stringify(flow).replace(/</g, '\\u003c')}
+    set:html={JSON.stringify({
+      ...flow,
+      staticLabel: t('Todas as etapas', 'All stages'),
+      staticDescription: t(
+        'O processo completo está representado acima. As integrações dependem do escopo de cada projeto.',
+        'The complete process is shown above. Integrations depend on each project’s scope.',
+      ),
+    }).replace(/</g, '\\u003c')}
   />
 </section>
 <script>

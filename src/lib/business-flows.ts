@@ -1,3 +1,4 @@
+import { topicIcons } from './flow-icons.ts';
 type Pair = readonly [string, string];
 type Step = readonly [Pair, Pair];
 export type FlowTopic = keyof typeof definitions;
@@ -486,6 +487,7 @@ export function getBusinessFlow(topic: FlowTopic, english = false) {
     intro: definition.intro[language],
     steps: definition.steps.map(([label, description], i) => ({
       id: `N${i}`,
+      icon: topicIcons[topic][i],
       label: label[language],
       description: description[language],
     })),

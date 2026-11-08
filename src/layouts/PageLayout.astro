@@ -4,6 +4,8 @@ import SiteFooter from '../components/layout/SiteFooter.astro';
 import MobileToc from '../components/reading/MobileToc.astro';
 import ReadingTools from '../components/reading/ReadingTools.astro';
 import ArticleNextStep from '../components/reading/ArticleNextStep.astro';
+import BusinessFlow from '../components/BusinessFlow.astro';
+import { businessFlowTopic } from '../lib/business-flows';
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import { toPageHref } from '../lib/content';
@@ -15,11 +17,14 @@ interface Props {
   page: CollectionEntry<'pages'>['data'];
   toc?: MarkdownHeading[];
   related?: CollectionEntry<'pages'>[];
+  flowAfterContent?: boolean;
 }
-const { page, toc = [], related = [] } = Astro.props;
+const { page, toc = [], related = [], flowAfterContent = false } = Astro.props;
 const home = page.path === '/' || page.path === '/en';
 const english = page.language === 'en-US';
 const article = page.kind === 'article';
+const contentFlow =
+  !home && flowAfterContent ? businessFlowTopic(page.path, page.kind) : null;
 const published = page.published
   ? new Intl.DateTimeFormat(page.language, {
       dateStyle: 'long',
@@ -95,6 +100,13 @@ const published = page.published
               </p>
             )}
             <slot />
+            {contentFlow && (
+              <BusinessFlow
+                topic={contentFlow}
+                english={english}
+                compact={article}
+              />
+            )}
             {article && (
               <ArticleNextStep
                 title={`${page.heading} ${page.title}`}

@@ -9,7 +9,9 @@ const { page } = Astro.props;
 const article = page.kind === 'article';
 const canonical = page.canonical;
 const socialImage = page.socialImage || page.image;
-const socialImageUrl = socialImage ? new URL(socialImage, site.origin).href : '';
+const socialImageUrl = socialImage
+  ? new URL(socialImage, site.origin).href
+  : '';
 const schemas =
   page.language === 'en-US' && page.schemas.length === 0
     ? [
@@ -49,7 +51,9 @@ const schemas =
 <meta
   name="robots"
   content={
-    page.path === '/404' || /^\/(en\/)?us\/demo\//.test(page.path)
+    page.path === '/404' ||
+    /^\/(en\/)?us\/demo\//.test(page.path) ||
+    /^\/(en\/)?exemplo-landing$/.test(page.path)
       ? 'noindex, follow'
       : 'index, follow, max-image-preview:large'
   }

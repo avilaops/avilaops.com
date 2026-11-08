@@ -23,9 +23,16 @@ const all = await getCollection('pages');
 const library = ['/blog', '/en/blog'].includes(page.data.path);
 const contentIndex = library ? createLibraryIndex(all, page.data.language) : [];
 const related = page.data.kind === 'article' ? relatedArticles(all, page) : [];
+const flowAfterContent =
+  page.data.kind === 'article' || !/<Hero(?:\s|>)/.test(page.body || '');
 ---
 
-<PageLayout page={page.data} toc={headings} related={related}>
+<PageLayout
+  page={page.data}
+  toc={headings}
+  related={related}
+  flowAfterContent={flowAfterContent}
+>
   {library ? (
     <KnowledgeHub
       client:load

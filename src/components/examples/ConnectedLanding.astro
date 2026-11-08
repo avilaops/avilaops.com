@@ -1,0 +1,460 @@
+---
+import '../../styles/connected-landing.css';
+interface Props {
+  english?: boolean;
+}
+const { english = false } = Astro.props;
+const t = (pt: string, en: string) => (english ? en : pt);
+const prefix = english ? '/en' : '';
+const flows = [
+  {
+    key: 'sales',
+    name: t('Vendas', 'Sales'),
+    steps: [
+      t('Novo contato no site', 'New website enquiry'),
+      'CRM',
+      'n8n',
+      t('Equipe comercial', 'Sales team'),
+      'Mail',
+    ],
+    caption: t(
+      'Do formulário à equipe certa, com o contato registrado no CRM.',
+      'From the form to the right team, with the enquiry recorded in CRM.',
+    ),
+  },
+  {
+    key: 'orders',
+    name: t('Pedidos', 'Orders'),
+    steps: [
+      'E-Commerce',
+      t('Conferir o pedido', 'Validate order'),
+      'n8n',
+      'ERP',
+      'TMS',
+    ],
+    caption: t(
+      'Um pedido conecta venda, gestão e entrega, com revisão das exceções.',
+      'An order connects sales, management and delivery, with exceptions reviewed.',
+    ),
+  },
+  {
+    key: 'support',
+    name: t('Atendimento', 'Support'),
+    steps: [
+      t('Mensagem do cliente', 'Customer message'),
+      t('Identificar a solicitação', 'Identify request'),
+      'n8n',
+      'CRM',
+      t('Equipe de atendimento', 'Support team'),
+    ],
+    caption: t(
+      'Cada solicitação chega ao responsável com o contexto necessário.',
+      'Each request reaches the right person with the context they need.',
+    ),
+  },
+].map((flow) => ({
+  ...flow,
+  source: `flowchart TD\n  accTitle: ${flow.name}\n  accDescr: ${flow.caption}\n  A["${flow.steps[0]}"] --> B["${flow.steps[1]}"]\n  B --> C["${flow.steps[2]}"]\n  C --> D["${flow.steps[3]}"]\n  C --> E["${flow.steps[4]}"]\n  classDef hub fill:#0054FE,color:#ffffff,stroke:#0054FE,stroke-width:2px\n  class C hub`,
+}));
+const features = [
+  [
+    '01',
+    t(
+      'Sua presença abre a conversa.',
+      'Your presence starts the conversation.',
+    ),
+    t(
+      'Um site claro apresenta sua empresa e transforma interesse em um próximo passo.',
+      'A clear website introduces your business and gives interested people a next step.',
+    ),
+    'CMS',
+  ],
+  [
+    '02',
+    t('O contexto acompanha o cliente.', 'Context stays with your customer.'),
+    t(
+      'Organize contatos, oportunidades e histórico para sua equipe dar continuidade ao atendimento.',
+      'Organise contacts, opportunities and history so your team can keep conversations moving.',
+    ),
+    'CRM',
+  ],
+  [
+    '03',
+    t('A operação segue conectada.', 'Your operations stay connected.'),
+    t(
+      'Conecte os sistemas com fluxos definidos, responsáveis e tratamento de exceções.',
+      'Connect systems with defined workflows, clear ownership and exception handling.',
+    ),
+    'n8n',
+  ],
+];
+---
+
+<div
+  class="cl-landing"
+  data-connected-landing
+  data-language={english ? 'en' : 'pt'}
+>
+  <section class="cl-hero">
+    <div class="cl-hero-copy">
+      <p class="cl-eyebrow">
+        <span></span>
+        {t(
+          'Uma empresa. Tudo conectado.',
+          'One business. Everything connected.',
+        )}
+      </p>
+      <h1>
+        {t('Menos tarefas entre sistemas.', 'Less work between systems.')}{' '}
+        <span>{t('Mais espaço para crescer.', 'More room to grow.')}</span>
+      </h1>
+      <p class="cl-lead">
+        {t(
+          'Seu site atrai. Seu CRM organiza. Suas automações conectam. Dê à sua equipe um caminho claro, do primeiro contato à entrega.',
+          'Your website attracts. Your CRM organises. Your automations connect. Give your team a clear path from first enquiry to delivery.',
+        )}
+      </p>
+      <div class="cl-actions">
+        <a
+          class="button primary"
+          href={`${prefix}/criar-meu-resumo/?interesse=automacao`}
+        >
+          {t('Vamos conectar sua operação', 'Let’s connect your operations')}{' '}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="cl-text-link" href="#fluxo">
+          {t('Explore um fluxo', 'Explore a workflow')}{' '}
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <p class="cl-note">
+        {t(
+          'Começamos pelo seu processo. Construímos juntos o próximo passo.',
+          'We start with your process and build the next step together.',
+        )}
+      </p>
+      <div
+        class="cl-apps"
+        aria-label={t('Sistemas conectados', 'Connected systems')}
+      >
+        <span>CMS</span>
+        <span>CRM</span>
+        <span>n8n</span>
+        <span>ERP</span>
+        <span>Mail</span>
+      </div>
+    </div>
+    <div class="cl-workspace" id="fluxo" data-flow-workspace>
+      <div class="cl-window-bar">
+        <span class="cl-window-dots" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span>
+          {t('Sua operação, em movimento', 'Your operations, in motion')}
+        </span>
+        <span class="cl-live-dot" aria-hidden="true"></span>
+      </div>
+      <div class="cl-workspace-body">
+        <div class="cl-workspace-label">
+          <span>{t('Explore as conexões', 'Explore the connections')}</span>
+          <span class="cl-example-badge">
+            {t('Exemplo ilustrativo', 'Illustrative example')}
+          </span>
+        </div>
+        <div
+          class="cl-flow-controls"
+          role="group"
+          aria-label={t(
+            'Escolha um exemplo de fluxo',
+            'Choose a workflow example',
+          )}
+        >
+          {flows.map((flow, i) => (
+            <button
+              type="button"
+              data-flow-choice={flow.key}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              hidden
+            >
+              {flow.name}
+            </button>
+          ))}
+        </div>
+        <div class="cl-diagram" data-flow-diagram></div>
+        <ol class="cl-flow-fallback" data-flow-fallback>
+          {flows[0].steps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+        <p class="cl-flow-caption" data-flow-caption aria-live="polite">
+          {flows[0].caption}
+        </p>
+        <details class="cl-flow-code">
+          <summary>
+            {t(
+              'Ver como este fluxo é descrito',
+              'See how this workflow is described',
+            )}
+          </summary>
+          <pre><code data-flow-source>{flows[0].source}</code></pre>
+        </details>
+        <script
+          type="application/json"
+          data-flow-data
+          set:html={JSON.stringify(flows).replace(/</g, '\\u003c')}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-benefits" aria-labelledby="cl-benefits-title">
+    <div class="cl-section-intro" data-reveal>
+      <p class="cl-eyebrow">
+        {t('Da ideia à operação', 'From idea to operations')}
+      </p>
+      <h2 id="cl-benefits-title">
+        {t(
+          'Cada parte faz mais quando trabalha junto.',
+          'Every part does more when it works together.',
+        )}
+      </h2>
+      <p>
+        {t(
+          'Escolha por onde começar. A estrutura pode evoluir com as necessidades da sua empresa.',
+          'Choose where to start. Your setup can evolve with your business needs.',
+        )}
+      </p>
+    </div>
+    <div class="cl-feature-grid">
+      {features.map(([number, title, description, app]) => (
+        <div class="cl-feature" data-reveal>
+          <div class="cl-feature-top">
+            <span>{number}</span>
+            <span class="cl-app-badge">{app}</span>
+          </div>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <span class="cl-feature-line" aria-hidden="true"></span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="cl-process" data-reveal aria-labelledby="cl-process-title">
+    <div>
+      <p class="cl-eyebrow">
+        {t('Clareza antes de automatizar', 'Clarity before automation')}
+      </p>
+      <h2 id="cl-process-title">
+        {t(
+          'Primeiro, entendemos seu caminho.',
+          'First, we understand your workflow.',
+        )}
+      </h2>
+      <p>
+        {t(
+          'Uma boa integração começa com o que sua equipe precisa fazer. Definimos entradas, decisões e responsáveis antes de conectar as ferramentas.',
+          'A good integration starts with what your team needs to do. We define inputs, decisions and ownership before connecting tools.',
+        )}
+      </p>
+      <a class="cl-text-link" href={`${prefix}/n8n/`}>
+        {t('Conheça a implantação de n8n', 'Explore n8n implementation')}{' '}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <ol class="cl-process-steps">
+      <li>
+        <span>01</span>
+        <div>
+          <h3>{t('Mapear', 'Map')}</h3>
+          <p>
+            {t(
+              'Entender o processo e os pontos de atrito.',
+              'Understand the process and its friction points.',
+            )}
+          </p>
+        </div>
+      </li>
+      <li>
+        <span>02</span>
+        <div>
+          <h3>{t('Conectar', 'Connect')}</h3>
+          <p>
+            {t(
+              'Construir e testar um fluxo com escopo definido.',
+              'Build and test a workflow with a defined scope.',
+            )}
+          </p>
+        </div>
+      </li>
+      <li>
+        <span>03</span>
+        <div>
+          <h3>{t('Acompanhar', 'Review')}</h3>
+          <p>
+            {t(
+              'Documentar, observar as exceções e ajustar.',
+              'Document, review exceptions and adjust.',
+            )}
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="cl-cta" data-reveal>
+    <div class="cl-cta-decoration" aria-hidden="true"></div>
+    <p class="cl-eyebrow">{t('Seu próximo passo', 'Your next step')}</p>
+    <h2>
+      {t(
+        'Qual processo você gostaria de simplificar?',
+        'Which process would you like to simplify?',
+      )}
+    </h2>
+    <p>
+      {t(
+        'Conte o que acontece hoje. Vamos desenhar uma forma melhor de conectar as peças.',
+        'Tell us how things work today. Let’s design a better way to connect the pieces.',
+      )}
+    </p>
+    <a
+      class="button primary"
+      href={`${prefix}/criar-meu-resumo/?interesse=automacao`}
+    >
+      {t('Descrever meu projeto', 'Tell us about your project')}{' '}
+      <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+</div>
+
+<script>
+  type Flow = {
+    key: string;
+    name: string;
+    steps: string[];
+    caption: string;
+    source: string;
+  };
+  for (const root of document.querySelectorAll<HTMLElement>(
+    '[data-connected-landing]',
+  )) {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!reduceMotion.matches) {
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries)
+            if (entry.isIntersecting) {
+              entry.target.classList.add('cl-revealed');
+              reveal.unobserve(entry.target);
+            }
+        },
+        { threshold: 0.12 },
+      );
+      for (const element of root.querySelectorAll('[data-reveal]')) {
+        element.classList.add('cl-reveal-ready');
+        reveal.observe(element);
+      }
+    }
+    const data = root.querySelector('[data-flow-data]')!;
+    const flows: Flow[] = JSON.parse(data.textContent || '[]');
+    const diagram = root.querySelector<HTMLElement>('[data-flow-diagram]')!;
+    const fallback = root.querySelector<HTMLElement>('[data-flow-fallback]')!;
+    const caption = root.querySelector<HTMLElement>('[data-flow-caption]')!;
+    const source = root.querySelector<HTMLElement>('[data-flow-source]')!;
+    const buttons =
+      root.querySelectorAll<HTMLButtonElement>('[data-flow-choice]');
+    let sequence = 0;
+    let current = flows[0].key;
+    const cache = new Map<string, string>();
+    const ready = import('mermaid').then(({ default: mermaid }) => {
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'base',
+        htmlLabels: false,
+        layout: 'dagre',
+        fontFamily: 'Manrope Variable, sans-serif',
+        flowchart: {
+          htmlLabels: false,
+          curve: 'basis',
+          padding: 18,
+          nodeSpacing: 25,
+          rankSpacing: 35,
+        },
+        themeVariables: {
+          primaryColor: '#f2f6ff',
+          primaryTextColor: '#0c2944',
+          primaryBorderColor: '#cbd9f1',
+          lineColor: '#7891b5',
+          fontSize: '16px',
+        },
+      });
+      return mermaid;
+    });
+    async function show(flow: Flow) {
+      const ticket = ++sequence;
+      diagram.setAttribute('aria-busy', 'true');
+      try {
+        const mermaid = await ready;
+        await document.fonts.ready;
+        if (ticket !== sequence) return;
+        let svg = cache.get(flow.key);
+        if (!svg) {
+          svg = (
+            await mermaid.render(`connected-${flow.key}-${ticket}`, flow.source)
+          ).svg;
+          cache.set(flow.key, svg);
+        }
+        if (ticket !== sequence) return;
+        diagram.innerHTML = svg;
+        diagram.classList.remove('cl-diagram-enter');
+        void diagram.offsetWidth;
+        diagram.classList.add('cl-diagram-enter');
+        fallback.hidden = true;
+        current = flow.key;
+        caption.textContent = flow.caption;
+        source.textContent = flow.source;
+        buttons.forEach((button) => {
+          button.hidden = false;
+          button.setAttribute(
+            'aria-pressed',
+            String(button.dataset.flowChoice === current),
+          );
+        });
+      } catch {
+        fallback.replaceChildren(
+          ...flow.steps.map((step) => {
+            const item = document.createElement('li');
+            item.textContent = step;
+            return item;
+          }),
+        );
+        fallback.hidden = false;
+        diagram.replaceChildren();
+        current = flow.key;
+        caption.textContent = flow.caption;
+        source.textContent = flow.source;
+        buttons.forEach((button) => {
+          button.hidden = false;
+          button.setAttribute(
+            'aria-pressed',
+            String(button.dataset.flowChoice === current),
+          );
+        });
+      } finally {
+        if (ticket === sequence) diagram.setAttribute('aria-busy', 'false');
+      }
+    }
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const flow = flows.find(
+          (item) => item.key === button.dataset.flowChoice,
+        );
+        if (flow) void show(flow);
+      }),
+    );
+    void show(flows[0]);
+  }
+</script>

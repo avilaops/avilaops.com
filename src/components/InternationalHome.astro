@@ -1,6 +1,7 @@
 ---
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ProductRail from './home/ProductRail.astro';
+import BusinessFlow from './BusinessFlow.astro';
 const services = [
   {
     title: 'Websites & e-commerce',
@@ -31,10 +32,7 @@ const services = [
       trust, work smarter and grow.
     </p>
     <div class="hero-actions">
-      <a
-        class="button primary"
-        href="/en/criar-meu-resumo/"
-      >
+      <a class="button primary" href="/en/criar-meu-resumo/">
         Talk to us <ArrowUpRight size={17} />
       </a>
       <a class="hero-secondary" href="#services">
@@ -47,6 +45,9 @@ const services = [
   </div>
 </section>
 <ProductRail language="en-US" />
+<div class="container">
+  <BusinessFlow topic="overview" english />
+</div>
 <section
   class="container international-services"
   id="services"
@@ -59,7 +60,9 @@ const services = [
       <a class="resource-card" href={service.href}>
         <h3>{service.title}</h3>
         <p>{service.text}</p>
-        <span>Explore the solution <ArrowUpRight size={16} /></span>
+        <span>
+          Explore the solution <ArrowUpRight size={16} />
+        </span>
       </a>
     ))}
   </div>

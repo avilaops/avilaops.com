@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Hero from './home/Hero.astro';
+import BusinessFlow from './BusinessFlow.astro';
 import ProductRail from './home/ProductRail.astro';
 import Solutions from './home/Solutions.astro';
 import Platform from './home/Platform.astro';
@@ -23,6 +24,9 @@ const faq = home?.data.schemas.find(
 <ProductRail />
 <Solutions />
 <Platform />
+<div class="container">
+  <BusinessFlow topic="overview" />
+</div>
 <Knowledge />
 <Process />
 <Testimonials />

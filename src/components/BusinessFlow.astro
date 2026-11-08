@@ -1,0 +1,118 @@
+---
+import { getBusinessFlow, type FlowTopic } from '../lib/business-flows';
+import '../styles/business-flow.css';
+interface Props {
+  topic: FlowTopic;
+  english?: boolean;
+  compact?: boolean;
+}
+const { topic, english = false, compact = false } = Astro.props;
+const flow = getBusinessFlow(topic, english);
+const t = (pt: string, en: string) => (english ? en : pt);
+---
+
+<section
+  class:list={['business-flow', compact && 'bf-compact']}
+  data-business-flow
+  data-topic={topic}
+  aria-label={flow.title}
+>
+  <div class="bf-intro">
+    <p class="bf-eyebrow">
+      <span></span>
+      {t('As conexões, com clareza', 'Connections, made clear')}
+    </p>
+    <h2>{flow.title}</h2>
+    <p>{flow.intro}</p>
+  </div>
+  <div class="bf-canvas">
+    <div class="bf-toolbar">
+      <span class="bf-toolbar-title">
+        <span class="bf-brand-mark" aria-hidden="true">
+          ↗
+        </span>
+        {t('Visão do processo', 'Process overview')}
+      </span>
+      <span class="bf-badge">
+        {t('Exemplo ilustrativo', 'Illustrative example')}
+      </span>
+    </div>
+    <div class="bf-graph" data-bf-graph aria-busy="false"></div>
+    <ol class="bf-fallback" data-bf-fallback>
+      {flow.steps.map((step) => (
+        <li>
+          <strong>{step.label}</strong>
+          <span>{step.description}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="bf-inspector" data-bf-controls hidden>
+      <div
+        class="bf-step-choices"
+        role="group"
+        aria-label={t('Explore as etapas', 'Explore the steps')}
+      >
+        {flow.steps.map((step, i) => (
+          <button
+            type="button"
+            data-bf-step={i}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={`${i + 1}. ${step.label}`}
+          >
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            {step.label}
+          </button>
+        ))}
+      </div>
+      <div class="bf-detail">
+        <div>
+          <p class="bf-detail-label" data-bf-label>
+            {flow.steps[0].label}
+          </p>
+          <p data-bf-description>{flow.steps[0].description}</p>
+        </div>
+        <button
+          class="bf-play"
+          type="button"
+          data-bf-play
+          data-play={t('Percorrer fluxo', 'Walk through')}
+          data-again={t('Rever fluxo', 'Replay workflow')}
+        >
+          <span aria-hidden="true">▶</span>
+          <span data-bf-play-label>{t('Percorrer fluxo', 'Walk through')}</span>
+        </button>
+      </div>
+      <p
+        class="bf-status"
+        role="status"
+        data-bf-status
+        data-complete={t(
+          'Percurso ilustrativo concluído. Nenhuma ação foi executada nos sistemas.',
+          'Illustrative walkthrough complete. No actions were performed in the systems.',
+        )}
+      ></p>
+    </div>
+    <div class="bf-footnote">
+      <span class="bf-legend" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <span>
+        {t(
+          'As etapas e integrações são definidas conforme o escopo de cada projeto.',
+          'Steps and integrations are defined according to each project’s scope.',
+        )}
+      </span>
+    </div>
+  </div>
+  <script
+    type="application/json"
+    data-bf-data
+    set:html={JSON.stringify(flow).replace(/</g, '\\u003c')}
+  />
+</section>
+<script>
+  import { mountBusinessFlows } from '../lib/business-flow-client';
+  mountBusinessFlows();
+</script>

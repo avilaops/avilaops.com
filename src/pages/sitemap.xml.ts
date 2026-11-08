@@ -4,7 +4,7 @@ import { site } from '../data/site';
 export async function GET() {
   const pages = await getCollection('pages');
   const urls = pages
-    .filter((p) => !p.data.path.startsWith('/us/demo/'))
+    .filter((p) => !/^\/(en\/)?us\/demo\//.test(p.data.path))
     .map(
       (p) =>
         `<url><loc>${p.data.canonical.replaceAll('&', '&amp;')}</loc>${languageAlternates(

@@ -1,4 +1,5 @@
 import site from '../../config/site.json';
+import { languageLink } from '../lib/i18n';
 export { site };
 const [primary, ...secondary] = site.name.split(' ');
 export const brand = { primary, secondary: secondary.join(' ') };
@@ -83,6 +84,119 @@ export const primaryLinks = [
   { label: 'Soluções', href: '/servicos/' },
   { label: 'Segmentos', href: '/segmentos/' },
   { label: 'Conteúdo', href: '/blog/' },
+];
+
+const enHref = (href: string) => languageLink(href, 'en-US').href;
+export const englishPrimaryLinks = [
+  { label: 'Solutions', href: enHref('/servicos/') },
+  { label: 'Industries', href: enHref('/segmentos/') },
+  { label: 'Resources', href: enHref('/blog/') },
+];
+export const englishNavigationGroups = [
+  {
+    title: 'Products for your operation',
+    links: products.map((product, index) => ({
+      label: product.name,
+      href: enHref(product.href),
+      description: [
+        'Email with your own domain',
+        'Customer relationships that move forward',
+        'A clear view of your business',
+        'Your next sales channel',
+        'Your content under your control',
+        'Connected logistics',
+      ][index],
+    })),
+  },
+  {
+    title: 'From challenge to solution',
+    links: [
+      {
+        label: 'Digital presence',
+        href: enHref('/presenca-digital-para-pequenas-empresas/'),
+        description: 'Get found. Be remembered.',
+      },
+      {
+        label: 'Automation',
+        href: enHref('/automacao-para-pequenas-empresas/'),
+        description: 'More time for what matters',
+      },
+      {
+        label: 'WhatsApp',
+        href: enHref('/automatizar-whatsapp/'),
+        description: 'Customer service with context',
+      },
+      {
+        label: 'Websites and experiences',
+        href: enHref('/servicos/'),
+        description: 'A presence that fits your company',
+      },
+      {
+        label: 'For your industry',
+        href: enHref('/segmentos/'),
+        description: 'Technology in your context',
+      },
+    ],
+  },
+  {
+    title: 'Knowledge for better decisions',
+    links: [
+      {
+        label: 'B2B library',
+        href: enHref('/blog/'),
+        description: 'Practical guides for running a business',
+      },
+      {
+        label: 'Comparisons',
+        href: enHref('/comparativos/'),
+        description: 'Make informed choices',
+      },
+      {
+        label: 'Artificial intelligence',
+        href: enHref('/guias/ia/'),
+        description: 'From possibility to practice',
+      },
+      {
+        label: 'Glossary',
+        href: enHref('/glossario/'),
+        description: 'Technology in plain language',
+      },
+      {
+        label: 'Frequently asked questions',
+        href: enHref('/faq/'),
+        description: 'Straightforward answers',
+      },
+    ],
+  },
+];
+export const englishFooterGroups = [
+  {
+    title: 'Build with us',
+    links: [
+      { label: 'Solutions', href: enHref('/servicos/') },
+      { label: 'Industries', href: enHref('/segmentos/') },
+      { label: 'Describe your project', href: enHref('/criar-meu-resumo/') },
+      { label: 'Contact', href: enHref('/contato/') },
+    ],
+  },
+  {
+    title: 'Make informed decisions',
+    links: [
+      { label: 'B2B library', href: enHref('/blog/') },
+      { label: 'Comparisons', href: enHref('/comparativos/') },
+      { label: 'Artificial intelligence', href: enHref('/guias/ia/') },
+      { label: 'Glossary', href: enHref('/glossario/') },
+    ],
+  },
+  {
+    title: 'Transparency',
+    links: [
+      { label: 'Privacy policy', href: enHref('/politica-de-privacidade/') },
+      { label: 'Terms of service', href: enHref('/termos-de-servico/') },
+      { label: 'Your data', href: enHref('/exclusao-de-dados/') },
+      { label: 'Frequently asked questions', href: enHref('/faq/') },
+    ],
+  },
 ];
 
 export const navigationGroups = [

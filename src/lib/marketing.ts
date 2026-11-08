@@ -18,12 +18,18 @@ export interface BriefingFields {
   message?: string;
 }
 
-export function buildBriefingMessage(fields: BriefingFields): string {
+export function buildBriefingMessage(
+  fields: BriefingFields,
+  language = 'pt-BR',
+): string {
+  const english = language === 'en-US';
   const lines = [
-    `Olá! Sou ${fields.name.trim()}, da empresa ${fields.company.trim()}.`,
-    `Preciso de: ${fields.solution.trim()}`,
+    english
+      ? `Hello! I'm ${fields.name.trim()} from ${fields.company.trim()}.`
+      : `Olá! Sou ${fields.name.trim()}, da empresa ${fields.company.trim()}.`,
+    `${english ? 'I need' : 'Preciso de'}: ${fields.solution.trim()}`,
   ];
-  if (fields.email?.trim()) lines.push(`E-mail: ${fields.email.trim()}`);
+  if (fields.email?.trim()) lines.push(`${english ? 'Email' : 'E-mail'}: ${fields.email.trim()}`);
   if (fields.message?.trim()) lines.push('', fields.message.trim());
   return lines.join('\n');
 }
@@ -42,7 +48,7 @@ export function briefingPreset(search: string, pathname = ''): string {
     '/lojas': 'e-commerce',
     '/tms': 'tms',
   };
-  return paths[pathname.replace(/\/$/, '')] ?? '';
+  return paths[pathname.replace(/^\/en(?=\/)/, '').replace(/\/$/, '')] ?? '';
 }
 
 const fold = (value: string) =>

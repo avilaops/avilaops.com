@@ -1,0 +1,92 @@
+---
+path: "/en/blog/duas-paginas-brigando-pela-mesma-busca"
+language: "en-US"
+translationOf: "/blog/duas-paginas-brigando-pela-mesma-busca"
+title: "Two pages competing for the same search"
+description: "When two of your pages answer the same search, Google alternates between them and neither climbs. How to identify and resolve keyword cannibalization."
+image: "https://avilaops.com/midia/duas-paginas-brigando-pela-mesma-busca-2bc7fb37-1200.webp"
+canonical: "https://avilaops.com/en/blog/duas-paginas-brigando-pela-mesma-busca/"
+kind: "article"
+category: "Growth"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Two pages competing for the same search"
+words: 872
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Two pages competing for the same search
+
+![Editorial poster titled “Two pages competing for the same search” with Avila Ops blue, red, and yellow shapes.](/midia/duas-paginas-brigando-pela-mesma-busca-2bc7fb37-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+When two pages on the same website answer the same search, Google has to choose one and does not choose well: it alternates between them, splits links and signals between them, and neither climbs. This is called cannibalization, one of the most common SEO problems on small-business websites that grew without a plan. The solution requires a decision: which page stays, and what happens to the other.
+
+In daily operations, the problem is invisible. The symptom appears only in Search Console: the same query showing one URL and then another, with an average position that fluctuates without improving.
+
+## How do I know if my pages are competing?
+
+Start with the easiest check: look at your website honestly. "Air conditioner maintenance," "air conditioner cleaning," and "split-system sanitizing" are three pages, three titles, and a single search. A blog post on "how to choose an air conditioner" and a service page on "air conditioner installation" do not compete because their [intent differs](/en/blog/o-que-e-intencao-de-busca/). Pages compete when they answer the same question for the same intent.
+
+Then search Google for site:seudominio.com.br keyword. If two or three of your pages appear for the same term with similar titles, they are candidates.
+
+Confirmation comes from Search Console. Under "Performance," click an important query and then the "Pages" tab. If two URLs appear for the same query, both with meaningful impressions, it is confirmed.
+
+A mattress store in Rio Preto had a "Double mattresses" category page, a "How to choose a double mattress" blog post that effectively listed products, and a "Double mattresses on sale" promotional page. All three appeared for "double mattress Rio Preto," none above position 12. After merging them into the category, placing the selection advice inside it and the promotion in a top banner, the category became the only page appearing and climbed over two months.
+
+## Which page stays?
+
+The one with more history, more inbound links, and the clearest URL. It is generally the oldest or the one in the menu. Criteria, in order:
+
+1. Which currently receives more clicks in Search Console? It has an advantage.
+2. Which has more internal and external links? Check the "Links" report.
+3. Which has the simplest URL that best matches the search?
+4. Which has the best content?
+
+If the page with the best content has less history, move its content to the page with history. Not the other way around.
+
+## What do I do with the page being removed?
+
+It depends on what useful material it contains.
+
+| Situation | What to do |
+| --- | --- |
+| The second page adds nothing | Redirect it (301) to the page that stays and delete it |
+| The second has good sections | Move those sections to the page that stays, then redirect |
+| The second answers a specific part of the search | Rewrite it to answer only that part, with a distinct title, and link the two pages to each other |
+| Both must exist for business reasons (such as a temporary promotion) | Keep both, but mark the temporary one as a copy of the main page (canonical tag) or noindex |
+
+A permanent redirect (301) transfers history from the removed page to the surviving page. Deleting without redirecting discards what the page accumulated and creates 404 errors for links pointing to it.
+
+After deciding, update internal links: everything pointing to the removed page should point to the surviving one. Request indexing for the surviving page and monitor the query for six weeks. The surviving page commonly climbs higher than either previously ranked because signals are no longer split. It may gain even more through [updating old content](/en/blog/atualizar-texto-antigo-rende-mais/).
+
+In stores, the most common competition is between a category page and a blog post listing products. The rule is to keep the category, as explained in [category pages: the most visited and least maintained](/en/blog/pagina-de-categoria-mais-visitada-menos-cuidada/).
+
+## What to do now
+
+List your website's pages and group those answering the same question. For each group, decide which stays and apply the table above. Start with the group with the most Search Console impressions. If your website grew without a plan and you do not know where to begin, we assess its structure and reorganize it: [avilaops.com/presenca-digital-para-pequenas-empresas](/en/presenca-digital-para-pequenas-empresas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Doesn't having more pages on the same topic help you appear more often?
+
+No. Google rarely shows more than two pages from the same website in a search and usually shows one. Two identical pages split their strength; one good page concentrates it. More pages help when they answer different questions.
+
+### Does redirecting a page erase its content?
+
+Yes, the page ceases to exist, and visitors to its old URL land on the new page. Move anything useful first. Much of the SEO history transfers; the text does not.
+
+### Do a blog post and service page about the same topic compete?
+
+Only if both try to sell or both try to explain. A blog explaining and linking to the service, and a service selling and linking to the blog, help each other. The problem is when both do the same thing.

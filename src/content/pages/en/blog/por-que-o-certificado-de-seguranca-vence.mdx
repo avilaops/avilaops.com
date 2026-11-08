@@ -1,0 +1,66 @@
+---
+path: "/en/blog/por-que-o-certificado-de-seguranca-vence"
+title: "Why website security certificates expire"
+description: "Security certificates, the website padlock, intentionally have short validity. Understand expiration, its effects and how to avoid it."
+image: "https://avilaops.com/midia/por-que-o-certificado-de-seguranca-vence-7fc805f7-1200.webp"
+canonical: "https://avilaops.com/en/blog/por-que-o-certificado-de-seguranca-vence/"
+kind: "article"
+category: "Digital presence"
+schemas: []
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Why website security certificates expire"
+words: 403
+language: "en-US"
+translationOf: "/blog/por-que-o-certificado-de-seguranca-vence"
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Why security certificates expire
+
+![Editorial poster titled "Why website security certificates expire" with Avila Ops blue, red and yellow shapes.](/midia/por-que-o-certificado-de-seguranca-vence-7fc805f7-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Security certificates, showing the padlock beside website addresses, HTTPS, expire because their validity is intentionally short. Certificates prove sites are who they claim. Shorter validity limits damage from leaked keys. Common free certificates last 90 days, and Let's Encrypt announced reductions to 64 days in February 2027 and 45 in 2028. Renewal must therefore be automatic.
+
+Expired certificates are among the most visible and preventable website problems. Browsers show red unsafe-site screens. Customers close tabs. Usually automatic renewal stopped unnoticed.
+
+## What happens at expiration?
+
+The site remains online but browsers block entry with risk warnings. Most people do not select "continue anyway." For sellers, it is like shutting the door.
+
+A supplement store had automatic renewal configured by its old host. It changed servers in April without transferring renewal. Weeks later, the certificate expired on Saturday. The store showed red screens all weekend, discovering it Monday through a customer's WhatsApp. Not an attack, just an oversight.
+
+## How can you avoid future expiration?
+
+The server must renew automatically without relying on memory. Failures must alert an email someone reads. Someone must monitor externally as a customer would and alert on red screens: [What website monitoring means](/en/blog/o-que-e-monitoramento-de-site/).
+
+Expired certificates are maintenance problems rather than security incidents. Sites without technical owners let certificates and domains expire and stop updating. Verify written hosting maintenance coverage: [What hosting includes](/en/blog/o-que-e-hospedagem-e-o-que-ela-inclui/).
+
+## What to do now
+
+Open your site on mobile data and select the padlock. Check validity. If fewer than ten days remain and you do not know who renews, find out today. Diagnose exposure in one conversation: [avilaops.com/contato](/en/contato/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Are paid certificates better than free ones?
+
+Not for small-business sites. The padlock and connection protection are the same. Paid certificates offer extended validation and guarantees relevant to banks or major retail rather than company sites or neighborhood stores.
+
+### Do sites without certificates appear on Google?
+
+Yes, at a disadvantage. Google has favored HTTPS for years, and Chrome labels uncertified sites unsafe. Basic certificates are free; there is no reason to lack the padlock today.
+
+### How long does renewal take?
+
+Minutes with server access. Hours or days if an unresponsive supplier holds access. Repair time depends more on who has the password than technique.

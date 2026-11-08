@@ -1,9 +1,7 @@
 export type SiteLanguage = 'pt-BR' | 'en-US';
+import translationMap from '../../config/translations.json' with { type: 'json' };
 const clean = (path: string) => path.replace(/\/+$/, '') || '/';
-const pairs = [
-  ['/', '/en'],
-  ['/marca', '/en/brand'],
-] as const;
+const pairs = Object.entries(translationMap);
 export function languageForPath(path: string): SiteLanguage {
   return /^\/en(?:\/|$)/.test(path) ? 'en-US' : 'pt-BR';
 }

@@ -3,17 +3,18 @@ import type { MarkdownHeading } from 'astro';
 import { ChevronDown } from 'lucide-react';
 interface Props {
   headings: MarkdownHeading[];
+  english?: boolean;
 }
-const { headings } = Astro.props;
+const { headings, english = false } = Astro.props;
 const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
 {sections.length > 0 && (
   <details class="mobile-toc">
     <summary>
-      Neste guia <ChevronDown size={17} />
+      {english ? 'In this guide' : 'Neste guia'} <ChevronDown size={17} />
     </summary>
-    <nav aria-label="Seções deste guia">
+    <nav aria-label={english ? 'Guide sections' : 'Seções deste guia'}>
       {sections.map((heading) => (
         <a href={`#${heading.slug}`}>{heading.text}</a>
       ))}

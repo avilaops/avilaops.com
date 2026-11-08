@@ -1,0 +1,87 @@
+---
+path: "/en/blog/pedido-duplicado-como-identificar-e-resolver"
+language: "en-US"
+translationOf: "/blog/pedido-duplicado-como-identificar-e-resolver"
+title: "Duplicate orders: how to identify and resolve them"
+description: "Same customer, same items, minutes apart: a duplicate. Find it before packing, know what to do if both orders were paid, and prevent it next time."
+image: "https://avilaops.com/midia/pedido-duplicado-como-identificar-e-resolver-b8f4ad9e-1200.webp"
+canonical: "https://avilaops.com/en/blog/pedido-duplicado-como-identificar-e-resolver/"
+kind: "article"
+category: "Operations"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Duplicate orders: how to identify and resolve them"
+words: 720
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Duplicate orders: how to identify and resolve them
+
+![Editorial poster titled “Duplicate orders: how to identify and resolve them” with Avila Ops blue, red, and yellow shapes.](/midia/pedido-duplicado-como-identificar-e-resolver-b8f4ad9e-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+A duplicate order is the same customer with the same items in two orders placed minutes apart. To identify it, filter the day's orders by customer and inspect repeats. To resolve it, confirm with the customer, keep one, cancel the other, and if both were paid, refund the second before packing anything.
+
+Duplicates multiply on Black Friday because people double-click on a slow website or place another order when the first remains "pending." Each undetected duplicate means two shipments, two shipping charges, and a return.
+
+## Why do orders duplicate?
+
+| Cause | How to recognize it |
+| --- | --- |
+| Double-click on the pay button | Two orders less than two minutes apart, same cart |
+| Customer reordered because the first stayed "pending" | First by unpaid boleto or Pix, second by card 10 to 60 minutes later |
+| Customer paid Pix twice | One order, two same-value processor payments |
+| Checkout page refreshed | Identical consecutive orders, one unpaid |
+| Customer intentionally bought twice | Different addresses or recipients, or different quantities |
+
+The last row is why you ask before canceling. Someone buying identical gifts for two nephews is not a duplicate, and canceling creates a problem where none existed.
+
+## How do you find duplicates before packing?
+
+A two-minute routine before each picking batch: sort paid orders by customer name or email and inspect repeated entries. Compare items, value, and address. If everything matches and the time gap is short, it is probably a duplicate.
+
+Spreadsheet users do this with a filter. System users can have an automatic alert: "customer with two orders within 30 minutes." During campaigns, the first occurrence pays for the alert.
+
+## What should you do in each case?
+
+1. Only one paid order, the other pending. Cancel the pending one without asking and release its stock. Send: "we received two orders from you, kept the paid one, and canceled the other." Done.
+2. Both paid, same address and items. Ask first: "we received two identical orders; was that intentional?" If not, refund the second in full through the processor dashboard that day and ship the first. If intentional, ship both.
+3. One order, two payments. Refund the second immediately through its transaction in the processor dashboard, without waiting for a complaint. Notify the customer. Pix returns in minutes; card refunds may take one or two statements to appear, which you must explain.
+4. Both already shipped. It happened. Message before delivery, offer a return with prepaid shipping, and refund when the package returns, or offer a discount on the second if keeping both makes sense for the customer.
+
+Refunding without being asked seems like a loss. It is the opposite: customers who see money return automatically tell others. The [pending payment](/en/blog/pagamento-pendente-quanto-tempo-segurar-o-produto/) guide explains how long to wait before canceling unpaid orders.
+
+## How do you prevent it at checkout?
+
+The pay button disables on the first click and shows "processing." The confirmation page clearly shows the order number and next steps so customers do not think it failed. The "payment pending" message explicitly says "do not place another order; wait for confirmation."
+
+Inventory is deducted when orders are paid, not created; pending orders hold units briefly so duplicates do not block what someone else could buy. The [inventory mismatches](/en/blog/pedido-entrou-e-estoque-nao-bate-e-agora/) guide covers what happens when this fails.
+
+## What to do now
+
+Filter yesterday's orders by customer and check for duplicates. Do this daily during the campaign, before picking. For automatic alerts and inventory deducted from the right order, Avila Ops builds a system connected to your store and payments: [avilaops.com/sistema-para-pequenas-empresas](/en/automacao-para-pequenas-empresas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Do duplicate orders incur double payment processor fees?
+
+It depends on the processor. Some return fees with full refunds, others never do, and partial-refund rules differ too. Check yours before deciding between a full refund and a discount.
+
+### Should I cancel duplicates without contacting customers?
+
+Only when the second is unpaid. If both were paid, ask. Canceling a paid order without consent may discard a legitimate purchase.
+
+### How do you distinguish double-clicks from intentional purchases?
+
+Time gap and address. A few minutes, same address, same quantity: double-click. Different address or recipient: intentional. When unsure, one question resolves it.

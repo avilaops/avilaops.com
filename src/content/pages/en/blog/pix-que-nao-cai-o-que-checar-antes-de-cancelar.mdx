@@ -1,0 +1,86 @@
+---
+path: "/en/blog/pix-que-nao-cai-o-que-checar-antes-de-cancelar"
+language: "en-US"
+translationOf: "/blog/pix-que-nao-cai-o-que-checar-antes-de-cancelar"
+title: "Pix payment not received: what to check before canceling"
+description: "The customer says they paid, but the order is still pending. Five checks in order, how to distinguish a delay from fraud, and when you can cancel safely."
+image: "https://avilaops.com/midia/pix-que-nao-cai-o-que-checar-antes-de-cancelar-3f1161a5-1200.webp"
+canonical: "https://avilaops.com/en/blog/pix-que-nao-cai-o-que-checar-antes-de-cancelar/"
+kind: "article"
+category: "Sales"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Pix payment not received: what to check before canceling"
+words: 972
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Pix payment not received: what to check before canceling
+
+![Editorial poster titled “Pix payment not received: what to check before canceling” with Avila Ops blue, red, and yellow shapes.](/midia/pix-que-nao-cai-o-que-checar-antes-de-cancelar-3f1161a5-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Before canceling, check five things in this order: whether the payment appears in the payment processor's dashboard, rather than only on the customer's receipt; whether the amount and recipient on the receipt match the order; whether a second order from the same customer received the payment; whether the processor is experiencing an outage; and whether the Pix payment went to the right key. In most cases, the money is in one of these places.
+
+Pix payments usually arrive in seconds. When a customer says they paid 20 minutes ago and the order is still pending, the payment generally went somewhere else, the system connecting payment to order failed, or the receipt is not real.
+
+## Where could the Pix payment have gone?
+
+To the processor's account, linked to another order. This happens frequently during campaigns: the customer created two orders, paid the second, and is looking at the first. The guide to [duplicate orders](/en/blog/pedido-duplicado-como-identificar-e-resolver/) shows how to find it.
+
+Directly to your bank account, if your business has a Pix key published somewhere. The customer copied the key from an old post instead of paying with the order's code. The money arrived, but the store does not know which order it belongs to. Check the bank statement for the amount and time.
+
+To the processor's account, without being linked to any order. This happens when the Pix code remained valid after the order expired. The dashboard shows the payment as "received" or "unidentified." Reactivate the order or create a new one and link it.
+
+Nowhere, because the receipt is fake or edited. A Pix receipt is an image; anyone can edit it. Your dashboard or bank statement proves payment, never the image the customer sent.
+
+## The five checks, in order
+
+1. Processor dashboard. Filter by amount and time. If it appears there as paid, the problem is the link to the order; manually mark the order as paid and proceed.
+2. Receipt details. Recipient name, CNPJ, exact amount including cents, date and time, and transaction identifier (E2E, a 32-character code starting with "E"). Ask for the identifier and search the dashboard or bank. Also check the payer's name: if it is someone else, hold fulfillment until you confirm. A third-party Pix payment may be legitimate, such as one from a relative, but it is also the most common sign of triangulation fraud. Confirm with the owner of the paying account through contact details that did not come from the buyer, or follow the processor's risk policy; without confirmation, refund through the original transaction and request payment from the buyer's account.
+3. Other customer orders. The same name or email within the past two hours.
+4. Processor status. On peak days, the service's status page shows whether confirmation is delayed. If it is, wait; the payment will appear.
+5. Key used. If the customer paid using a key rather than a code, check the bank statement and link it manually.
+
+If these five checks do not locate the money, it has not arrived. Tell the customer clearly and ask them to check with their bank whether the transaction was completed, refunded, or held for review.
+
+## How do you respond without accusing anyone or giving in?
+
+"Hi, Carlos. I checked, and payment for order 1234 has not appeared in our system yet. Could you send me the transaction identifier, the code starting with E on the receipt? I can locate it right away with that. If your bank shows it as refunded, just pay again using the same link."
+
+No "your receipt looks fake," and no "I'll release it on trust." Someone who actually paid sends the identifier in a minute. Insisting on release before confirmation is the clearest sign of a scam.
+
+## When should you cancel, and how?
+
+Cancel when the expiration deadline has passed and none of the five checks located the payment. The guide to [pending payments](/en/blog/pagamento-pendente-quanto-tempo-segurar-o-produto/) gives the deadline for each payment method. When canceling, send a message with a link to place the order again. If the payment appears later, reactivate the order or refund it the same day through the original transaction.
+
+Never ship based on a receipt. An electronics store released three orders based on receipts, and none of the payments existed.
+
+## What to do now
+
+Write down the five checks in order and keep them visible to customer service staff. In E-Commerce, Pix is confirmed directly by the processor and the order status changes automatically, without relying on receipts: [avilaops.com/loja-virtual](/en/lojas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Can a Pix payment take more than an hour to arrive?
+
+As a rule, no. The exception is fraud review: the payer's bank may hold the Pix payment for review for up to 30 minutes on business days, from 8 a.m. to 8 p.m. Brasilia time, and up to 60 minutes at other times, notifying the customer when it does so. Otherwise, what takes time during an outage is confirmation from the processor to the store: the money is already in the account, but the order status has not updated.
+
+### How can I tell whether a Pix receipt is fake?
+
+You cannot tell from the image. Confirm through the processor's dashboard or bank statement using the transaction identifier. If it does not appear there, no payment has been received.
+
+### The customer paid the wrong key. Whose problem is it?
+
+If they paid a key that is not yours, the money went to someone else and they need to contact their bank. If they paid one of your keys outside the order, the money arrived and you link it manually.

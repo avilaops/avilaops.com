@@ -1,0 +1,59 @@
+---
+path: "/en/glossario-e-mail-profissional"
+title: "What is professional email? | Avila Ops glossary"
+description: "A mailbox using the company's own domain, such as contato@suaempresa.com.br, instead of a generic provider's address."
+image: ""
+canonical: "https://avilaops.com/en/glossario-e-mail-profissional/"
+kind: "landing"
+category: "Management and operations"
+schemas: []
+author: "Avila Ops Team"
+published: ""
+modified: ""
+heading: "Professional email"
+words: 267
+language: "en-US"
+translationOf: "/glossario-e-mail-profissional"
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Professional email
+
+A mailbox using the company's own domain, such as contato@suaempresa.com.br, instead of a generic provider's address.
+
+## What it means in practice
+
+Professional email is a mailbox linked to your company's own domain rather than a generic address. It builds trust in proposals, contracts and business communications, and depends on correct DNS configuration (MX, SPF, DKIM and DMARC) for reliable delivery rather than landing in spam.
+
+## An everyday example
+
+A real estate agent sends proposals from corretor.joao@gmail.com. After switching to joao@imobiliariacentro.com.br, proposals arrive with the agency's name in the address, customers recognize the sender and, if João leaves, the mailbox and history stay with the company rather than with him.
+
+## Signs this already matters to your company
+
+- Proposals and payment slips come from a free address
+- Every employee uses personal email to talk to customers
+- Company email lands in the recipient's spam folder
+- When someone leaves, conversation history leaves too
+
+## Frequently asked questions about professional email
+
+### Is professional email the same as email with your own domain?
+
+Yes. It is an address ending in the company's domain, such as contato@suaempresa.com.br, rather than a free provider's name.
+
+### Why does my professional email go to spam?
+
+Almost always because authentication is missing. The domain needs SPF, DKIM and DMARC configured in DNS, which are the records Gmail and Outlook check before accepting messages.
+
+### Can I read professional email on my phone?
+
+Yes. The mailbox can be configured in iPhone and Android email apps, Outlook and the browser using server details supplied by the email hosting provider.

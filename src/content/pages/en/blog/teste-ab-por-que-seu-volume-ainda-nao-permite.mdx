@@ -1,0 +1,80 @@
+---
+path: "/en/blog/teste-ab-por-que-seu-volume-ainda-nao-permite"
+language: "en-US"
+translationOf: "/blog/teste-ab-por-que-seu-volume-ainda-nao-permite"
+title: "A/B testing: why your volume is not high enough yet"
+description: "At 30 orders a week, an A/B test takes months to separate luck from an effect. See the math, what to do instead, and when testing becomes worthwhile."
+image: "https://avilaops.com/midia/teste-ab-por-que-seu-volume-ainda-nao-permite-a143533f-1200.webp"
+canonical: "https://avilaops.com/en/blog/teste-ab-por-que-seu-volume-ainda-nao-permite/"
+kind: "article"
+category: "Growth"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "A/B testing: why your volume probably is not high enough yet"
+words: 749
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# A/B testing: why your volume probably is not high enough yet
+
+![Editorial poster titled “A/B testing: why your volume is not high enough yet” with Avila Ops blue, red, and yellow shapes.](/midia/teste-ab-por-que-seu-volume-ainda-nao-permite-a143533f-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+A/B testing means showing two versions of a page, button, or ad to half your visitors each and measuring which sells more. For results to mean more than luck, each version needs hundreds of conversions, not visits. A store with 30 orders weekly takes months to get there, while Black Friday, Christmas, and vacations change customer behavior more than any button.
+
+## Why does volume matter so much?
+
+Because conversion is rare. At a 2% rate, two of every 100 visitors buy. Show version A to 500 people and B to another 500: A may get 9 orders and B 13 purely by chance, without B being better. Separating chance from effect requires a large difference relative to conversion count, which needs hundreds of orders per version.
+
+The approximate calculation: detecting a 20% improvement on a 2% rate (from 2% to 2.4%), at testing tools' standard confidence level, requires about 21,000 visitors and 400 to 500 orders per version. At 30 weekly orders, split in half, that is about seven months. During that time, prices, seasonality, and ads changed. The test measures the mixture, not the button.
+
+The [conversion rate](/en/blog/o-que-e-taxa-de-conversao-e-como-calcular/) guide shows how to calculate yours; it is the starting point.
+
+## What should you do instead of A/B testing?
+
+What works at low volume:
+
+1. Big changes, one at a time, with before-and-after comparisons. Replace the best-selling product's main photo, leave it for two weeks, and compare with the previous two. It is not controlled, but a change doubling conversions still shows up.
+2. Ask people who did not buy. Ten WhatsApp conversations with cart abandoners who opted into store messages tell you more than a button-color test. "What was missing for you to buy?" usually reveals shipping, delivery time, sizing questions, and distrust.
+3. Fix obvious problems before optimizing subtleties. A slow mobile site, shipping only shown at the end, mandatory registration, dark photos. None needs testing; each needs fixing. Only afterward do subtle things remain to test.
+
+| Weekly volume | What you can do |
+| --- | --- |
+| Fewer than 50 orders | Before-and-after comparisons of major changes; conversations with nonbuyers |
+| 50 to 200 orders | More confident before-and-after comparisons; A/B tests only for major changes, over 4 to 8 weeks |
+| More than 200 orders | A/B tests of medium-sized changes, using a tool that calculates confidence |
+
+## When does A/B testing become worthwhile?
+
+When you have enough orders to finish a test in two to four weeks and a specific question justifying it: "does the page with video sell more than the one with a photo?" In ads, Meta's manager splits audiences automatically, making setup easier. The limit stays the same: if the measure is orders, as it should be, each version needs enough orders. With a small budget, only very different creative shows a difference.
+
+At small-store volume, small tests are not worthwhile: button colors, icon positions, a word in a title. Any difference is smaller than the noise. The [measuring the campaign](/en/blog/medir-a-campanha-os-numeros-que-importam/) guide shows where measurement effort truly pays off for small stores.
+
+## What to do now
+
+Choose one major change for your best-selling product, implement it Monday, and record conversion for the following two weeks beside the preceding two. Meanwhile, talk with ten recent cart abandoners who opted into store messages. To see ready-made conversion by product, device, and period, without spreadsheets, Avila Ops builds the dashboard: [avilaops.com/sistema-para-pequenas-empresas](/en/automacao-para-pequenas-empresas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### How many visitors do I need for a reliable A/B test?
+
+It depends on your conversion rate and the difference you want to detect. As a rule, think conversions rather than visits: a few hundred per version to detect a 20% improvement. Testing tools calculate this before you start.
+
+### Does ad A/B testing work with a small budget?
+
+Setup is easier because Meta splits audiences automatically, but the limit is the same: measuring orders, as you should, a small budget generates few orders per version. Test very different creative rather than small variations.
+
+### Aren't before-and-after comparisons misleading because of seasonality?
+
+They are less precise than A/B tests, yes. Compare similar periods without a campaign midway and trust only large differences. For small stores, this is what is available, and it beats deciding by opinion.

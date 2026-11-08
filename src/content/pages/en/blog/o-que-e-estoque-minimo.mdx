@@ -1,0 +1,71 @@
+---
+path: "/en/blog/o-que-e-estoque-minimo"
+title: "What minimum stock is and how to calculate it"
+description: "Minimum stock triggers replenishment before shortages. See a simple calculation, a June example, and how systems notify you."
+image: "https://avilaops.com/midia/o-que-e-estoque-minimo-cdbbc5b6-1200.webp"
+canonical: "https://avilaops.com/en/blog/o-que-e-estoque-minimo/"
+kind: "article"
+category: "Operations"
+schemas: []
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "What minimum stock is and how to calculate it"
+words: 360
+language: "en-US"
+translationOf: "/blog/o-que-e-estoque-minimo"
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# What minimum stock is
+
+![Editorial poster titled “What minimum stock is and how to calculate it” with Avila Ops blue, red, and yellow shapes.](/midia/o-que-e-estoque-minimo-cdbbc5b6-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Minimum stock is a product quantity that triggers replenishment. Calculate it from daily sales and supplier delivery days. Below it, you risk selling unavailable goods.
+
+It makes buying rule-based instead of panic-based. Without it, someone notices an empty shelf after sales are lost. In June, when festival products move for only three weeks, panic can cost the entire season.
+
+## How to calculate minimum stock
+
+Two basic parts:
+
+1. Average daily sales. Total the last 30 days and divide by 30. For seasonal products use the same period last year.
+2. Replenishment lead time. Days from supplier order to shelf, including picking and transport.
+
+Minimum stock = daily sales × lead time. Four popcorn corn packs daily and five-day delivery means 20 packs. Order when stock reaches 20.
+
+Add a buffer for late suppliers. Two extra selling days usually suffice: here the minimum becomes 28.
+
+## What minimum stock cannot solve alone
+
+It does not notify. A spreadsheet number works only if checked daily. Busy weeks prevent that. A system must compare balance to minimum and notify when crossed.
+
+It cannot fix incorrect inventory. A system showing 30 while the shelf holds 12 alerts too late. Periodic counts belong to the same process.
+
+## What to do now
+
+Calculate minimums for ten bestsellers. If nobody opens the spreadsheet during busy times, a system can compare and notify automatically. Leave spreadsheets without losing history: [avilaops.com/sistema-para-pequenas-empresas](/en/automacao-para-pequenas-empresas/) or WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Are minimum stock and reorder point the same?
+
+Textbooks distinguish them: minimum stock usually means safety stock; reorder point triggers purchases. Small businesses often call the reorder point minimum stock. This guide uses that everyday meaning.
+
+### How do I calculate seasonal minimums?
+
+Use last year's same-period sales, not annual averages. Set before the season, with June supplier lead times that may exceed April's.
+
+### Do I need a system?
+
+Few products with daily morning checks work in spreadsheets. Dozens of items or simultaneous physical and online sales need systems to avoid selling sold-out items.

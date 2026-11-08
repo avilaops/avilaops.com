@@ -1,0 +1,92 @@
+---
+path: "/en/blog/migrar-de-planilha-para-sistema-sem-perder-historico"
+language: "en-US"
+translationOf: "/blog/migrar-de-planilha-para-sistema-sem-perder-historico"
+title: "Moving from spreadsheets to software without losing history"
+description: "Move from spreadsheets to software without losing history: freeze, clean, import, and verify. Four steps and what commonly goes wrong."
+image: "https://avilaops.com/midia/migrar-de-planilha-para-sistema-sem-perder-historico-7e9b879f-1200.webp"
+canonical: "https://avilaops.com/en/blog/migrar-de-planilha-para-sistema-sem-perder-historico/"
+kind: "article"
+category: "Operations"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Moving from spreadsheets to software without losing history"
+words: 695
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Moving from spreadsheets to software without losing history
+
+![Editorial poster titled “Moving from spreadsheets to software without losing history” with Avila Ops blue, red, and yellow shapes.](/midia/migrar-de-planilha-para-sistema-sem-perder-historico-7e9b879f-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Moving from spreadsheets to software without losing history follows four steps: freeze the spreadsheet on a date, clean what will be imported, import in blocks (customers, products, orders), and verify totals before retiring the spreadsheet. History is lost only when someone skips the first or last step.
+
+Fear of migration has a reason: years of orders, customers, and prices in a spreadsheet that "works." The mistake is thinking migration means copying and pasting. It resembles moving house. You do not take everything, just what serves you, and check it arrived. Despite activity, June is a good month to plan July migration with the entire season recorded.
+
+## What is history, and what is not?
+
+Not everything in a spreadsheet is history. Before migrating, separate:
+
+- Valuable history: dated orders with customer, product, and amount. Customer records with contact details. Product records with cost and price. Inventory movements, if recorded.
+- Apparently valuable history: freeform "notes" columns, draft tabs, intermediate calculations, old versions of the same list.
+- Not history but clutter: duplicate rows, test customers, products that no longer exist and never sold.
+
+Import the first group. Archive the second in the frozen original spreadsheet. Delete the third during cleaning.
+
+A practical rule: information not consulted in the last 12 months need not enter the system. It needs to be saved.
+
+## The four steps
+
+1. Freeze. Choose a date and time. Nobody edits afterward. Make a copy called "planilha-final-AAAA-MM-DD" and save it in two places. This is your insurance; future questions return to it.
+2. Clean. Standardize customer names (one record per person), unify products written three ways, fix amounts containing text, fill missing required fields. This takes longest and makes or breaks migration.
+3. Import blocks in this order: products, customers, orders. Orders reference customers and products, so both must exist first. Verify each block before the next.
+4. Verify totals. Customer count in spreadsheet and system. Order count. Monthly order totals for the past 12 months. Matching means correct migration. If not, the system is not yet the official source.
+
+| Step | Who | Typical time for a small-store spreadsheet |
+| --- | --- | --- |
+| Freeze | You | One hour |
+| Clean | You, supported by the migration provider | Several days alongside operations |
+| Import | Migration provider | One day |
+| Verify | You and migration provider | Half a day |
+
+Times depend on spreadsheet condition. Clean records migrate in a week. Five years of "notes" take longer, entirely because of step 2.
+
+## What commonly goes wrong
+
+Operating both simultaneously. During migration someone continues entering spreadsheet orders "just today." They never reach the system, and history loses precisely migration week. Freeze means freeze.
+
+Importing without cleaning. "Maria Silva," "maria silva," and "M. Silva" become three customers. The system inherits the mess, and migration appears to worsen everything.
+
+Not verifying. Import "succeeded" because no error appeared. No error differs from correctness. A row with a wrong date format may have become a 1900 order.
+
+Throwing away the spreadsheet. It is insurance. Keep it frozen as long as the accountant requires, for every "wasn't the price different in May?" question.
+
+## What to do now
+
+Open your spreadsheet and count customers, products, and orders from the last 12 months. Those three numbers are what you verify after import and start every migration conversation. Leave spreadsheets without losing history: [avilaops.com/sistema-para-pequenas-empresas](/en/automacao-para-pequenas-empresas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Do I lose old data when moving from spreadsheets to software?
+
+No, if you freeze and save the spreadsheet and import and verify orders, customers, and products by totals. What goes unchecked gets lost. Keep the original spreadsheet as an archive.
+
+### How long does spreadsheet migration take?
+
+One week to one month, depending on its condition. Cleaning records sets the timeline. Consistent records migrate quickly; years of repeated names and freeform fields take longer.
+
+### Can I keep using the spreadsheet afterward?
+
+As an archive, yes. As an active record, no. Recording orders in two places splits history again and recreates the problem migration solved. After cutoff, the system is the sole source.

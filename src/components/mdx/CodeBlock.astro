@@ -1,7 +1,11 @@
-<div class="code-block">
+---
+const english = Astro.url.pathname.startsWith('/en/');
+---
+
+<div class="code-block" data-language={english ? 'en' : 'pt'}>
   <pre><slot /></pre>
   <button type="button" data-copy-code>
-    Copiar
+    {english ? 'Copy' : 'Copiar'}
   </button>
   <span class="sr-only" role="status" aria-live="polite"></span>
 </div>
@@ -10,20 +14,24 @@
     .querySelectorAll<HTMLButtonElement>('[data-copy-code]')
     .forEach((button) => {
       button.addEventListener('click', async () => {
+        const english = button.parentElement?.dataset.language === 'en';
         const code = button.parentElement?.querySelector('pre');
         const status = button.parentElement?.querySelector('[role="status"]');
         try {
           await navigator.clipboard.writeText(code?.textContent ?? '');
-          button.textContent = 'Copiado!';
+          button.textContent = english ? 'Copied!' : 'Copiado!';
           if (status)
-            status.textContent =
-              'Conteúdo copiado para a área de transferência.';
+            status.textContent = english
+              ? 'Content copied to clipboard.'
+              : 'Conteúdo copiado para a área de transferência.';
           setTimeout(() => {
-            button.textContent = 'Copiar';
+            button.textContent = english ? 'Copy' : 'Copiar';
           }, 2500);
         } catch {
           if (status)
-            status.textContent = 'Selecione o texto e copie manualmente.';
+            status.textContent = english
+              ? 'Select the text and copy it manually.'
+              : 'Selecione o texto e copie manualmente.';
         }
       });
     });

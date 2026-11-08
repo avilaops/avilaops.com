@@ -1,0 +1,88 @@
+---
+path: "/en/blog/pagina-nao-indexa-cinco-causas"
+language: "en-US"
+translationOf: "/blog/pagina-nao-indexa-cinco-causas"
+canonical: "https://avilaops.com/en/blog/pagina-nao-indexa-cinco-causas/"
+title: "Your page is not getting indexed: five common causes"
+heading: "Your page is not getting indexed: five common causes"
+description: "A forgotten noindex tag, robots.txt blocking, an orphan page, duplicate content, and a slow site: five reasons a page disappears from Google and how to fix them."
+kind: "article"
+category: "Digital presence"
+image: "https://avilaops.com/midia/pagina-nao-indexa-cinco-causas-a7e9b7b8-1200.webp"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+words: 946
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Your page is not getting indexed: five common causes
+
+![Editorial poster titled “Your page is not getting indexed: five common causes” with Avila Ops blue, red, and yellow shapes.](/midia/pagina-nao-indexa-cinco-causas-a7e9b7b8-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+When a page does not appear on Google, the cause is almost always one of five things: a forgotten noindex tag, a robots.txt block, no links pointing to the page, duplicate or overly thin content, or the site failing when the crawler visits. Search Console tells you which one.
+
+Business owners usually discover it late. Before doing any content work, check these five causes: it is an hour's work and resolves most cases. If you want to understand the mechanism first, read [what indexing is](/en/blog/o-que-e-indexacao-pagina-nao-existe-google/).
+
+## Causes 1 and 2: someone told Google to stay out
+
+A noindex tag is a line in the page's code that says "do not save this one." It is useful on thank-you pages, login areas, and drafts. The problem is when it remains enabled by mistake. Website platforms have an option such as "discourage search engines from indexing this site" or "hide from search," which someone selected during construction and forgot about. In Search Console, this appears as "URL marked 'noindex'." Fix: uncheck the option for the page or the entire site and request indexing.
+
+The [robots.txt](/en/blog/o-que-e-robots-txt/) file is the second place someone can prohibit access. The line Disallow: / blocks everything; Disallow: /servicos/ blocks an entire folder. In Search Console, this appears as "Blocked by robots.txt." Fix: open seudominio.com.br/robots.txt, find the line, and remove it or restrict it to the correct folder. Then choose "Validate Fix."
+
+## Cause 3: the page is an orphan
+
+An orphan page has no links from any other page. Google's crawler navigates through links; if nothing points to the page, it can only find it through the sitemap, and even then assigns it little importance. This happens with pages created for ads, older pages removed from the menu, and store products that are not in any category.
+
+In Search Console, this usually appears as "Discovered, currently not indexed" (Google knows it exists but has not visited), or it simply does not appear in the list. Fix: link to the page from at least two others, with link text describing the destination. A service page should be in the menu or on a category page; a blog article should have links from other related articles.
+
+## Cause 4: the content is duplicate or thin
+
+This cause is the most confusing because there is no technical error. Google read the page and decided it was not worth saving. In the dashboard, it appears as "Crawled, currently not indexed" or under one of the entries beginning with "Duplicate" (for example, when Google selected another of your pages as the primary, canonical page).
+
+Common cases: a service page with three sentences and a photo; 10 neighborhood pages with the same text and only the neighborhood name changed; a product with a description copied from the supplier that exists in 200 other stores; a new page repeating what another of your pages already says. Fix: either give the page original content answering a real question, or merge it with the page that already answers it. The case of two competing pages has its own guide: [two pages competing for the same search](/en/blog/duas-paginas-brigando-pela-mesma-busca/).
+
+## Cause 5: the site fails when the crawler visits
+
+Server errors (5xx), excessively long response times, and chains of redirects make the crawler give up. Search Console reports "Server error (5xx)," "Redirect error," or "Soft 404" (the page opens but looks empty or like an error page).
+
+Fix: if cheap shared hosting goes down at night, hosting is the problem. If it is a redirect issue, someone configured www to non-www, then http, then https; there should be just one hop. If it is a soft 404, the page displays "no products found" or something similar and needs content or removal.
+
+A checklist for one hour of work:
+
+1. Search site:seudominio.com.br and list what is missing.
+2. In Search Console, open "Pages" and note the reason for each missing address.
+3. Check the "hide from search" option on the platform.
+4. Open robots.txt and look for Disallow.
+5. For each missing page, count how many internal links it receives.
+6. Compare the text of pages marked "crawled, currently not indexed" with your other pages.
+7. Fix the issues, validate in the dashboard, and wait two to four weeks.
+
+## What to do now
+
+Run the checklist today. If Search Console gives a reason you do not recognize, or if pages disappeared after a site change, we diagnose and fix it. Every Avila Ops website has its indexing checked page by page before delivery: [avilaops.com/presenca-digital-para-pequenas-empresas](/en/presenca-digital-para-pequenas-empresas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### I fixed it, but the page still does not appear. How long should I wait?
+
+Two to four weeks after validating the fix in Search Console. If more time has passed and the reason changed to "Crawled, currently not indexed," the problem is now content rather than a technical issue.
+
+### Is it worth requesting indexing every day?
+
+No. An indexing request triggers the first crawl of a new or corrected page. Repeating it does not speed things up, and Google limits the number of requests per day.
+
+### My homepage is indexed, but my internal pages are not. What is happening?
+
+Almost always cause 3 or 4: internal pages have no links from anywhere except the menu (which sometimes is built without real links the crawler can follow), or they have little content. Check the reason in the dashboard before making changes.

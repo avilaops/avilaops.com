@@ -2,6 +2,7 @@
 import { Pause, Play } from 'lucide-react';
 import { railApplications } from '../../data/site';
 import { icons } from './icons';
+import { languageLink } from '../../lib/i18n';
 interface Props {
   language?: 'pt-BR' | 'en-US';
 }
@@ -24,6 +25,10 @@ const labels = english
 const applications = railApplications.map((application) => ({
   ...application,
   Icon: icons[application.icon],
+  href:
+    english && application.href.startsWith('/')
+      ? languageLink(application.href, 'en-US').href
+      : application.href,
 }));
 ---
 
@@ -59,12 +64,7 @@ const applications = railApplications.map((application) => ({
                   tabindex={copy ? -1 : undefined}
                   hreflang={
                     english && application.href.startsWith('/')
-                      ? 'pt-BR'
-                      : undefined
-                  }
-                  title={
-                    english && application.href.startsWith('/')
-                      ? 'Product page in Portuguese'
+                      ? 'en-US'
                       : undefined
                   }
                 >

@@ -27,7 +27,7 @@ O código-fonte está no repositório privado `avilaops/avilaops.com`. O comando
 
 Leia [o guia de conteúdo](docs/content-guide.md) para criar ou editar páginas. A migração preserva os textos existentes; não representa uma revisão editorial ou factual de centenas de artigos.
 
-As adições de internacionalização publicadas em produção foram incorporadas à origem: `/en/`, `/marca/` e `/en/brand/`. A coleção atual tem **511 páginas MDX**, além da página 404 gerada separadamente. Veja [a integração internacional](docs/international-integration.md) para conhecer idiomas, seletor, preferência e limites da tradução. O conteúdo inglês é uma apresentação institucional inicial.
+Todas as **509 páginas de origem** têm equivalentes em inglês. A coleção tem **1.018 páginas MDX**, além da página 404 gerada separadamente. As traduções preservam os caminhos portugueses e usam `/en/`, com `/en/brand/` para a marca. Veja [o guia de conteúdo bilíngue](docs/english-content.md) para editar traduções e [a integração internacional](docs/international-integration.md) para o histórico do seletor e das preferências.
 
 Veja [a arquitetura do código](docs/architecture.md) para alterar componentes, configuração e estilos.
 

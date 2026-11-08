@@ -6,7 +6,9 @@ import {
   readLibraryState,
   writeLibraryState,
 } from '../lib/library-state';
-export default function KnowledgeHub({ entries }) {
+export default function KnowledgeHub({ entries, language = 'pt-BR' }) {
+  const english = language === 'en-US';
+  const text = (pt, en) => (english ? en : pt);
   const [state, setState] = useState(defaultLibraryState);
   const { query, category, limit } = state;
   const searchInput = useRef(null);
@@ -54,27 +56,35 @@ export default function KnowledgeHub({ entries }) {
   return (
     <div className="knowledge-hub">
       <header>
-        <p className="eyebrow">Biblioteca B2B · Avila Ops</p>
+        <p className="eyebrow">
+          {text('Biblioteca B2B', 'B2B library')} · Avila Ops
+        </p>
         <h1>
-          Mais clareza para
-          <br />o seu próximo passo.
+          {text('Mais clareza para', 'More clarity for')}
+          <br />
+          {text('o seu próximo passo.', 'your next step.')}
         </h1>
         <p>
-          Vendas, atendimento, operação e tecnologia. Conhecimento prático para
-          quem faz a empresa acontecer.
+          {text(
+            'Vendas, atendimento, operação e tecnologia. Conhecimento prático para quem faz a empresa acontecer.',
+            'Sales, customer service, operations and technology. Practical knowledge for the people who make business happen.',
+          )}
         </p>
       </header>
       <div className="search-box">
         <Search size={20} />
         <label className="sr-only" htmlFor="content-search">
-          Buscar na biblioteca
+          {text('Buscar na biblioteca', 'Search the library')}
         </label>
         <input
           id="content-search"
           ref={searchInput}
           type="search"
           maxLength={240}
-          placeholder="O que você quer entender melhor?"
+          placeholder={text(
+            'O que você quer entender melhor?',
+            'What would you like to understand better?',
+          )}
           value={query}
           onChange={(e) => {
             update({ query: e.target.value, limit: 12 });
@@ -82,7 +92,7 @@ export default function KnowledgeHub({ entries }) {
         />
         {query && (
           <button
-            aria-label="Limpar busca"
+            aria-label={text('Limpar busca', 'Clear search')}
             onClick={() => {
               update({ query: '', limit: 12 });
               searchInput.current?.focus();
@@ -95,7 +105,7 @@ export default function KnowledgeHub({ entries }) {
       <div
         className="category-filters"
         role="group"
-        aria-label="Filtrar por tema"
+        aria-label={text('Filtrar por tema', 'Filter by topic')}
       >
         {categories.map((c) => (
           <button
@@ -105,7 +115,7 @@ export default function KnowledgeHub({ entries }) {
               update({ category: c, limit: 12 }, true);
             }}
           >
-            <span>{c}</span>
+            <span>{c === 'Todos' ? text('Todos', 'All') : c}</span>
             <span className="filter-count" aria-hidden="true">
               {counts.get(c)}
             </span>
@@ -115,12 +125,14 @@ export default function KnowledgeHub({ entries }) {
       <div className="results-toolbar">
         <p className="results-count" aria-live="polite">
           {filtered.length}{' '}
-          {filtered.length === 1 ? 'guia encontrado' : 'guias encontrados'}
-          {query && ` para “${query}”`}
+          {filtered.length === 1
+            ? text('guia encontrado', 'guide found')
+            : text('guias encontrados', 'guides found')}
+          {query && ` ${text('para', 'for')} “${query}”`}
         </p>
         {(query || category !== 'Todos') && (
           <button className="clear-filters" onClick={clearFilters}>
-            Limpar filtros <X size={14} />
+            {text('Limpar filtros', 'Clear filters')} <X size={14} />
           </button>
         )}
       </div>
@@ -131,17 +143,25 @@ export default function KnowledgeHub({ entries }) {
             <h2>{e.title}</h2>
             <p>{e.description}</p>
             <span>
-              Ler o guia <ArrowUpRight size={16} />
+              {text('Ler o guia', 'Read guide')} <ArrowUpRight size={16} />
             </span>
           </a>
         ))}
       </div>
       {!filtered.length && (
         <div className="empty-state">
-          <h2>Vamos tentar por outro caminho?</h2>
-          <p>Busque por uma palavra mais simples ou explore todos os temas.</p>
+          <h2>
+            {text('Vamos tentar por outro caminho?', 'Try another search?')}
+          </h2>
+          <p>
+            {text(
+              'Busque por uma palavra mais simples ou explore todos os temas.',
+              'Try a simpler keyword or explore all topics.',
+            )}
+          </p>
           <button className="button primary" onClick={clearFilters}>
-            Mostrar todos os guias <ArrowRight size={16} />
+            {text('Mostrar todos os guias', 'Show all guides')}{' '}
+            <ArrowRight size={16} />
           </button>
         </div>
       )}
@@ -150,7 +170,8 @@ export default function KnowledgeHub({ entries }) {
           className="button secondary load-more"
           onClick={() => update({ limit: Math.min(limit + 12, 1000) })}
         >
-          Explorar mais guias <ArrowRight size={16} />
+          {text('Explorar mais guias', 'Explore more guides')}{' '}
+          <ArrowRight size={16} />
         </button>
       )}
     </div>

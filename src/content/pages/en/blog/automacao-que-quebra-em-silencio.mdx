@@ -1,0 +1,91 @@
+---
+path: "/en/blog/automacao-que-quebra-em-silencio"
+language: "en-US"
+translationOf: "/blog/automacao-que-quebra-em-silencio"
+title: "Automation that fails silently: how to notice"
+description: "Automation stopping without warning is worse than no automation. Why it breaks, noticing within hours rather than weeks, and what every rule needs."
+image: "https://avilaops.com/midia/automacao-que-quebra-em-silencio-0b649ef5-1200.webp"
+canonical: "https://avilaops.com/en/blog/automacao-que-quebra-em-silencio/"
+kind: "article"
+category: "Operations"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Automation that fails silently"
+words: 567
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Automation that fails silently
+
+![Editorial poster titled “Automation that fails silently: how to notice” with Avila Ops blue, red, and yellow shapes.](/midia/automacao-que-quebra-em-silencio-0b649ef5-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Automation fails silently when rules stop running without notifying anyone. Payment confirmations stopped Tuesday; you discover Saturday when a customer asks whether their order exists. The problem is the interval between failure and discovery and what happened to orders meanwhile.
+
+That is automation's hidden cost: you stop watching its work because that was its promise. Four days without confirmations during Brazilian Valentine's Day week may mean dozens of customers thinking the store took their money and vanished.
+
+## Why automation breaks
+
+Almost never the rule itself, but its surroundings:
+
+| Cause | What happens | Frequency |
+| --- | --- | --- |
+| Expired password or token | Messaging system rejects sending | Very common; tokens expire |
+| Platform changed | Store, WhatsApp, or payment provider changed outgoing data format | Common, without notice |
+| Unexpected empty field | Missing order phone or product name blocks that record and following ones | Common with dirty records |
+| Limit reached | Message, request, or storage quota exhausted | Appears precisely in peak months |
+| Someone disabled it | A test, cleanup, "I'll check later" | More common than admitted |
+
+None makes noise. Rules simply do not run, and ordinary systems do not shout when something fails to happen. They shout at errors, different from nothing happening.
+
+## Noticing within hours rather than weeks
+
+Every automation needs two things beyond rules: execution records and alerts when expected execution does not happen.
+
+1. Logs. Every run leaves a line: time, order, action, success or failure. Without this, you cannot distinguish stopped automation from no orders.
+2. Silence alert. If a paid order receives no confirmation within 10 minutes, someone gets an alert. A rule watches the rule.
+3. Daily counts. End-of-day message: "Today: 23 confirmed orders, 23 messages sent, 0 failures." Differing counts are visible that day.
+4. Weekly liveness test. Deliberately place a test order and watch the full flow. Five minutes every Monday.
+
+The third is cheapest and most effective. One daily line, read in three seconds, exposes silence before it costs.
+
+## What every automation needs before going live
+
+A named owner. Who receives failure alerts? "We do" is no answer.
+
+A failure path. Unsendable messages place orders in a visible "manual notification pending" queue. They do not disappear.
+
+A review date. Tokens expire, platforms change. Twenty-minute quarterly reviews verify operation and credential validity.
+
+A way to disable without breaking everything else. Pausing automation and silently leaving orders unconfirmed signals poor design.
+
+None makes automation failure-proof. It makes failure visible within hours, separating a problem from a lost month.
+
+## What to do now
+
+For every automation, answer: if it stopped now, how soon would you know? "When a customer complains" means missing logs and silence alerts. Avila Ops delivers automation with logs, failure alerts, and defined owners: [avilaops.com/automatizar-whatsapp](/en/automatizar-whatsapp/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### How do I know WhatsApp automation stopped?
+
+Daily summaries of triggers and sent messages, plus alerts when paid orders go over 10 minutes without confirmation. Otherwise, customers tell you.
+
+### Why did automation stop by itself?
+
+Common causes: expired credentials, changed source-platform data, empty fields blocking rules, usage limits. All silent. Execution logs identify which.
+
+### Is automation worthwhile if it can break?
+
+Yes, with visible failures. Logged automation with silence alerts fails for hours. People forgetting messages fail daily, also silently. The issue is how quickly you know.

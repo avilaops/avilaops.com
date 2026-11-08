@@ -51,8 +51,11 @@ with sync_playwright() as p:
     page.goto(origin + '/', wait_until='networkidle')
     assert page.locator('.language-suggestion').count() == 0
     page.goto(origin + '/crm/', wait_until='networkidle')
-    assert page.locator('link[hreflang]').count() == 0
-    assert page.locator('header .language-link').get_attribute('title') == 'English homepage'
+    assert page.locator('link[hreflang]').count() == 3
+    assert page.locator('header .language-link').get_attribute('href') == '/en/crm/'
+    page.locator('header .language-link').click()
+    page.wait_for_url('**/en/crm/')
+    assert page.locator('main h1').inner_text() == 'Bring your company closer to every customer.'
     # Storage restrictions must not break the links or trigger redirects.
     restricted = browser.new_context(locale='en-US')
     restricted.add_init_script("Object.defineProperty(window, 'localStorage', {get() {throw new Error('blocked')}})")

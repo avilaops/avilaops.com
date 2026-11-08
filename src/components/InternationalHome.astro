@@ -1,19 +1,21 @@
 ---
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { site } from '../data/site';
 import ProductRail from './home/ProductRail.astro';
 const services = [
   {
     title: 'Websites & e-commerce',
     text: 'Fast, accessible websites and online stores built around your business.',
+    href: '/en/servicos/',
   },
   {
     title: 'CRM & business systems',
     text: 'Connect customer relationships, sales processes and daily operations.',
+    href: '/en/crm/',
   },
   {
     title: 'Automation & integration',
     text: 'Reduce repetitive work with dependable workflows and connected applications.',
+    href: '/en/automacao-para-pequenas-empresas/',
   },
 ];
 ---
@@ -31,7 +33,7 @@ const services = [
     <div class="hero-actions">
       <a
         class="button primary"
-        href={`mailto:${site.email}?subject=Let's%20work%20together`}
+        href="/en/criar-meu-resumo/"
       >
         Talk to us <ArrowUpRight size={17} />
       </a>
@@ -54,16 +56,17 @@ const services = [
   <h2 id="services-title">Connected technology for your operation.</h2>
   <div class="resource-grid">
     {services.map((service) => (
-      <article class="resource-card">
+      <a class="resource-card" href={service.href}>
         <h3>{service.title}</h3>
         <p>{service.text}</p>
-      </article>
+        <span>Explore the solution <ArrowUpRight size={16} /></span>
+      </a>
     ))}
   </div>
   <div class="international-contact">
     <h2>Build with Avila Ops</h2>
     <p>Tell us about your business and the experience you want to create.</p>
-    <a class="button primary" href={`mailto:${site.email}`}>
+    <a class="button primary" href="/en/contato/">
       Contact Avila Ops <ArrowUpRight size={16} />
     </a>
   </div>

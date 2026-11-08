@@ -1,0 +1,93 @@
+---
+path: "/en/blog/confirmacao-de-agendamento-que-reduz-falta"
+language: "en-US"
+translationOf: "/blog/confirmacao-de-agendamento-que-reduz-falta"
+title: "Appointment confirmations that reduce no-shows"
+description: "A WhatsApp confirmation the day before, with a question and action for nonresponses, reduces no-shows. See the wording, timing, and what to do with a no."
+image: "https://avilaops.com/midia/confirmacao-de-agendamento-que-reduz-falta-9d579720-1200.webp"
+canonical: "https://avilaops.com/en/blog/confirmacao-de-agendamento-que-reduz-falta/"
+kind: "article"
+category: "Operations"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Appointment confirmations that reduce no-shows"
+words: 891
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Appointment confirmations that reduce no-shows
+
+![Editorial poster titled “Appointment confirmations that reduce no-shows” with Avila Ops blue, red, and yellow shapes.](/midia/confirmacao-de-agendamento-que-reduz-falta-9d579720-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+A confirmation that reduces no-shows has four parts: it arrives on WhatsApp the day before, names the service, day, and time, asks a question answerable with one word ("confirm?"), and has someone or something acting on the reply. A reminder without a question is a notice; customers read and forget it. A question without action is decoration; customers reply "no," and no one frees the slot. Confirmation works when it closes the loop.
+
+The monthly cost of no-shows is covered in [What is a no-show, and how much does it cost?](/en/blog/o-que-e-no-show-e-quanto-custa/).
+
+## Why does an ordinary reminder fail?
+
+Because it is passive. "A reminder that you have an appointment tomorrow at 3 p.m." gets read and archived. People who would miss it without notice still miss it without notice, because the message asked for nothing.
+
+The question changes that. "Can you confirm?" requires a response, and someone who will not show up tends to reply "no" rather than disappear, because a direct question makes silence uncomfortable. The slot returns to you in time to offer it to someone else. And no response becomes a signal: this is someone worth calling.
+
+## The message, timing, and sequence
+
+The message:
+
+"Hi, Ana. Your facial appointment is tomorrow, Thursday, at 3 p.m., with Carla. Can you confirm? Reply YES to confirm or NO to reschedule."
+
+Name, service, day, time, professional, and a question with two possible replies. No link, no image, no "don't forget." Adapt it to your business's voice, but keep the two reply words so automation can understand them.
+
+The sequence:
+
+| When | What | Who handles it |
+| --- | --- | --- |
+| The day before, between 9 and 11 a.m. | Confirmation message | Automatic |
+| Replied YES | Record as confirmed. Nothing else. | Automatic |
+| Replied NO | Offer two alternative times or ask them to choose. Release the original slot to the waitlist. | Automatic offer; human follow-up if the customer does not choose |
+| No reply by 5 p.m. | A shorter second message: "Ana, can you confirm tomorrow's 3 p.m. appointment?" | Automatic |
+| No reply by 7 p.m. | A call or personal message from reception. If unreachable, mark the slot "likely no-show" and notify the waitlist. | Human |
+| 2 hours before | Short reminder only for confirmed customers: "We look forward to seeing you at 3 p.m." | Automatic |
+
+A freed slot has no value if no one fills it. The waitlist is the other half of this routine: [A waitlist for a full appointment calendar](/en/blog/lista-de-espera-para-agenda-cheia/).
+
+## How do you automate without sounding robotic?
+
+At booking, explain that confirmation will arrive through WhatsApp and record consent: automatic sending must use the official WhatsApp API with an approved message template, and WhatsApp policy requires customers to agree to receive messages. In the WhatsApp Business app, quick replies help, but sending is manual. Then take care of:
+
+1. The customer's name and professional in the message. "Your appointment with Carla" differs from "your booking." Automation fills it from the calendar; the message stays personal.
+2. Replies other than YES or NO go to a person. If the customer writes "can I arrive 15 minutes late?", automation does not try to answer. It hands over to reception with the entire conversation.
+3. Someone reads the "no response" list daily after the second message. Automation flags it; the person decides whether to call.
+
+Confirmation is the first automated workflow most appointment-based businesses should build because it usually pays off in the first week and is simple to test. What else you can automate on WhatsApp, and in what order, is covered in [avilaops.com/guias/como-automatizar-whatsapp-da-empresa](/en/blog/como-automatizar-whatsapp-da-empresa/).
+
+A beauty clinic with four professionals had daily no-shows, and no one sent reminders because reception could not keep up. It set up automated YES/NO confirmations. Reception then checked only the list of nonresponders at the end of the day and called them. Slots freed by NO replies went to the waitlist.
+
+## What to do now
+
+Write your confirmation message today with name, service, day, time, professional, and the YES/NO question. Send it manually for one week for all next-day appointments and count NO replies. That number is the no-shows you were having without knowing. Respond quickly, confirm automatically, and notify whoever needs to call, without staying awake: [avilaops.com/automatizar-whatsapp](/en/automatizar-whatsapp/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Do SMS or email confirmations work?
+
+Generally less well than WhatsApp, because replying is harder and readership is lower. If your customers do not use WhatsApp, an SMS with a question is still better than nothing.
+
+### Should I send confirmation two days ahead instead of one?
+
+One day ahead is when customers already know whether they can attend and you still have time to fill the slot. Two days ahead, they confirm and then something unexpected comes up. For long or expensive services, send two notices: three days before (informational) and one day before (with a question).
+
+### The customer confirmed and still did not show up. Now what?
+
+It happens, and this is the no-show most worth charging for because the rule was clear and they confirmed. Before charging, call: there may have been an emergency. If it repeats, apply your contract's no-show policy or request a Pix deposit for future bookings.

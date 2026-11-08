@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import { toPageHref } from '../lib/content';
+interface Props {
+  paths: string[];
+  heading: string;
+  total: number;
+  page: number;
+  pages: number;
+  pagination: { label: string; href: string }[];
+}
+const { paths, heading, total, page, pages, pagination } = Astro.props;
+const articles = await getCollection(
+  'pages',
+  (entry) => entry.data.language === 'en-US',
+);
+const byPath = new Map(articles.map((entry) => [entry.data.path, entry.data]));
+const entries = paths.map((path) => {
+  const entry = byPath.get(path);
+  if (!entry) throw new Error(`Missing English listing entry: ${path}`);
+  return entry;
+});
+const topics = [
+  ['All topics', '/en/blog/'],
+  ['Growth', '/en/blog/categoria/crescimento/'],
+  ['Sales', '/en/blog/categoria/vendas/'],
+  ['Digital presence', '/en/blog/categoria/presenca/'],
+  ['Operations', '/en/blog/categoria/operacao/'],
+  ['Online presence', '/en/blog/categoria/presenca-digital/'],
+  ['Marketing', '/en/blog/categoria/marketing/'],
+  ['Artificial intelligence', '/en/blog/categoria/inteligencia-artificial/'],
+  ['Customer service', '/en/blog/categoria/atendimento/'],
+];
+---
+
+<p class="eyebrow">Avila Ops / Knowledge in practice</p>
+<h1>{heading}</h1>
+<p>
+  Websites, customer service and operations explained for people running a small
+  business.
+</p>
+<div class="content-actions">
+  <a href="/en/blog/">B2B library</a>
+  <a href="/en/guias/ia/">Artificial intelligence</a>
+</div>
+<h2>Browse by topic</h2>
+<ul>
+  {topics.map(([label, href]) => (
+    <li>
+      <a href={href}>{label}</a>
+    </li>
+  ))}
+</ul>
+<p>Practical guidance to turn a question into your next step.</p>
+<section class="content-section">
+  <h2>Explore the articles</h2>
+  <p>
+    {total} articles · page {page} of {pages}
+  </p>
+  <div class="resource-grid">
+    {entries.map((entry) => (
+      <a class="resource-card" href={toPageHref(entry.path)}>
+        {entry.image && (
+          <img
+            src={entry.image}
+            alt={entry.heading}
+            loading="lazy"
+            width="640"
+            height="360"
+          />
+        )}
+        <small>
+          {entry.category} · {Math.max(1, Math.ceil(entry.words / 220))} min
+          read
+        </small>
+        <h3>{entry.heading}</h3>
+        <p>{entry.description}</p>
+        <span>Read guide ↗</span>
+      </a>
+    ))}
+  </div>
+  <nav aria-label="Article pages" class="content-actions">
+    {pagination.map((link) => (
+      <a
+        href={link.href}
+        aria-current={Number(link.label) === page ? 'page' : undefined}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+</section>

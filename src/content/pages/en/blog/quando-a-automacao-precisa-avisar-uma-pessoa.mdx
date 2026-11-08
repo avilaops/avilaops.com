@@ -1,0 +1,85 @@
+---
+path: "/en/blog/quando-a-automacao-precisa-avisar-uma-pessoa"
+language: "en-US"
+translationOf: "/blog/quando-a-automacao-precisa-avisar-uma-pessoa"
+title: "When automation needs to alert a person"
+description: "Automation handles the predictable and calls someone for the unexpected. Four cases requiring a stop and alert, and how to make alerts useful."
+image: "https://avilaops.com/midia/quando-a-automacao-precisa-avisar-uma-pessoa-1af44f35-1200.webp"
+canonical: "https://avilaops.com/en/blog/quando-a-automacao-precisa-avisar-uma-pessoa/"
+kind: "article"
+category: "Operations"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "When automation needs to alert a person"
+words: 544
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# When automation needs to alert a person
+
+![Editorial poster titled “When automation needs to alert a person” with Avila Ops blue, red, and yellow shapes.](/midia/quando-a-automacao-precisa-avisar-uma-pessoa-1af44f35-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Automation must alert people in four situations: rules do not know what to do, actions involve nonstandard money decisions, customers request someone, or automation itself fails. Otherwise, it handles things alone. Common errors run both ways: alerting for everything so nobody reads, or nothing so customers remain trapped in rules.
+
+This separates helpful automation from irritating automation. A 9 p.m. "I need it by Saturday, possible?" customer wants someone, not a standard delivery response. Recognizing this and calling you is worth more than correctly answering the wrong question.
+
+## Four cases where rules stop and call
+
+1. Uncovered cases. Customers send audio, photos of products not yours, questions matching nothing planned. Reply "I'll call someone to help" and create a named task.
+2. Nonstandard money. Orders above thresholds, discounts, refunds, bank-forced chargebacks, declined payments on picked orders. Rules prepare; people decide.
+3. Human requested. "I want to speak to someone," "is this a robot?", two consecutive unresolved messages. Insisting on automation here quickly loses customers.
+4. Automation failure. Unsent messages, stopped integrations, empty fields blocking rules. Notify automation owners, not customers.
+
+Each has a different destination. First and third go to service staff. Second to decision-makers. Fourth to maintainers.
+
+## Building alerts people read
+
+| Element | Right | Wrong |
+| --- | --- | --- |
+| Destination | Named person on a channel they already check | "The group" |
+| Content | Who, what, waiting time, order or conversation link | "New pending task" |
+| Urgency | Separate "customer waiting" and "review today" levels | Same tone for everything |
+| Deadline | No response within 30 minutes escalates to someone else | Alerts without consequences |
+| Closure | Person marks resolved and automation resumes | Tasks open forever |
+
+Alerts lacking links and context require searching. People search first and second times, then begin ignoring them.
+
+## What automation does while awaiting a person
+
+Do not leave customers hanging. Reply immediately: "Received; Nicolas will answer within 30 minutes." Name and real deadline. Customers knowing someone is coming wait. Others leave.
+
+Prepare context. Attach history when calling: customer request, prior answers, related order. People arrive deciding rather than investigating.
+
+Record handoffs. Monthly counts may reveal 40% concern gift delivery dates. Create a new rule, letting automation cover what previously called you.
+
+In one-person businesses, "call someone" means you. Automation removes repetitive work so you have time for human-required tasks; it does not remove you from service.
+
+## What to do now
+
+List the last ten messages where automatic responses failed and customers insisted. Each should have called you sooner. AI answers repetition and calls you to decide: [avilaops.com/automacao-de-atendimento](/en/automatizar-whatsapp/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Can WhatsApp automation serve customers alone?
+
+For predictable timing, hours, menus, tracking, confirmations, yes. For unexpected situations and money decisions, call people with context and deadlines. Automation unable to stop makes customers ask for humans.
+
+### How do I prevent automation bothering customers?
+
+Call a person when the first answer fails, never repeat the same reply, and immediately state someone is coming and when.
+
+### Who should receive automation alerts?
+
+A named person defined by alert type: service staff for waiting customers, decision-makers for unusual money, maintainers for technical failures. Group alerts alert nobody.

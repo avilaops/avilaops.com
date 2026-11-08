@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import { toPageHref } from '../lib/content';
+const { paths } = Astro.props as { paths: string[] };
+const pages = await getCollection(
+  'pages',
+  (entry) => entry.data.language === 'en-US',
+);
+const byPath = new Map(pages.map((entry) => [entry.data.path, entry.data]));
+const entries = paths.map((path) => {
+  const entry = byPath.get(path);
+  if (!entry) throw new Error(`Missing English author article: ${path}`);
+  return entry;
+});
+---
+
+{entries.map((entry) => (
+  <div class="content-card">
+    <h2>
+      <a href={toPageHref(entry.path)}>{entry.heading}</a>
+    </h2>
+    <p>
+      {entry.published && (
+        <>
+          <time datetime={entry.published}>
+            {new Intl.DateTimeFormat('en-US', {
+              dateStyle: 'long',
+              timeZone: 'UTC',
+            }).format(new Date(entry.published))}
+          </time>{' '}
+          ·{' '}
+        </>
+      )}
+      {entry.author}
+    </p>
+    <p>{entry.description}</p>
+  </div>
+))}
+<p>
+  Page 1 of 16 <a href="/en/blog/">Older articles →</a>
+</p>

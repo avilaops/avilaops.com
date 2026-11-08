@@ -1,0 +1,84 @@
+---
+path: "/en/blog/endereco-incompleto-validar-antes-de-despachar"
+language: "en-US"
+translationOf: "/blog/endereco-incompleto-validar-antes-de-despachar"
+title: "Incomplete addresses: validate before shipping"
+description: "Missing building or apartment numbers mean returned packages and customers without gifts. Validate postal codes and addresses at checkout and before labeling."
+image: "https://avilaops.com/midia/endereco-incompleto-validar-antes-de-despachar-caee2a8c-1200.webp"
+canonical: "https://avilaops.com/en/blog/endereco-incompleto-validar-antes-de-despachar/"
+kind: "article"
+category: "Operations"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Incomplete addresses: validate before shipping"
+words: 495
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Incomplete addresses: validate before shipping
+
+![Editorial poster titled “Incomplete addresses: validate before shipping” with Avila Ops blue, red, and yellow shapes.](/midia/endereco-incompleto-validar-antes-de-despachar-caee2a8c-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Resolve incomplete addresses before generating labels, not after packages return. Validate at two points: checkout, with postal codes populating street, neighborhood, city, and picking, with quick building and apartment checks. Seconds spent save double shipping and lost customers.
+
+Wrong addresses are the quietest shipping error. Correct products leave on time and return 15 days later marked "insufficient address." June gift buyers entering others' addresses from memory more often omit apartment numbers.
+
+## Where addresses break
+
+| Field | Common error | Consequence |
+| --- | --- | --- |
+| Postal code | One wrong digit | Packages follow it to another city or state |
+| Building number | Blank, "s/n," "0" | Undeliverable; returned |
+| Additional details | Missing apartment or block | Large-building reception cannot locate recipient; returned |
+| Recipient | Buyer's name instead of recipient's | Gift arrives under wrong name at reception |
+| Phone | Buyer's instead of recipient's | Carrier cannot notify |
+
+First two are usually typing mistakes. Last three concern gifts: buyer and recipient differ, and stores never asked.
+
+## Validating at checkout
+
+1. Postal code first. Populate street, neighborhood, city, state. Customers enter only building number and details. This eliminates street typos and exposes wrong postal codes through wrong streets immediately.
+2. Required building number, rejecting "s/n" unless customers deliberately select "no number." Blanks cannot pass.
+3. Clear details prompt: "Apartment, block, rear house? Leave blank if none." Apartment residents understand requirements.
+4. Separate "Who receives it?" question with name and phone. Most June gift stores should enable by default.
+5. Full address confirmation before the final payment button. Last chance to read and correct.
+
+Stores with all five rarely need picking validation. Still keep it.
+
+## Validating before labels
+
+In five seconds, label staff check numbers, apartment details for building-heavy areas, and sensible recipient names. If suspicious, hold labels and WhatsApp: "Please confirm delivery address: \[address\]. Is the apartment number missing?"
+
+This holds orders hours rather than 15 days round-trip.
+
+Systems handle initial checks, flagging suspicious addresses (no number, no details in dense urban postal codes, phones under 10 digits) before label queues. People inspect only flagged orders.
+
+## What to do now
+
+Test checkout without building or apartment numbers. If accepted, validation is the first fix, taking less than a day. Store live in one day with postal-code address completion: [avilaops.com/loja-virtual](/en/lojas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### What happens when packages return for insufficient addresses?
+
+Correios returns to sender, often taking at least as long as the outbound journey. Stores pay reshipping and customers wait twice. Validation beats any return process.
+
+### How do online stores validate postal codes automatically?
+
+Checkout queries postal-code databases and fills street, neighborhood, city, state. Customers add building and apartment details. All Avila Ops stores have this enabled.
+
+### Can I hold orders to confirm addresses?
+
+Yes, and should when clearly incomplete. Message immediately with the written address, explaining delivery assurance. Customers prefer two hours to 15 days.

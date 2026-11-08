@@ -1,0 +1,87 @@
+---
+path: "/en/blog/pagamento-pendente-quanto-tempo-segurar-o-produto"
+language: "en-US"
+translationOf: "/blog/pagamento-pendente-quanto-tempo-segurar-o-produto"
+title: "Pending payment: how long to hold the product"
+description: "Pix: 30 minutes. Boleto: through the due date plus clearing time. Card under review: until a response. Timelines for each method and what to tell customers."
+image: "https://avilaops.com/midia/pagamento-pendente-quanto-tempo-segurar-o-produto-e93e85a5-1200.webp"
+canonical: "https://avilaops.com/en/blog/pagamento-pendente-quanto-tempo-segurar-o-produto/"
+kind: "article"
+category: "Sales"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "Pending payment: how long to hold the product"
+words: 867
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Pending payment: how long to hold the product
+
+![Editorial poster titled “Pending payment: how long to hold the product” with Avila Ops blue, red, and yellow shapes.](/midia/pagamento-pendente-quanto-tempo-segurar-o-produto-e93e85a5-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+It depends on the payment method. Pix: money arrives immediately, so a 30-minute wait is enough; afterward, the order expires. Boleto: reserve the product through the due date plus clearing time, which can take up to three business days after payment. Card under review: until the payment processor responds, usually within minutes and rarely more than a day. Unpaid orders are canceled after the deadline, and stock returns to the store.
+
+On Black Friday, this rule determines how many units you have available. Every pending order held for days is a unit another customer, ready to pay by Pix, could not buy.
+
+## Why does an order remain pending?
+
+Pending Pix usually means a customer generated the code but did not pay. They were comparing prices, their bank app froze, or they changed their mind. A small share involves paid Pix transactions the processor took time to recognize; the guide to [Pix payments that do not arrive](/en/blog/pix-que-nao-cai-o-que-checar-antes-de-cancelar/) shows what to check.
+
+Pending boleto payments are normal until the due date. Some generated boletos are never paid; that is typical of this payment method. Pending card payments are undergoing fraud review by the processor or bank; the customer has authorized payment, but the money is not yours yet.
+
+## How long should you wait in each case?
+
+| Method | Reservation period | What to do when it expires |
+| --- | --- | --- |
+| Pix | 30 minutes, up to 2 hours during campaigns | Automatically cancel and release stock |
+| Boleto | Until the due date, plus up to 3 business days for clearing | Cancel when the clearing window passes without payment |
+| Card under review | Until the processor responds | If declined, cancel and notify the customer |
+| Approved card | Not pending; pick and ship |  |
+
+During campaigns, extending Pix to two hours can help because the customer's bank app may be slow and they may return. Longer holds tie up inventory for people who have already abandoned the purchase. For Black Friday boletos, use a one-business-day due date instead of three: people who want the discount pay that day.
+
+Most platforms let you set Pix expiration and boleto due dates. Expired orders cancel automatically and stock returns without anyone needing to remember.
+
+## What should you tell customers while payment is pending?
+
+An automatic message when the order is placed, explaining what they need to do and by when. Automatic WhatsApp sending must use the official API, with an approved template and for people who opted in; the order email covers the rest. "We received your order 1234. The Pix code expires in 30 minutes; afterward, the order is canceled and you can place a new one." For boleto: "Your boleto is due November 27. The product is reserved until then. Once payment clears, we will notify you and ship."
+
+Send a reminder ten minutes before Pix expires. Some customers who would have lost their order pay after this reminder. After expiration, send one final message: "your order expired; if you still want it, here is the link to place it again." No collection demands, no pressure. Avoid sending "your order is pending" without stating the deadline or what happens next.
+
+Never ship with payment pending, even with a receipt sent by message. What counts is the processor's dashboard showing "paid."
+
+## What happens to inventory while you wait?
+
+The unit must be reserved, not permanently deducted. Reserved means the website shows one fewer, but it returns automatically if the order expires. Permanent deduction without restoration creates "out of stock" on the website with products on the shelf. The guide to [inventory mismatches](/en/blog/pedido-entrou-e-estoque-nao-bate-e-agora/) covers the opposite error, when no reservation exists and the same product sells twice.
+
+A costume jewelry store discovered on Monday that 30 units of its best-selling earring were "sold out" online while 30 never-paid Pix orders had held them since Friday. Three days of lost sales because automatic expiration was missing.
+
+## What to do now
+
+Open your store's payment settings and check Pix expiration and boleto due dates. If Pix never expires or boletos are due in three days, adjust today. In E-Commerce from Avila Ops, Pix arrives immediately, orders expire automatically, and stock returns: [avilaops.com/loja-virtual](/en/lojas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### The customer paid Pix after the order expired. Now what?
+
+This only happens when the Pix code remains valid longer than the order; give both the same deadline. If money arrived and stock is available, reactivate the order or create another and ship. If not, refund immediately through the transaction in the dashboard and notify the customer. Never leave the money sitting there.
+
+### Can I cancel a boleto before its due date to release stock?
+
+Not without notifying the customer. They have until the due date to pay. If you need the stock, shorten due dates for future orders, not existing ones.
+
+### Is a card payment "under review" for more than a day normal?
+
+No. Check the processor's dashboard; responses generally arrive within minutes. A long review usually means the order requires confirmation of customer details, and the processor notifies you.

@@ -1,7 +1,13 @@
 ---
-import { brand, site, footerGroups } from '../../data/site';
+import {
+  brand,
+  site,
+  footerGroups,
+  englishFooterGroups,
+} from '../../data/site';
 const { language = 'pt-BR' } = Astro.props;
 const english = language === 'en-US';
+const groups = english ? englishFooterGroups : footerGroups;
 ---
 
 <footer class="site-footer">
@@ -19,28 +25,18 @@ const english = language === 'en-US';
           : 'Sua empresa em movimento.'}
       </p>
       <a href={`mailto:${site.email}`}>{site.email}</a>
-      {!english && <a href="/marca/">Marca e logotipo</a>}
+      <a href={english ? '/en/brand/' : '/marca/'}>
+        {english ? 'Brand and logo' : 'Marca e logotipo'}
+      </a>
     </div>
-    {english ? (
+    {groups.map((group) => (
       <div>
-        <h2>Avila Ops</h2>
-        <a href="/en/">Home</a>
-        <a href="/en/brand/">Brand & logo</a>
-        <a href={`mailto:${site.email}`}>Contact us</a>
-        <a href="/politica-de-privacidade/" lang="pt-BR">
-          Privacy policy (Português)
-        </a>
+        <h2>{group.title}</h2>
+        {group.links.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
       </div>
-    ) : (
-      footerGroups.map((group) => (
-        <div>
-          <h2>{group.title}</h2>
-          {group.links.map((link) => (
-            <a href={link.href}>{link.label}</a>
-          ))}
-        </div>
-      ))
-    )}
+    ))}
   </div>
   <div class="container footer-bottom">
     <span>

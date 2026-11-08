@@ -20,13 +20,18 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const { Content, headings } = await render(page);
 const all = await getCollection('pages');
-const contentIndex = page.data.path === '/blog' ? createLibraryIndex(all) : [];
+const library = ['/blog', '/en/blog'].includes(page.data.path);
+const contentIndex = library ? createLibraryIndex(all, page.data.language) : [];
 const related = page.data.kind === 'article' ? relatedArticles(all, page) : [];
 ---
 
 <PageLayout page={page.data} toc={headings} related={related}>
-  {page.data.path === '/blog' ? (
-    <KnowledgeHub client:load entries={contentIndex} />
+  {library ? (
+    <KnowledgeHub
+      client:load
+      entries={contentIndex}
+      language={page.data.language}
+    />
   ) : (
     <Content components={{ pre: CodeBlock }} />
   )}

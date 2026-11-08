@@ -1,17 +1,20 @@
 ---
 import { ArrowUp } from 'lucide-react';
+const { english = false } = Astro.props;
 ---
 
 <progress
   class="reading-progress"
   max="100"
   value="0"
-  aria-label="Progresso da leitura"
+  aria-label={english ? 'Reading progress' : 'Progresso da leitura'}
 ></progress>
 <a
   class="back-to-reading"
   href="#conteudo"
-  aria-label="Voltar ao início do artigo"
+  aria-label={
+    english ? 'Back to the start of the article' : 'Voltar ao início do artigo'
+  }
   hidden
 >
   <ArrowUp size={19} />

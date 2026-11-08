@@ -13,9 +13,15 @@ import {
   brand,
   site,
   primaryLinks,
-  navigationGroups as groups,
+  navigationGroups,
+  englishNavigationGroups,
+  englishPrimaryLinks,
 } from '../data/site';
 export default function Navigation({ currentPath = '/' }) {
+  const english = currentPath === '/en' || currentPath.startsWith('/en/');
+  const groups = english ? englishNavigationGroups : navigationGroups;
+  const links = english ? englishPrimaryLinks : primaryLinks;
+  const localHref = (path) => (english ? `/en${path}` : path);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const trigger = useRef(null);
@@ -67,45 +73,33 @@ export default function Navigation({ currentPath = '/' }) {
       document.removeEventListener('keydown', handleKey);
     };
   }, [open]);
-  if (currentPath === '/en' || currentPath.startsWith('/en/'))
-    return (
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="container header-inner international-header">
-          <a className="brand" href="/en/" aria-label={`${site.name}, home`}>
-            <img src={site.logo} alt="" width="128" height="128" />
-            <span>
-              {brand.primary}
-              <span className="brand-light"> {brand.secondary}</span>
-            </span>
-          </a>
-          <a className="international-brand-link" href="/en/brand/">
-            Brand & logo
-          </a>
-          <LanguageChoice currentPath={currentPath} />
-          <AccountLinks english className="header-account-links" />
-        </div>
-      </header>
-    );
   return (
     <>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container header-inner">
-          <a className="brand" href="/" aria-label={`${site.name}, início`}>
+          <a
+            className="brand"
+            href={english ? '/en/' : '/'}
+            aria-label={`${site.name}, ${english ? 'home' : 'início'}`}
+          >
             <img src={site.logo} alt="" width="128" height="128" />
             <span>
               {brand.primary}
               <span className="brand-light"> {brand.secondary}</span>
             </span>
           </a>
-          <nav className="desktop-nav" aria-label="Principal">
+          <nav
+            className="desktop-nav"
+            aria-label={english ? 'Main navigation' : 'Principal'}
+          >
             <button
               onClick={openMenu}
               aria-expanded={open}
               aria-controls="navigation-dialog"
             >
-              Produtos <ChevronDown size={13} />
+              {english ? 'Products' : 'Produtos'} <ChevronDown size={13} />
             </button>
-            {primaryLinks.map(({ label, href }) => (
+            {links.map(({ label, href }) => (
               <a
                 key={href}
                 href={href}
@@ -119,16 +113,17 @@ export default function Navigation({ currentPath = '/' }) {
               </a>
             ))}
           </nav>
-          <a className="header-contact" href="/contato/">
-            Vamos conversar <ArrowUpRight size={16} />
+          <a className="header-contact" href={localHref('/contato/')}>
+            {english ? "Let's talk" : 'Vamos conversar'}{' '}
+            <ArrowUpRight size={16} />
           </a>
           <LanguageChoice currentPath={currentPath} />
-          <AccountLinks className="header-account-links" />
+          <AccountLinks english={english} className="header-account-links" />
           <button
             ref={trigger}
             className="menu-toggle"
             onClick={openMenu}
-            aria-label="Abrir menu"
+            aria-label={english ? 'Open menu' : 'Abrir menu'}
             aria-expanded={open}
             aria-controls="navigation-dialog"
           >
@@ -149,25 +144,25 @@ export default function Navigation({ currentPath = '/' }) {
             className="mega-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Navegação"
+            aria-label={english ? 'Navigation' : 'Navegação'}
           >
             <div className="mega-top">
               <button className="back-button" onClick={close}>
-                <ChevronLeft size={16} /> Voltar
+                <ChevronLeft size={16} /> {english ? 'Back' : 'Voltar'}
               </button>
-              <a className="mega-wordmark" href="/">
+              <a className="mega-wordmark" href={english ? '/en/' : '/'}>
                 {site.name}
               </a>
               <button
                 className="close-menu"
                 onClick={close}
-                aria-label="Fechar menu"
+                aria-label={english ? 'Close menu' : 'Fechar menu'}
               >
                 <X size={22} />
               </button>
             </div>
             <div className="mega-groups">
-              <AccountLinks className="menu-account-links" />
+              <AccountLinks english={english} className="menu-account-links" />
               {groups.map((group) => (
                 <section className="mega-group" key={group.title}>
                   <h2>{group.title}</h2>
@@ -187,12 +182,20 @@ export default function Navigation({ currentPath = '/' }) {
               ))}
             </div>
             <div className="mega-bottom">
-              <p>Uma boa conversa é um ótimo começo.</p>
-              <a className="button primary" href="/criar-meu-resumo/">
-                Conte sua ideia <ArrowRight size={16} />
+              <p>
+                {english
+                  ? 'A good conversation is a great place to start.'
+                  : 'Uma boa conversa é um ótimo começo.'}
+              </p>
+              <a
+                className="button primary"
+                href={localHref('/criar-meu-resumo/')}
+              >
+                {english ? 'Describe your project' : 'Conte sua ideia'}{' '}
+                <ArrowRight size={16} />
               </a>
-              <a className="button secondary" href="/contato/">
-                Fale com a equipe
+              <a className="button secondary" href={localHref('/contato/')}>
+                {english ? 'Talk to the team' : 'Fale com a equipe'}
               </a>
             </div>
           </div>

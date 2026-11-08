@@ -1,0 +1,70 @@
+---
+path: "/en/blog/spf-dkim-dmarc-sem-termo-tecnico"
+language: "en-US"
+translationOf: "/blog/spf-dkim-dmarc-sem-termo-tecnico"
+title: "SPF, DKIM, and DMARC explained without jargon"
+description: "SPF, DKIM, and DMARC prove email came from your business. Understand each in one sentence and check your domain has all three."
+image: "https://avilaops.com/midia/spf-dkim-dmarc-sem-termo-tecnico-03b8ab98-1200.webp"
+canonical: "https://avilaops.com/en/blog/spf-dkim-dmarc-sem-termo-tecnico/"
+kind: "article"
+category: "Digital presence"
+author: "Nicolas Avila"
+published: "2026-10-09T12:00:00Z"
+modified: "2026-10-09T12:00:00Z"
+heading: "What SPF, DKIM, and DMARC are, without jargon"
+words: 339
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# What SPF, DKIM, and DMARC are, without jargon
+
+![Editorial poster titled “SPF, DKIM, and DMARC explained without jargon” with Avila Ops blue, red, and yellow shapes.](/midia/spf-dkim-dmarc-sem-termo-tecnico-03b8ab98-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+SPF, DKIM, DMARC are domain records answering Gmail and Outlook: "did this email really come from the domain owner's company?" SPF authorizes senders. DKIM signs messages. DMARC decides what happens when the answer is no. Without all three, email looks forged.
+
+Spam filters verify identity before text. Small businesses with correct records tend to deliver more than large ones forgetting configuration.
+
+## Each in one sentence
+
+| Record | Function | Analogy |
+| --- | --- | --- |
+| SPF | Lists servers permitted to send using your domain | Authorized letterhead users |
+| DKIM | Adds digital signatures only your domain can generate | Notarized signatures |
+| DMARC | Tells providers to accept, spam-folder, or reject when neither SPF nor DKIM confirms your domain, and where reports go | Doorman rules for mismatched badges |
+
+All reside in DNS, the directory locating domain services. Explanation: [avilaops.com/glossario/dns](/en/glossario-dns/).
+
+## How do I check all three?
+
+Open your company's email in Gmail, choose three dots, "Show original." Top lines show SPF, DKIM, DMARC with PASS or FAIL. Three PASS is correct. FAIL or "none" means missing or incorrect records.
+
+Common mistake: businesses add promotional tools after email services. SPF knows only the first. Every sending tool needs authorization or messages tend toward spam. Other causes: [what spam folders are and why messages land there](/en/blog/o-que-e-caixa-de-spam/).
+
+## What to do now
+
+Have domains but unknown records? Request assessment. Still using free email? Get contato@suaempresa.com.br with all three preconfigured, R$ 10 per mailbox/month, ready today: [avilaops.com/email-profissional](/en/email-profissional/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### Must I configure these myself?
+
+No. Domain/email administrators do it in minutes with DNS access. Require all three active.
+
+### Do these work for free Gmail?
+
+Not under your control. Google owns @gmail.com and its records. Only own-domain email gives you control.
+
+### Why spam after configuring all three?
+
+Records solve identity. Reputation, content, lists still hurt delivery despite verification.

@@ -8,6 +8,36 @@ interface Props {
 const { page } = Astro.props;
 const article = page.kind === 'article';
 const canonical = page.canonical;
+const schemas =
+  page.language === 'en-US' && page.schemas.length === 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': article ? 'Article' : 'WebPage',
+          '@id': canonical + '#content',
+          url: canonical,
+          name: page.title,
+          headline: page.heading,
+          description: page.description,
+          inLanguage: 'en-US',
+          ...(page.image
+            ? { image: new URL(page.image, site.origin).href }
+            : {}),
+          ...(article
+            ? {
+                author: { '@type': 'Person', name: page.author },
+                ...(page.published ? { datePublished: page.published } : {}),
+                ...(page.modified ? { dateModified: page.modified } : {}),
+              }
+            : {}),
+          publisher: {
+            '@type': 'Organization',
+            name: site.name,
+            url: site.origin,
+          },
+        },
+      ]
+    : page.schemas;
 ---
 
 <meta charset="utf-8" />
@@ -17,7 +47,7 @@ const canonical = page.canonical;
 <meta
   name="robots"
   content={
-    page.path === '/404' || page.path.startsWith('/us/demo/')
+    page.path === '/404' || /^\/(en\/)?us\/demo\//.test(page.path)
       ? 'noindex, follow'
       : 'index, follow, max-image-preview:large'
   }
@@ -42,7 +72,7 @@ const canonical = page.canonical;
 <meta name="twitter:title" content={page.title} />
 <meta name="twitter:description" content={page.description} />
 {page.image && <meta name="twitter:image" content={page.image} />}
-{page.schemas.map((schema: unknown) => (
+{schemas.map((schema: unknown) => (
   <script
     type="application/ld+json"
     set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}

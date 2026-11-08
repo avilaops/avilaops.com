@@ -19,6 +19,7 @@
     "test:experience": "python scripts/check-experience.py",
     "test:marketing": "python scripts/check-marketing.py",
     "test:international": "python scripts/check-international.py",
+    "test:english": "python scripts/check-english.py",
     "test:carousel": "python scripts/check-carousel.py",
     "export:public": "node scripts/export-public-site.mjs",
     "manifest:routes": "node scripts/create-route-manifest.mjs",

@@ -6,7 +6,18 @@ import {
   briefingPreset,
   buildBriefingMessage,
 } from '../lib/marketing';
-export default function BriefForm() {
+export default function BriefForm({ language = 'pt-BR' }) {
+  const english = language === 'en-US';
+  const text = (pt, en) => (english ? en : pt);
+  const topicLabels = {
+    site: 'Website and digital presence',
+    automacao: 'Automation and integrations',
+    crm: 'CRM and customer service',
+    erp: 'ERP and management',
+    orientacao: 'I would like to explore the possibilities',
+  };
+  const topicLabel = (topic) =>
+    english ? (topicLabels[topic.id] ?? topic.label) : topic.label;
   const [solution, setSolution] = useState('');
   const [result, setResult] = useState(null);
   const [copyStatus, setCopyStatus] = useState('');
@@ -22,15 +33,23 @@ export default function BriefForm() {
     const topic = briefingTopics.find(
       (item) => item.id === data.get('solution'),
     );
-    const text = buildBriefingMessage({
-      name: String(data.get('name') ?? ''),
-      company: String(data.get('company') ?? ''),
-      solution: topic?.label ?? 'Ainda quero entender as possibilidades',
-      email: String(data.get('email') ?? ''),
-      message: String(data.get('message') ?? ''),
-    });
-    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
-    setResult({ text, url });
+    const messageText = buildBriefingMessage(
+      {
+        name: String(data.get('name') ?? ''),
+        company: String(data.get('company') ?? ''),
+        solution: topic
+          ? topicLabel(topic)
+          : text(
+              'Ainda quero entender as possibilidades',
+              'I would like to explore the possibilities',
+            ),
+        email: String(data.get('email') ?? ''),
+        message: String(data.get('message') ?? ''),
+      },
+      language,
+    );
+    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(messageText)}`;
+    setResult({ text: messageText, url });
     setCopyStatus('');
     window.open(url, '_blank', 'noopener,noreferrer');
   }
@@ -38,10 +57,13 @@ export default function BriefForm() {
     if (!result) return;
     try {
       await navigator.clipboard.writeText(result.text);
-      setCopyStatus('Resumo copiado.');
+      setCopyStatus(text('Resumo copiado.', 'Summary copied.'));
     } catch {
       setCopyStatus(
-        'Abra a conversa pelo link ou selecione o texto em Revisar resumo.',
+        text(
+          'Abra a conversa pelo link ou selecione o texto em Revisar resumo.',
+          'Open the conversation using the link or select the text under Review summary.',
+        ),
       );
     }
   }
@@ -55,15 +77,18 @@ export default function BriefForm() {
       }}
     >
       <p className="form-intro">
-        Preencha o essencial. Você revisa o resumo no WhatsApp antes de enviar.
+        {text(
+          'Preencha o essencial. Você revisa o resumo no WhatsApp antes de enviar.',
+          'Start with the essentials. Review your summary in WhatsApp before sending it.',
+        )}
       </p>
       <div className="form-grid">
         <label>
-          Seu nome
+          {text('Seu nome', 'Your name')}
           <input name="name" autoComplete="name" required maxLength={120} />
         </label>
         <label>
-          Empresa
+          {text('Empresa', 'Company')}
           <input
             name="company"
             autoComplete="organization"
@@ -73,22 +98,27 @@ export default function BriefForm() {
         </label>
       </div>
       <label>
-        E-mail profissional <span className="optional-field">(opcional)</span>
+        {text('E-mail profissional', 'Work email')}{' '}
+        <span className="optional-field">
+          {text('(opcional)', '(optional)')}
+        </span>
         <input
           name="email"
           type="email"
           autoComplete="email"
           maxLength={200}
-          placeholder="voce@empresa.com.br"
+          placeholder={text('voce@empresa.com.br', 'you@company.com')}
           aria-describedby={helpId}
         />
       </label>
       <p className="field-hint" id={helpId}>
-        A conversa continua pelo WhatsApp. Informe o e-mail se quiser incluí-lo
-        no resumo.
+        {text(
+          'A conversa continua pelo WhatsApp. Informe o e-mail se quiser incluí-lo no resumo.',
+          'The conversation continues on WhatsApp. Add your email if you would like to include it in the summary.',
+        )}
       </p>
       <label>
-        Como podemos ajudar?
+        {text('Como podemos ajudar?', 'How can we help?')}
         <select
           name="solution"
           required
@@ -96,38 +126,61 @@ export default function BriefForm() {
           onChange={(event) => setSolution(event.target.value)}
         >
           <option value="" disabled>
-            Escolha um ponto de partida
+            {text('Escolha um ponto de partida', 'Choose a starting point')}
           </option>
           {briefingTopics.map((topic) => (
             <option key={topic.id} value={topic.id}>
-              {topic.label}
+              {topicLabel(topic)}
             </option>
           ))}
         </select>
       </label>
       <label>
-        Conte um pouco sobre a sua ideia{' '}
-        <span className="optional-field">(opcional)</span>
+        {text(
+          'Conte um pouco sobre a sua ideia',
+          'Tell us a little about your idea',
+        )}{' '}
+        <span className="optional-field">
+          {text('(opcional)', '(optional)')}
+        </span>
         <textarea
           name="message"
           rows={4}
           maxLength={3000}
-          placeholder="Ex.: recebemos pedidos pelo WhatsApp e precisamos acompanhar cada cliente."
+          placeholder={text(
+            'Ex.: recebemos pedidos pelo WhatsApp e precisamos acompanhar cada cliente.',
+            'For example: we receive orders on WhatsApp and need to keep track of each customer.',
+          )}
         />
       </label>
       <p className="form-note">
-        Ao continuar, suas informações serão incluídas em uma mensagem no
-        WhatsApp. Você confere e envia quando quiser.{' '}
-        <a href="/politica-de-privacidade/">Política de privacidade</a>.
+        {text(
+          'Ao continuar, suas informações serão incluídas em uma mensagem no WhatsApp. Você confere e envia quando quiser.',
+          'Continuing prepares a WhatsApp message with your information. Review it and send it when you are ready.',
+        )}{' '}
+        <a
+          href={
+            english
+              ? '/en/politica-de-privacidade/'
+              : '/politica-de-privacidade/'
+          }
+        >
+          {text('Política de privacidade', 'Privacy policy')}
+        </a>
+        .
       </p>
       <button className="button primary" type="submit">
-        Continuar pelo WhatsApp <ArrowUpRight size={17} />
+        {text('Continuar pelo WhatsApp', 'Continue on WhatsApp')}{' '}
+        <ArrowUpRight size={17} />
       </button>
       {result && (
         <div className="form-follow-up">
           <p className="form-success" role="status">
-            <Check size={18} /> Resumo preparado. Confira e envie a mensagem no
-            WhatsApp.
+            <Check size={18} />{' '}
+            {text(
+              'Resumo preparado. Confira e envie a mensagem no WhatsApp.',
+              'Summary ready. Review and send your message in WhatsApp.',
+            )}
           </p>
           <div className="form-fallback-actions">
             <a
@@ -136,21 +189,22 @@ export default function BriefForm() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Abrir WhatsApp <ArrowUpRight size={16} />
+              {text('Abrir WhatsApp', 'Open WhatsApp')}{' '}
+              <ArrowUpRight size={16} />
             </a>
             <button
               className="button secondary"
               type="button"
               onClick={copySummary}
             >
-              Copiar resumo <Copy size={15} />
+              {text('Copiar resumo', 'Copy summary')} <Copy size={15} />
             </button>
           </div>
           <p className="form-copy-status" role="status">
             {copyStatus}
           </p>
           <details className="form-preview">
-            <summary>Revisar resumo</summary>
+            <summary>{text('Revisar resumo', 'Review summary')}</summary>
             <pre>{result.text}</pre>
           </details>
         </div>

@@ -1,0 +1,87 @@
+---
+path: "/en/blog/etiqueta-e-rastreio-o-que-automatizar-antes-do-pico"
+language: "en-US"
+translationOf: "/blog/etiqueta-e-rastreio-o-que-automatizar-antes-do-pico"
+canonical: "https://avilaops.com/en/blog/etiqueta-e-rastreio-o-que-automatizar-antes-do-pico/"
+title: "Labels and tracking: what to automate before the rush"
+heading: "Labels and tracking: what to automate before the rush"
+description: "Labels generated from orders, invoices alongside them, and tracking sent without typing: what to automate in October and how much time it returns in November."
+kind: "article"
+category: "Operations"
+image: "https://avilaops.com/midia/etiqueta-e-rastreio-o-que-automatizar-antes-do-pico-eb3ac27b-1200.webp"
+author: "Nicolas Avila"
+published: "2026-10-10T16:57:19Z"
+modified: "2026-10-10T16:57:19Z"
+words: 756
+schemas: []
+---
+
+
+import Section from '@components/mdx/Section.astro';
+import Hero from '@components/mdx/Hero.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+import BriefForm from '@components/BriefForm.jsx';
+import Embed from '@components/mdx/Embed.astro';
+
+# Labels and tracking: what to automate before the rush
+
+![A label printer and package accompany a shipping sequence and tracking notification to the customer.](/midia/etiqueta-e-rastreio-o-que-automatizar-antes-do-pico-eb3ac27b-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Before the rush, automate three things: shipping labels generated from orders without retyping addresses; tax invoices issued alongside them with the same details; and tracking codes sent to customers through WhatsApp or email when packages ship. These are the three most time-consuming tasks per order and the ones causing most errors when done manually. At 60 orders a day, they add up to hours.
+
+Setting this up means connecting the store to the carrier and invoice issuer, testing real orders, and correcting failures. It is October work; in November, it has to function.
+
+## What happens when it is done manually?
+
+![Hands repeatedly fill out forms while preparing a package, showing manual fulfillment work.](/midia/etiqueta-e-rastreio-o-que-automatizar-antes-do-pico-2-af24f7e8-1200.webp)
+
+*Photo: Avila Ops Tecnologia*
+
+Someone opens the order, copies the address, opens the Correios or carrier website, pastes field by field, checks the weight, generates the label, and prints. Then they open the invoice issuer, type products, issue, and print. Then copy the tracking code, open WhatsApp, find the customer, paste, and send. Between five and ten minutes per order, if nothing goes wrong.
+
+Errors enter during copying: a wrong house number, a postal code missing a digit, forgotten address details. The package returns, customers complain, shipping is paid twice. Tracking not sent becomes November's most common WhatsApp question: "where is my order?".
+
+## What should you automate, and in what order?
+
+| Order | What | What it needs |
+| --- | --- | --- |
+| 1 | Label generated from the order | Store connected to Correios or the carrier, weight and dimensions entered per product |
+| 2 | Tracking sent to customers when shipped | Automatic message connected to "shipped" status |
+| 3 | Tax invoice issued alongside the label | Issuer connected to the store, products with NCM, valid certificate |
+| 4 | Order status updated automatically | Store checking tracking, customer notified upon delivery |
+
+Start with labels, where time and errors are concentrated. Each product needs weight and dimensions recorded; otherwise, labels have incorrect prices or fail to generate. This tedious October data entry pays for all of November.
+
+Tracking follows: when an order changes to "shipped," the store sends a message with the code and link. Customers stop asking, and when they do, the automatic answer already has the information. The [order picking](/en/blog/separacao-de-pedido-processo-que-evita-erro/) guide shows where this step fits.
+
+Connecting tax invoices to the store is step three; [electronic tax invoices](/en/blog/o-que-e-nota-fiscal-eletronica-e-quando-emitir/) explains what to confirm with your accountant first. This is the automation order, not the shipping order: packages leave only with an issued invoice, even if it is still created manually.
+
+## How do you test in October?
+
+With 10 real orders from different regions passing through the complete flow: payment, label, invoice, dispatch, tracking message, delivery. Check each label's address against the order, the charged weight against the actual weight, whether customers received the correct link, and whether store status changed automatically upon delivery.
+
+Record failures and fix them before increasing volume. Common failures: products without recorded weights, carriers not serving a postal code without the store warning, tracking messages sent before packages are mailed. Carrier selection belongs here; [how to choose a carrier](/en/blog/como-escolher-transportadora-preco-prazo-problema/) includes integration as a criterion.
+
+A personalized stationery store took seven minutes per order for label, invoice, and message. At 15 daily orders, almost two hours. After connecting the store to Correios, the issuer, and WhatsApp, time fell below one minute per order, spent checking and printing. On Black Friday, at 70 daily orders, the same person managed, and "where is my order" practically disappeared.
+
+## What to do now
+
+Enter weights and dimensions for all campaign products this week. Connect the store to the carrier and test 10 orders. If your platform does not do this or does it halfway, we build label, invoice, and tracking automation on what you already use: [avilaops.com/automacao-para-pequenas-empresas](/en/automacao-para-pequenas-empresas/) or contact us on WhatsApp: [wa.me/5517997811471](https://wa.me/5517997811471).
+
+## Frequently asked questions
+
+### How do I generate Correios labels automatically?
+
+By connecting the store to Correios' contracted integration service or a shipping platform doing this. A paid order generates a label using customer details and the product's recorded weight.
+
+### Must tracking be sent through WhatsApp?
+
+No, but that is where customers see it. Email serves as a record; WhatsApp reduces questions. Ideally both, triggered by the order status change.
+
+### Is automation worthwhile with fewer than 10 orders a day?
+
+Yes, for error reduction even if time savings are small. November's volume is not October's: those automating at 10 reach 60 without changing anything.

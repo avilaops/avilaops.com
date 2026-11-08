@@ -6,6 +6,7 @@ export interface ContentPage {
     category: string;
     heading: string;
     description: string;
+    language?: string;
   };
 }
 
@@ -52,9 +53,14 @@ export function assertUniquePagePaths(pages: readonly ContentPage[]): void {
 
 export function createLibraryIndex(
   pages: readonly ContentPage[],
+  language = 'pt-BR',
 ): LibraryEntry[] {
   return pages
-    .filter((page) => page.data.kind === 'article')
+    .filter(
+      (page) =>
+        page.data.kind === 'article' &&
+        (page.data.language ?? 'pt-BR') === language,
+    )
     .map(({ data }) => ({
       path: data.path,
       title: data.heading,
@@ -93,6 +99,8 @@ export function relatedArticles<T extends ContentPage>(
     .filter(
       (page) =>
         page.data.kind === 'article' &&
+        (page.data.language ?? 'pt-BR') ===
+          (current.data.language ?? 'pt-BR') &&
         page.id !== current.id &&
         page.data.category === current.data.category,
     )

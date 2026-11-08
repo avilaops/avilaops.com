@@ -62,7 +62,7 @@ export const railApplications = [
   ...products.map(({ name, href, icon }) => ({ name, href, icon, image: '' })),
   {
     name: 'EngOps',
-    href: 'https://engops.avilaops.com/',
+    href: '/engops/',
     icon: 'HardHat',
     image: '',
   },

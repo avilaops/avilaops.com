@@ -1,0 +1,350 @@
+---
+import { Bell, ClipboardCheck, Database, GitBranch, Play, Webhook } from 'lucide-react';
+
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+
+const english = Astro.props.language === 'en-US';
+const labels = english
+  ? { title: 'Watch a workflow run', demo: 'SIMULATION', choices: 'Workflow examples', run: 'Run workflow', running: 'Running the simulation…', complete: 'Simulation complete.' }
+  : { title: 'Veja um fluxo em ação', demo: 'SIMULAÇÃO', choices: 'Exemplos de fluxos', run: 'Executar fluxo', running: 'Simulação em andamento…', complete: 'Simulação concluída.' };
+
+const scenarios = english
+  ? [
+      {
+        label: 'New lead',
+        prompt: 'When a lead submits the form, check their details, register the opportunity and notify sales.',
+        steps: ['Form received', 'Validate details', 'Create CRM opportunity', 'Notify sales'],
+        result: 'Opportunity created in the CRM. Sales team notified.',
+      },
+      {
+        label: 'Store order',
+        prompt: 'When a new order arrives, check stock, send the order to the ERP and notify fulfillment.',
+        steps: ['Order received', 'Check stock', 'Register in ERP', 'Notify fulfillment'],
+        result: 'Order recorded in the ERP. Fulfillment team notified.',
+      },
+      {
+        label: 'Refund request',
+        prompt: 'When a customer asks for a refund, find the order, check the policy and send the request for approval.',
+        steps: ['Refund requested', 'Find order', 'Check policy', 'Request approval'],
+        result: 'Refund request sent for human approval.',
+      },
+    ]
+  : [
+      {
+        label: 'Novo lead',
+        prompt: 'Quando alguém preencher o formulário, confira os dados, registre a oportunidade e avise o comercial.',
+        steps: ['Receber formulário', 'Validar dados', 'Criar oportunidade no CRM', 'Avisar o comercial'],
+        result: 'Oportunidade registrada no CRM. Equipe comercial avisada.',
+      },
+      {
+        label: 'Pedido da loja',
+        prompt: 'Quando chegar um pedido, confira o estoque, registre a venda no ERP e avise a expedição.',
+        steps: ['Receber pedido', 'Consultar estoque', 'Registrar no ERP', 'Avisar a expedição'],
+        result: 'Pedido registrado no ERP. Equipe de expedição avisada.',
+      },
+      {
+        label: 'Reembolso',
+        prompt: 'Quando um cliente pedir reembolso, localize o pedido, confira a política e encaminhe para aprovação.',
+        steps: ['Receber solicitação', 'Localizar pedido', 'Conferir política', 'Pedir aprovação'],
+        result: 'Solicitação de reembolso encaminhada para aprovação humana.',
+      },
+    ];
+
+const icons = [
+  [Webhook, GitBranch, Database, Bell],
+  [Webhook, Database, ClipboardCheck, Bell],
+  [Webhook, Database, GitBranch, ClipboardCheck],
+];
+---
+
+<section class="workflow-demo" data-workflow-demo aria-label={labels.title}>
+  <div class="demo-header">
+    <h2>{labels.title}</h2>
+    <span class="demo-badge">{labels.demo}</span>
+  </div>
+
+  <div class="demo-options" role="group" aria-label={labels.choices} hidden>
+    {scenarios.map(({ label }, index) => (
+      <button type="button" data-example={index} aria-pressed={index === 0}>{label}</button>
+    ))}
+  </div>
+
+  {scenarios.map(({ prompt, steps, result }, index) => (
+    <div class="demo-panel" data-panel hidden={index !== 0}>
+      <div class="demo-prompt"><p>{prompt}</p></div>
+      <ol class="demo-steps" role="list">
+        {steps.map((step, position) => {
+          const Icon = icons[index][position];
+          return (
+            <li data-step>
+              <Icon size={20} aria-hidden="true" />
+              <span>{step}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="demo-result" data-result>{result}</p>
+    </div>
+  ))}
+
+  <div class="demo-footer" hidden>
+    <button type="button" data-run><Play size={16} aria-hidden="true" />{labels.run}</button>
+    <span role="status" data-status data-running={labels.running} data-complete={labels.complete}></span>
+  </div>
+</section>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-workflow-demo]')) {
+    const options = [...demo.querySelectorAll<HTMLButtonElement>('[data-example]')];
+    const panels = [...demo.querySelectorAll<HTMLElement>('[data-panel]')];
+    const controls = demo.querySelector<HTMLElement>('.demo-options')!;
+    const footer = demo.querySelector<HTMLElement>('.demo-footer')!;
+    const status = demo.querySelector<HTMLElement>('[data-status]')!;
+    const runButton = demo.querySelector<HTMLButtonElement>('[data-run]')!;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let selected = 0;
+    let timer = 0;
+
+    const reset = () => {
+      window.clearTimeout(timer);
+      panels[selected].querySelectorAll('[data-state]').forEach((step) => step.removeAttribute('data-state'));
+      status.textContent = '';
+    };
+
+    function run() {
+      reset();
+      const panel = panels[selected];
+      const steps = [...panel.querySelectorAll<HTMLElement>('[data-step]')];
+      const result = panel.querySelector<HTMLElement>('[data-result]')!;
+      let index = 0;
+
+      function advance() {
+        if (index > 0) steps[index - 1].dataset.state = 'done';
+        if (index === steps.length) {
+          status.textContent = status.dataset.complete ?? '';
+          result.hidden = false;
+          return;
+        }
+        steps[index].dataset.state = 'active';
+        index += 1;
+        timer = window.setTimeout(advance, 560);
+      }
+
+      if (motion.matches) {
+        steps.forEach((step) => { step.dataset.state = 'done'; });
+        status.textContent = status.dataset.complete ?? '';
+        result.hidden = false;
+        return;
+      }
+
+      result.hidden = true;
+      status.textContent = status.dataset.running ?? '';
+      advance();
+    }
+
+    options.forEach((option, index) => {
+      option.addEventListener('click', () => {
+        reset();
+        panels[selected].hidden = true;
+        options[selected].setAttribute('aria-pressed', 'false');
+        selected = index;
+        panels[selected].hidden = false;
+        option.setAttribute('aria-pressed', 'true');
+        run();
+      });
+    });
+
+    runButton.addEventListener('click', run);
+    controls.hidden = false;
+    footer.hidden = false;
+  }
+</script>
+
+<style>
+  .workflow-demo {
+    margin-block: 2rem 3rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: radial-gradient(circle, var(--line) 1px, transparent 1.25px) 0 0 / 15px 15px, var(--soft);
+  }
+
+  .workflow-demo [hidden] {
+    display: none;
+  }
+
+  .demo-header, .demo-options, .demo-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+  }
+
+  .demo-header {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .workflow-demo .demo-header h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    line-height: 1.2;
+  }
+
+  .demo-badge {
+    padding: .3rem .55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: white;
+    color: var(--muted);
+    font-size: .69rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+  }
+
+  .demo-options button, .demo-footer button {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: .45rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+    color: var(--ink);
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .demo-options button[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .demo-footer button {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+  }
+
+  .demo-prompt {
+    margin-block: 1rem;
+    padding: .75rem 1rem;
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 8px;
+    background: white;
+  }
+
+  .workflow-demo .demo-prompt p, .workflow-demo .demo-result {
+    margin: 0;
+    font-size: .92rem;
+    line-height: 1.5;
+  }
+
+  .workflow-demo .demo-steps {
+    display: grid;
+    gap: .85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .workflow-demo .demo-steps li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 52px;
+    margin: 0;
+    padding: .55rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+    color: var(--ink);
+    font-size: .84rem;
+    font-weight: 700;
+    line-height: 1.35;
+    transition: border-color .25s, box-shadow .25s, color .25s;
+  }
+
+  .demo-steps svg {
+    flex: none;
+  }
+
+  .demo-steps li:not(:last-child)::after {
+    position: absolute;
+    top: 100%;
+    left: 1.35rem;
+    width: 2px;
+    height: .9rem;
+    background: var(--line);
+    content: '';
+    transition: background-color .25s;
+  }
+
+  .workflow-demo .demo-steps li[data-state] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .demo-steps li[data-state='active'] {
+    box-shadow: 0 0 0 3px var(--accent-border);
+  }
+
+  .demo-steps li[data-state='done']::after {
+    background: var(--accent);
+  }
+
+  .workflow-demo .demo-result {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .demo-footer {
+    margin-top: 1rem;
+  }
+
+  .demo-footer [role='status'] {
+    color: var(--muted);
+    font-size: .84rem;
+  }
+
+  @media (min-width: 700px) {
+    .workflow-demo .demo-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .workflow-demo .demo-steps li {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .demo-steps li:not(:last-child)::after {
+      top: 50%;
+      left: 100%;
+      width: .9rem;
+      height: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-panel:not([hidden]) .demo-prompt {
+      animation: prompt-in .32s ease-out both;
+    }
+
+    @keyframes prompt-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workflow-demo .demo-steps li, .demo-steps li::after {
+      transition: none;
+    }
+  }
+</style>

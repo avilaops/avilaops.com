@@ -1,0 +1,138 @@
+/* Shared visual refinement for both languages and all MDX templates. */
+::selection {
+  background: var(--accent-border);
+  color: var(--ink);
+}
+.hero h1,
+.section-heading h2,
+.prose h1,
+.international-services h2 {
+  text-wrap: balance;
+}
+.hero-description,
+.section-heading > p {
+  text-wrap: pretty;
+}
+.home-gradient {
+  background: linear-gradient(122deg, #d9e8ff 8%, #9bbcff 29%, #ffd6ca 49%, var(--brand-red) 72%, var(--brand-yellow) 98%);
+}
+.hero-announcement {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffffd9;
+  box-shadow: 0 2px 8px #0a254005;
+}
+.button {
+  border-radius: 8px;
+  min-height: 48px;
+}
+.button.primary {
+  background: linear-gradient(180deg, var(--brand-blue), var(--accent-strong));
+  box-shadow: 0 1px 2px #0a254018, 0 5px 14px #0054fe24, inset 0 1px #ffffff30;
+}
+.button.primary:hover {
+  box-shadow: 0 2px 4px #0a254018, 0 8px 22px #0054fe32;
+}
+.button svg,
+.resource-card > span svg,
+.solution-card > span svg {
+  transition: transform 180ms ease;
+}
+.button:hover svg,
+.resource-card:hover > span svg,
+.solution-card:hover > span svg {
+  transform: translate(2px, -1px);
+}
+.solution-grid {
+  gap: 20px;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.solution-card,
+.solution-card + .solution-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(155deg, white 65%, var(--soft));
+  box-shadow: 0 2px 5px #0a254003;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.solution-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 14px 36px -20px #0a25404a;
+  transform: translateY(-4px);
+}
+.service-icon {
+  box-shadow: inset 0 0 0 1px #0054fe0c;
+}
+.platform-section {
+  background: radial-gradient(ellipse at 90% 0%, #0054fe33, transparent 60%), linear-gradient(120deg, #081d32, #0a2540 70%);
+}
+.product-grid {
+  border-radius: 14px;
+  box-shadow: 0 24px 64px -30px #0008;
+}
+.product-card {
+  background: #0b2946d9;
+}
+.resource-card,
+.content-card {
+  border-radius: 12px;
+}
+.resource-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.resource-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 14px 32px -22px #0a254055;
+  transform: translateY(-3px);
+}
+.resource-card > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.article-meta .eyebrow {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+}
+.reading-content > p {
+  line-height: 1.9;
+}
+.reading-content > h2 {
+  padding-top: 12px;
+}
+.search-box,
+.brief-form input,
+.brief-form select,
+.brief-form textarea {
+  border-radius: 9px;
+  box-shadow: 0 1px 3px #0a254004;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.brief-form input:hover,
+.brief-form select:hover,
+.brief-form textarea:hover {
+  border-color: #8eabc4;
+}
+.site-footer {
+  background: linear-gradient(180deg, var(--soft), #eef3f8);
+}
+@media (max-width: 600px) {
+  .solution-grid { gap: 14px; }
+  .hero-announcement { padding: 8px 10px; }
+  .reading-content > p { line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button svg,
+  .resource-card,
+  .resource-card > span svg,
+  .solution-card,
+  .solution-card > span svg { transition: none; }
+  .resource-card:hover,
+  .solution-card:hover,
+  .button:hover svg { transform: none; }
+}

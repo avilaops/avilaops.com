@@ -1,6 +1,6 @@
 # Contexto de marketing da Avila Ops
 
-**Document version:** v2
+**Document version:** v3
 **Last updated:** 2026-11-08
 **Estado:** rascunho inicial baseado no código e nas decisões do usuário. Informações comerciais não confirmadas estão identificadas abaixo.
 
@@ -8,7 +8,7 @@
 
 **Descrição:** produtos de software e projetos de tecnologia para empresas.
 **Oferta verificada no site:** sites e presença digital, automações, integrações e aplicações Mail, CRM, ERP, E-Commerce, CMS e TMS.
-**Idiomas:** apresentação institucional em inglês em `/en/` e identidade visual em `/marca/` e `/en/brand/`, recuperadas das adições de produção e integradas à origem local. As páginas internas e os artigos continuam em português. Não apresentar o site como totalmente traduzido.
+**Idiomas:** as 509 páginas de origem têm versões em inglês, incluindo 373 artigos completos. A coleção bilíngue tem 1.018 páginas MDX, com seletor de idioma, menus, biblioteca e formulários localizados. Publicação e auditoria de URLs concluídas em 2026-11-08. Recursos originais de mídia, inclusive texto presente nas imagens, são preservados.
 **Modelo:** produtos próprios e serviços com escopo e investimento combinados por projeto. Preços, contratos padrão e prazos não foram informados.
 
 ## Target Audience
@@ -75,6 +75,8 @@ Não há acesso a contas, orçamento ou autorização para publicar anúncios ne
 Decisões explícitas do usuário: preservar a identidade do símbolo, grafia Avila, aplicações sem prefixo e escrita sem travessões. Não existem testes comerciais concluídos neste projeto.
 
 ## Changelog
+
+- v3 (2026-11-08): cobertura inglesa completa verificada; novo refinamento visual compartilhado, com foco em hierarquia, leitura e clareza dos caminhos comerciais, sem prometer ganhos de conversão medidos.
 
 - v1 (2026-11-08): contexto criado a partir do site local e das decisões do usuário para orientar a refatoração com as skills de marketing.
 - v2 (2026-11-08): título da home ajustado após o usuário apontar duplo sentido em “negócio”; adições de internacionalização e marca incorporadas à origem local a partir de `docs/BRAND.md` e do snapshot de produção.

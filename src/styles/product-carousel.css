@@ -10,6 +10,8 @@
   font-weight: 650;
 }
 .rail-viewport {
+  --rail-columns: 3;
+  container-type: inline-size;
   max-width: 1280px;
   margin-inline: auto;
   overflow-x: auto;
@@ -25,7 +27,7 @@
   padding: 4px 0;
 }
 .product-carousel .rail-items li {
-  flex: 0 0 calc(100% / 3);
+  flex: 0 0 calc(100cqw / var(--rail-columns));
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -59,12 +61,37 @@
   border-radius: 0;
 }
 @media (min-width: 720px) {
-  .product-carousel .rail-items li {
-    flex-basis: calc(100% / 6);
+  .rail-viewport {
+    --rail-columns: 6;
   }
 }
 @media (min-width: 1152px) {
-  .product-carousel .rail-items li {
-    flex-basis: calc(100% / 9);
+  .rail-viewport {
+    --rail-columns: 9;
+  }
+}
+
+.product-carousel .rail-copy {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail-viewport[data-motion='running']:not(:has(a:focus-visible)) {
+    overflow: hidden;
+  }
+  .rail-viewport[data-motion='running']:not(:has(a:focus-visible)) .rail-track {
+    display: flex;
+    width: max-content;
+    animation: application-flow 48s linear infinite;
+  }
+  .rail-viewport[data-motion='running']:not(:has(a:focus-visible)) .rail-items {
+    flex: none;
+  }
+  .rail-viewport[data-motion='running']:not(:has(a:focus-visible)) .rail-copy {
+    display: flex;
+  }
+}
+@keyframes application-flow {
+  to {
+    transform: translateX(-50%);
   }
 }

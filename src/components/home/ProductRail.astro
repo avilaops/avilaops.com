@@ -31,36 +31,54 @@ const applications = railApplications.map((application) => ({
       <p>{labels.caption}</p>
     </div>
     <div class="rail-viewport">
-      <ul class="rail-items" role="list">
-        {applications.map((application) => (
-          <li>
-            <a
-              href={application.href}
-              hreflang={
-                english && application.href.startsWith('/')
-                  ? 'en-US'
-                  : undefined
-              }
-            >
-              {application.image ? (
-                <img
-                  src={application.image}
-                  alt=""
-                  width="46"
-                  height="19"
-                />
-              ) : (
-                <application.Icon
-                  size={23}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-              )}
-              <strong>{application.name}</strong>
-            </a>
-          </li>
+      <div class="rail-track">
+        {[false, true].map((copy) => (
+          <ul
+            class:list={['rail-items', copy && 'rail-copy']}
+            aria-hidden={copy ? 'true' : undefined}
+            role="list"
+          >
+            {applications.map((application) => (
+              <li>
+                <a
+                  href={application.href}
+                  tabindex={copy ? -1 : undefined}
+                  hreflang={
+                    english && application.href.startsWith('/')
+                      ? 'en-US'
+                      : undefined
+                  }
+                >
+                  {application.image ? (
+                    <img
+                      src={application.image}
+                      alt=""
+                      width="46"
+                      height="19"
+                    />
+                  ) : (
+                    <application.Icon
+                      size={23}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <strong>{application.name}</strong>
+                </a>
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 </div>
+
+<script>
+  for (const viewport of document.querySelectorAll<HTMLElement>('.rail-viewport')) {
+    viewport.querySelector('.rail-copy')?.addEventListener('pointerdown', (event) => {
+      if ((event.target as Element).closest('a')) event.preventDefault();
+    });
+    viewport.dataset.motion = 'running';
+  }
+</script>

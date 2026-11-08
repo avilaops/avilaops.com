@@ -90,7 +90,7 @@ with sync_playwright() as p:
     wait_for_condition(page, 'document.querySelector("[data-copy-code]").textContent.trim() === "Copied!"')
     assert 'Transform this image' in page.evaluate('navigator.clipboard.readText()')
     page.goto(origin+'/en/',wait_until='networkidle')
-    assert page.locator('.rail-items a').first.get_attribute('href')=='/en/mail/'
+    assert page.locator('.rail-items:not(.rail-copy) a').first.get_attribute('href')=='/en/mail/'
     assert page.locator('.rail-toggle').count()==0
     assert not errors,errors
     browser.close()

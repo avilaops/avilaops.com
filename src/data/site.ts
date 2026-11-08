@@ -74,7 +74,7 @@ export const railApplications = [
   },
   {
     name: 'n8n',
-    href: 'https://n8n.avilaops.com/',
+    href: '/n8n/',
     icon: 'Workflow',
     image: '/brand/n8n.svg',
   },

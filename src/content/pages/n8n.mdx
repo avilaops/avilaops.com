@@ -1,0 +1,123 @@
+---
+path: "/n8n"
+title: "n8n self-hosted para empresas | Avila Ops"
+description: "Implantação de n8n self-hosted pela Avila Ops para integrar WhatsApp, CRM, ERP e e-commerce com fluxos testados e documentados."
+language: "pt-BR"
+canonical: "https://avilaops.com/n8n/"
+kind: "landing"
+category: "Automação e integrações"
+heading: "n8n self-hosted para empresas"
+words: 519
+schemas: [{"@context":"https://schema.org","@type":"WebPage","name":"n8n self-hosted para empresas","url":"https://avilaops.com/n8n/","description":"Implantação de n8n self-hosted pela Avila Ops para integrar WhatsApp, CRM, ERP e e-commerce com fluxos testados e documentados.","inLanguage":"pt-BR"}]
+---
+
+import Hero from '@components/mdx/Hero.astro';
+import Section from '@components/mdx/Section.astro';
+import Cards from '@components/mdx/Cards.astro';
+import Card from '@components/mdx/Card.astro';
+import Actions from '@components/mdx/Actions.astro';
+
+<Hero>
+
+<p className="eyebrow">Automação e integrações</p>
+
+# n8n self-hosted para empresas
+
+Conecte WhatsApp, CRM, ERP e e-commerce para que sua equipe pare de copiar dados entre sistemas. A Avila Ops implanta o n8n em um ambiente dedicado à sua empresa e coloca o primeiro processo em funcionamento.
+
+<Actions>
+
+[Descrever meu processo](/criar-meu-resumo/?interesse=automacao)
+
+</Actions>
+
+</Hero>
+
+<Section>
+
+## O que significa hospedar o próprio n8n?
+
+O n8n é uma plataforma para montar fluxos de trabalho. Um fluxo pode começar com um pedido recebido, um formulário preenchido ou um horário agendado e, a partir daí, consultar sistemas, aplicar regras e enviar informações para a equipe.
+
+No modelo self-hosted, o n8n roda em um servidor ou conta de nuvem sob controle da sua empresa. Sua equipe define quem acessa a instância e como o ambiente é operado. Quando um fluxo chama um serviço externo, como WhatsApp ou um provedor de IA, esse serviço recebe os dados necessários à integração. [Documentação oficial de hospedagem do n8n](https://docs.n8n.io/hosting/).
+
+</Section>
+
+<Section id="exemplos">
+
+## Onde as empresas usam o n8n
+
+<Cards>
+
+<Card>
+
+### Vendas e atendimento
+
+Um formulário recebe um contato, o fluxo registra a oportunidade no CRM e avisa a equipe comercial. Se ninguém assumir o contato no prazo combinado, o responsável recebe um alerta.
+
+</Card>
+
+<Card>
+
+### Pedidos e estoque
+
+Quando a loja recebe um pedido, o fluxo confere os dados e envia o pedido ao ERP. Divergências de SKU ou estoque vão para revisão antes de seguir.
+
+</Card>
+
+<Card>
+
+### Financeiro e logística
+
+Em horários definidos, o fluxo consulta pagamentos ou rastreios e sinaliza divergências. Cobranças ou outras ações sensíveis podem passar por aprovação humana antes do envio.
+
+</Card>
+
+</Cards>
+
+</Section>
+
+<Section>
+
+## Como a Avila Ops implanta
+
+1. **Mapeamos um processo real.** Definimos o gatilho, os sistemas envolvidos, quem aprova exceções e como medir o resultado.
+2. **Preparamos a infraestrutura.** Configuramos a instância, HTTPS, acessos e credenciais. Planejamos backups e restauração conforme a operação.
+3. **Construímos e testamos o primeiro fluxo.** Validamos dados, duplicidades e falhas de integração antes de ativá-lo em produção.
+4. **Entregamos a operação documentada.** A equipe recebe orientação sobre onde acompanhar execuções e como agir quando um fluxo falha. O suporte contínuo pode ser incluído no escopo.
+
+</Section>
+
+<Section>
+
+## Perguntas frequentes
+
+### Preciso ter um servidor?
+
+A instância pode rodar na infraestrutura existente ou em uma conta de nuvem da empresa. A escolha depende dos sistemas que precisam ser conectados, do volume e dos requisitos de acesso.
+
+### Preciso contratar uma licença?
+
+O n8n oferece diferentes edições para self-hosting. A escolha depende dos recursos e do modelo de uso. Avaliamos isso junto com o custo da infraestrutura e o escopo de implantação.
+
+### Posso começar com um único fluxo?
+
+Sim. Podemos começar por uma rotina repetitiva com início e fim claros. Medimos o resultado e usamos o que aprendemos para decidir quais processos vêm depois.
+
+</Section>
+
+<Section variant="s-faixa">
+
+## Qual rotina você quer automatizar primeiro?
+
+Conte onde o processo começa, quais sistemas a equipe usa e em que etapa o trabalho costuma travar.
+
+<Actions>
+
+[Solicitar implantação](/criar-meu-resumo/?interesse=automacao)
+
+</Actions>
+
+[Já usa a instância da Avila Ops? Acesse o painel do n8n](https://n8n.avilaops.com/).
+
+</Section>

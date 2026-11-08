@@ -1,0 +1,291 @@
+---
+import { Backpack, Check, ClipboardList, FileText, Mail, MapPin, Monitor, ShoppingBag, Smartphone, Truck } from 'lucide-react';
+
+interface Props {
+  product: 'erp' | 'lojas' | 'crm' | 'tms' | 'engops' | 'mail' | 'cms';
+  language?: 'pt-BR' | 'en-US';
+}
+
+const { product, language = 'pt-BR' } = Astro.props;
+const t = (pt: string, en: string) => language === 'en-US' ? en : pt;
+const titles = {
+  erp: t('Monte um pedido de venda', 'Build a sales order'),
+  lojas: t('Experimente a vitrine', 'Try the storefront'),
+  crm: t('Mova uma oportunidade no funil', 'Move a deal through the pipeline'),
+  tms: t('Acompanhe uma rota de entrega', 'Track a delivery route'),
+  engops: t('Confira o dossiê de uma OS', 'Review a service order file'),
+  mail: t('Responda pelo webmail', 'Reply from webmail'),
+  cms: t('Edite e veja a prévia da página', 'Edit and preview a page'),
+};
+const catalog = [
+  [t('Caderno A5', 'A5 notebook'), 24],
+  [t('Caneta técnica', 'Technical pen'), 16],
+  [t('Estojo de lona', 'Canvas pencil case'), 32],
+] as const;
+const stages = [t('Novo contato', 'New contact'), t('Em negociação', 'Negotiating'), t('Proposta enviada', 'Proposal sent')];
+const stops = [
+  { name: t('Centro de distribuição', 'Distribution center'), time: '08:00', state: t('Carga despachada', 'Load dispatched'), x: 40, y: 104 },
+  { name: t('Entrega no Centro', 'Downtown delivery'), time: '09:30', state: t('Entrega concluída', 'Delivery completed'), x: 158, y: 68 },
+  { name: t('Entrega na Zona Sul', 'Southside delivery'), time: '11:00', state: t('Próxima parada', 'Next stop'), x: 280, y: 102 },
+];
+const documents = [
+  [t('Ordem de serviço', 'Service order'), t('Versão 02 · recebida', 'Version 02 · received'), t('Conferir escopo e prazo antes de encaminhar para revisão.', 'Check scope and deadline before sending for review.')],
+  [t('Registro fotográfico', 'Photo record'), t('Versão 01 · recebido', 'Version 01 · received'), t('Fotos anexadas ao dossiê de exemplo.', 'Photos attached to the sample case file.')],
+  [t('Relatório de vistoria', 'Inspection report'), t('Pendente', 'Pending'), t('Próxima ação: anexar o relatório para completar o dossiê.', 'Next action: attach the report to complete the case file.')],
+];
+const messages = [
+  [t('Marina · Projetos', 'Marina · Projects'), t('Prazo da proposta', 'Proposal deadline'), t('Oi! Podemos revisar a proposta na quinta-feira de manhã?', 'Hi! Can we review the proposal on Thursday morning?')],
+  [t('Rafael · Compras', 'Rafael · Purchasing'), t('Catálogo atualizado', 'Updated catalog'), t('Bom dia! Pode me enviar a versão atualizada do catálogo?', 'Good morning! Can you send me the latest catalog?')],
+];
+const draftTitle = t('Uma oficina perto de você', 'A workshop near you');
+const draftText = t('Conheça nossos serviços e agende uma visita.', 'Explore our services and schedule a visit.');
+const price = (amount: number) => new Intl.NumberFormat(language, { style: 'currency', currency: 'BRL' }).format(amount);
+---
+
+<section class="product-demo" data-product-demo={product} lang={language} aria-label={titles[product]}>
+  <header class="sample-heading">
+    <span>{t('DEMONSTRAÇÃO INTERATIVA', 'INTERACTIVE DEMO')}</span>
+    <h2>{titles[product]}</h2>
+    <p>{t('Experimente com dados fictícios.', 'Try it with sample data.')}</p>
+  </header>
+
+  {product === 'erp' && (
+    <div class="order-sheet">
+      <div class="sheet-top"><ClipboardList size={20} aria-hidden="true" /><strong>{t('Pedido', 'Order')} #1042</strong><span>{t('Empresa Modelo', 'Sample Company')}</span></div>
+      <div class="order-lines">
+        {catalog.map(([name, amount]) => (
+          <label><input type="checkbox" data-price={amount} /><span>{name}</span><strong>{price(amount)}</strong></label>
+        ))}
+      </div>
+      <div class="sheet-total"><strong>{t('Total do pedido', 'Order total')}</strong><output data-total aria-live="polite">{price(0)}</output></div>
+    </div>
+  )}
+
+  {product === 'lojas' && (
+    <div class="store-grid">
+      <div class="store-image"><Backpack size={96} strokeWidth={1.25} aria-hidden="true" /></div>
+      <div class="store-info">
+        <span class="tag">{t('COLEÇÃO URBANA', 'URBAN COLLECTION')}</span>
+        <strong class="item-name">{t('Mochila urbana', 'Urban backpack')}</strong>
+        <span>{price(149)}</span>
+        <fieldset><legend>{t('Cor', 'Color')}</legend><label><input type="radio" name="demo-color" value="#315aa8" checked /> {t('Azul', 'Blue')}</label><label><input type="radio" name="demo-color" value="#43694c" /> {t('Verde', 'Green')}</label></fieldset>
+        <button type="button" data-add><ShoppingBag size={17} aria-hidden="true" />{t('Adicionar à sacola', 'Add to bag')}</button>
+        <output data-bag aria-live="polite" data-label={t('Itens na sacola', 'Items in bag')}>{t('Itens na sacola', 'Items in bag')} · 0</output>
+      </div>
+    </div>
+  )}
+
+  {product === 'crm' && (
+    <div class="pipeline">
+      {stages.map((stage, i) => (
+        <section class="pipeline-column" data-stage>
+          <h3>{stage}</h3>
+          {i === 0 && <div class="deal" data-deal><strong>{t('Studio Horizonte', 'Horizon Studio')}</strong><span>{t('Projeto de loja', 'Online store project')}</span><button type="button" data-move data-next={t('Avançar etapa', 'Advance stage')} data-reset={t('Voltar ao início', 'Return to start')}>{t('Avançar etapa', 'Advance stage')}</button></div>}
+        </section>
+      ))}
+      <output class="sr-only" data-stage-status aria-live="polite"></output>
+    </div>
+  )}
+
+  {product === 'tms' && (
+    <div class="route-layout">
+      <div class="route-map">
+        <svg viewBox="0 0 320 144" aria-hidden="true">
+          <path d="M0 30h320M0 74h320M0 118h320M48 0v144M120 0v144M200 0v144M272 0v144" fill="none" stroke="currentColor" opacity=".15"/>
+          <path d="M40 104H104V68H216V102H280" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 5"/>
+          {stops.map(({x,y}, i) => <circle data-marker cx={x} cy={y} r={i === 0 ? 9 : 5} fill="var(--accent)" />)}
+        </svg>
+        <span class="tag"><Truck size={16} aria-hidden="true" /> {t('Rota', 'Route')} 03</span>
+      </div>
+      <div class="route-stops" role="group" aria-label={t('Paradas da rota', 'Route stops')}>
+        {stops.map(({name,time,state}, i) => <button type="button" data-stop aria-pressed={i === 0}><MapPin size={17} aria-hidden="true" /><span><strong>{name}</strong><small>{time} · {state}</small></span></button>)}
+      </div>
+    </div>
+  )}
+
+  {product === 'engops' && (
+    <div class="case-file">
+      <div class="sheet-top"><FileText size={20} aria-hidden="true" /><strong>OS #2048</strong><span>{t('2 de 3 documentos', '2 of 3 documents')}</span></div>
+      <progress value="2" max="3" aria-label={t('Documentos recebidos', 'Documents received')}></progress>
+      {documents.map(([name, state, note]) => <details><summary><strong>{name}</strong><span>{state}</span></summary><p>{note}</p></details>)}
+    </div>
+  )}
+
+  {product === 'mail' && (
+    <div class="mail-layout">
+      <div class="inbox-list" role="group" aria-label={t('Caixa de entrada', 'Inbox')}>
+        {messages.map(([from,subject], i) => <button type="button" data-message aria-pressed={i === 0}><Mail size={17} aria-hidden="true" /><span><strong>{subject}</strong><small>{from}</small></span></button>)}
+      </div>
+      <div class="mail-reading">
+        {messages.map(([from,subject,body], i) => <div data-reading hidden={i !== 0}>
+          <h3>{subject}</h3><small>{from}</small><p>{body}</p>
+          <label>{t('Sua resposta', 'Your reply')}<textarea rows="2" data-reply placeholder={t('Escreva uma resposta de exemplo', 'Write a sample reply')}></textarea></label>
+          <button type="button" data-save disabled>{t('Salvar rascunho', 'Save draft')}</button>
+          <output data-draft aria-live="polite" hidden><Check size={16} aria-hidden="true" /> {t('Rascunho salvo nesta demonstração.', 'Draft saved in this demo.')}</output>
+        </div>)}
+      </div>
+    </div>
+  )}
+
+  {product === 'cms' && (
+    <div class="editor-layout">
+      <div class="editor-fields">
+        <label>{t('Título', 'Title')}<input type="text" value={draftTitle} maxlength="65" data-editor-title /></label>
+        <label>{t('Descrição', 'Description')}<textarea rows="3" maxlength="140" data-editor-copy>{draftText}</textarea></label>
+        <button type="button" data-device aria-pressed="false"><Smartphone size={16} aria-hidden="true" />{t('Prévia de celular', 'Mobile preview')}</button>
+      </div>
+      <div class="editor-preview" data-preview>
+        <div class="preview-bar"><Monitor size={16} aria-hidden="true" />{t('Prévia', 'Preview')}</div>
+        <div class="preview-page"><span class="tag">{t('SUA MARCA', 'YOUR BRAND')}</span><strong data-preview-title>{draftTitle}</strong><p data-preview-copy>{draftText}</p></div>
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-product-demo]')) {
+    const get = <T extends HTMLElement = HTMLElement>(selector: string) => demo.querySelector<T>(selector)!;
+    const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...demo.querySelectorAll<T>(selector)];
+    switch (demo.dataset.productDemo) {
+      case 'erp': {
+        const prices = all<HTMLInputElement>('[data-price]');
+        const currency = new Intl.NumberFormat(demo.lang, { style: 'currency', currency: 'BRL' });
+        demo.addEventListener('change', () => {
+          const total = prices.reduce((sum, item) => sum + (item.checked ? Number(item.dataset.price) : 0), 0);
+          get('[data-total]').textContent = currency.format(total);
+        });
+        break;
+      }
+      case 'lojas': {
+        let count = 0;
+        demo.addEventListener('change', (event) => {
+          get('.store-image').style.color = (event.target as HTMLInputElement).value;
+        });
+        get('[data-add]').addEventListener('click', () => {
+          const bag = get('[data-bag]');
+          count += 1;
+          bag.textContent = bag.dataset.label + ' · ' + count;
+        });
+        break;
+      }
+      case 'crm': {
+        const columns = all('[data-stage]');
+        const deal = get('[data-deal]');
+        const button = get('[data-move]');
+        let stage = 0;
+        button.addEventListener('click', () => {
+          stage = (stage + 1) % columns.length;
+          columns[stage].append(deal);
+          button.textContent = (stage === columns.length - 1 ? button.dataset.reset : button.dataset.next) ?? '';
+          button.focus();
+          get('[data-stage-status]').textContent = columns[stage].querySelector('h3')?.textContent ?? '';
+        });
+        break;
+      }
+      case 'tms': {
+        const stops = all('[data-stop]');
+        const markers = demo.querySelectorAll('circle[data-marker]');
+        stops.forEach((stop, selected) => {
+          stop.addEventListener('click', () => {
+            stops.forEach((item, i) => item.setAttribute('aria-pressed', String(i === selected)));
+            markers.forEach((marker, i) => marker.setAttribute('r', i === selected ? '9' : '5'));
+          });
+        });
+        break;
+      }
+      case 'mail': {
+        const messages = all('[data-message]');
+        const readings = all('[data-reading]');
+        messages.forEach((message, selected) => {
+          message.addEventListener('click', () => {
+            messages.forEach((item, i) => item.setAttribute('aria-pressed', String(i === selected)));
+            readings.forEach((item, i) => { item.hidden = i !== selected; });
+          });
+        });
+        readings.forEach((reading) => {
+          const reply = reading.querySelector<HTMLTextAreaElement>('[data-reply]')!;
+          const save = reading.querySelector<HTMLButtonElement>('[data-save]')!;
+          const draft = reading.querySelector<HTMLOutputElement>('[data-draft]')!;
+          reply.addEventListener('input', () => {
+            save.disabled = reply.value.trim() === '';
+            draft.hidden = true;
+          });
+          save.addEventListener('click', () => { draft.hidden = false; });
+        });
+        break;
+      }
+      case 'cms': {
+        const title = get<HTMLInputElement>('[data-editor-title]');
+        const copy = get<HTMLTextAreaElement>('[data-editor-copy]');
+        title.addEventListener('input', () => { get('[data-preview-title]').textContent = title.value; });
+        copy.addEventListener('input', () => { get('[data-preview-copy]').textContent = copy.value; });
+        const button = get('[data-device]');
+        button.addEventListener('click', () => {
+          button.setAttribute('aria-pressed', String(get('[data-preview]').classList.toggle('phone')));
+        });
+        break;
+      }
+    }
+  }
+</script>
+
+<style>
+  .product-demo { padding: clamp(1rem, 4vw, 2rem); margin-block: 2rem 3rem; border: 1px solid var(--line); border-radius: 20px; background: var(--soft); overflow-wrap: anywhere; }
+  .product-demo [hidden] { display: none; }
+  .product-demo .sample-heading { margin-bottom: 1.25rem; }
+  .product-demo .sample-heading span, .tag { font-size: .72rem; font-weight: 750; letter-spacing: .08em; color: var(--muted); }
+  .product-demo .sample-heading h2 { margin: .3rem 0; font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.2; }
+  .product-demo p { margin: .4rem 0; font-size: .94rem; }
+  .product-demo button { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; border: 1px solid var(--line); border-radius: .55rem; padding: .45rem .7rem; background: white; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 700; text-align: left; cursor: pointer; }
+  .product-demo button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+  .product-demo button:disabled { opacity: .55; cursor: default; }
+  .product-demo button:focus-visible, .product-demo summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .product-demo svg { flex: none; }
+  .order-sheet, .case-file, .mail-reading, .editor-preview { min-width: 0; background: white; border: 1px solid var(--line); border-radius: .85rem; }
+  .sheet-top, .sheet-total { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; padding: .85rem; }
+  .sheet-top span, .sheet-total output { margin-inline-start: auto; }
+  .sheet-total output { font-weight: 800; color: var(--accent); }
+  .order-lines label { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .55rem; min-height: 48px; padding: .55rem .85rem; border-block-start: 1px solid var(--line); cursor: pointer; }
+  .sheet-total { border-block-start: 1px solid var(--line); }
+  .product-demo input[type='checkbox'], .product-demo input[type='radio'] { accent-color: var(--accent); }
+  .store-grid, .route-layout, .mail-layout, .editor-layout { display: grid; gap: 1rem; }
+  .store-image { display: grid; place-items: center; min-height: 170px; color: #315aa8; border-radius: 1rem; background: #eaf0ff; transition: color .25s; }
+  .store-info, .editor-fields { display: grid; align-content: start; justify-items: start; gap: .6rem; }
+  .store-info fieldset { margin: 0; padding: 0; border: 0; }
+  .store-info fieldset label { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; margin-inline-end: .5rem; }
+  .item-name { font-size: 1.4rem; }
+  .pipeline { display: grid; gap: .65rem; }
+  .pipeline-column { min-width: 0; padding: .65rem; border: 1px dashed var(--line); border-radius: .7rem; }
+  .product-demo h3 { margin: 0 0 .5rem; font-size: .95rem; }
+  .deal { display: grid; gap: .35rem; padding: .65rem; border-inline-start: 3px solid var(--accent); border-radius: .5rem; background: white; }
+  .deal button { justify-self: start; }
+  .deal span, .case-file summary span, .product-demo small, .product-demo output { font-size: .82rem; }
+  .route-map { display: grid; align-content: center; background: white; border: 1px solid var(--line); border-radius: .9rem; padding: .7rem; color: var(--muted); }
+  .route-map svg:not(.tag svg) { width: 100%; }
+  .route-map .tag { display: flex; align-items: center; gap: .35rem; padding-inline: .3rem; }
+  .route-stops, .inbox-list { display: grid; align-content: start; gap: .4rem; }
+  .route-stops span, .inbox-list span { display: grid; }
+  .case-file { padding: .35rem .85rem .85rem; }
+  .case-file .sheet-top { padding-inline: 0; }
+  .case-file progress { width: 100%; accent-color: var(--accent); }
+  .case-file details { border-block-end: 1px solid var(--line); }
+  .case-file summary { padding: .75rem .15rem; cursor: pointer; }
+  .case-file summary span { margin-inline-start: .45rem; color: var(--muted); }
+  .mail-reading { padding: .85rem; }
+  .product-demo label:has(textarea), .editor-fields label { display: grid; gap: .25rem; width: 100%; font-size: .86rem; font-weight: 650; }
+  .product-demo textarea, .editor-fields input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: .45rem; padding: .5rem; font: inherit; }
+  .mail-reading button, .mail-reading output { margin-top: .55rem; }
+  .mail-reading output:not([hidden]) { display: flex; align-items: center; gap: .35rem; }
+  .editor-preview { width: 100%; justify-self: center; transition: width .25s; }
+  .editor-preview.phone { width: min(100%, 200px); }
+  .preview-bar { display: flex; gap: .45rem; align-items: center; border-block-end: 1px solid var(--line); padding: .55rem; color: var(--muted); font-size: .8rem; }
+  .preview-page { display: grid; gap: .45rem; padding: 1rem; }
+  .preview-page strong { font-size: clamp(1.2rem, 3vw, 1.65rem); line-height: 1.15; }
+  .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  @media (min-width: 680px) {
+    .store-grid, .route-layout, .editor-layout { grid-template-columns: 1fr 1fr; }
+    .mail-layout { grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr); }
+    .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .store-image, .editor-preview { transition: none; } }
+</style>

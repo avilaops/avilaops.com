@@ -1,19 +1,17 @@
 ---
 import { Bell, ClipboardCheck, Database, GitBranch, Play, Webhook } from 'lucide-react';
-import { productDemos, type DemoProduct } from '../../data/product-demos';
 
 interface Props {
   language?: 'pt-BR' | 'en-US';
-  product?: DemoProduct;
 }
 
-const { language = 'pt-BR', product } = Astro.props;
+const { language = 'pt-BR' } = Astro.props;
 const english = language === 'en-US';
 const labels = english
   ? { title: 'Watch a workflow run', demo: 'SIMULATION', choices: 'Workflow examples', run: 'Run workflow', running: 'Running the simulation…', complete: 'Simulation complete.' }
   : { title: 'Veja um fluxo em ação', demo: 'SIMULAÇÃO', choices: 'Exemplos de fluxos', run: 'Executar fluxo', running: 'Simulação em andamento…', complete: 'Simulação concluída.' };
 
-const n8nScenarios = english
+const scenarios = english
   ? [
       {
         label: 'New lead',
@@ -54,8 +52,6 @@ const n8nScenarios = english
         result: 'Solicitação de reembolso encaminhada para aprovação humana.',
       },
     ];
-
-const scenarios = product ? productDemos[product][language] : n8nScenarios;
 
 const icons = [
   [Webhook, GitBranch, Database, Bell],

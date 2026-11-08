@@ -2,6 +2,25 @@
 import { Pause, Play } from 'lucide-react';
 import { railApplications } from '../../data/site';
 import { icons } from './icons';
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+const english = Astro.props.language === 'en-US';
+const labels = english
+  ? {
+      region: 'Applications and integrations',
+      carousel: 'carousel',
+      caption: 'ONE COMPANY. CONNECTED POSSIBILITIES.',
+      pause: 'Pause application strip',
+      resume: 'Resume application strip',
+    }
+  : {
+      region: 'Aplicações e integrações',
+      carousel: 'carrossel',
+      caption: 'UMA EMPRESA. POSSIBILIDADES CONECTADAS.',
+      pause: 'Pausar faixa de aplicações',
+      resume: 'Retomar faixa de aplicações',
+    };
 const applications = railApplications.map((application) => ({
   ...application,
   Icon: icons[application.icon],
@@ -9,16 +28,15 @@ const applications = railApplications.map((application) => ({
 ---
 
 <product-carousel class="product-rail product-carousel">
-  <section
-    aria-label="Aplicações e integrações"
-    aria-roledescription="carrossel"
-  >
+  <section aria-label={labels.region} aria-roledescription={labels.carousel}>
     <div class="container rail-heading">
-      <p>UMA EMPRESA. POSSIBILIDADES CONECTADAS.</p>
+      <p>{labels.caption}</p>
       <button
         class="rail-toggle"
         type="button"
-        aria-label="Pausar faixa de aplicações"
+        aria-label={labels.pause}
+        data-pause-label={labels.pause}
+        data-resume-label={labels.resume}
         aria-pressed="false"
         aria-controls="applications-track"
         hidden
@@ -36,7 +54,20 @@ const applications = railApplications.map((application) => ({
           >
             {applications.map((application) => (
               <li>
-                <a href={application.href} tabindex={copy ? -1 : undefined}>
+                <a
+                  href={application.href}
+                  tabindex={copy ? -1 : undefined}
+                  hreflang={
+                    english && application.href.startsWith('/')
+                      ? 'pt-BR'
+                      : undefined
+                  }
+                  title={
+                    english && application.href.startsWith('/')
+                      ? 'Product page in Portuguese'
+                      : undefined
+                  }
+                >
                   {application.image ? (
                     <img
                       src={application.image}
@@ -85,7 +116,8 @@ const applications = railApplications.map((application) => ({
         toggle.setAttribute('aria-pressed', String(paused));
         toggle.setAttribute(
           'aria-label',
-          paused ? 'Retomar faixa de aplicações' : 'Pausar faixa de aplicações',
+          (paused ? toggle.dataset.resumeLabel : toggle.dataset.pauseLabel) ??
+            '',
         );
       };
       toggle.addEventListener(

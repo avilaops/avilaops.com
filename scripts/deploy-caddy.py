@@ -29,7 +29,9 @@ with tarfile.open(archive, 'w:gz') as tar:
     for item in root.iterdir():
         tar.add(item, arcname=item.name)
 digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-remote_archive = '/tmp/' + archive.name
+staging = '/var/www/.avilaops-site-deploy'
+subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', 'applications', 'install -d -m 700 ' + staging], check=True)
+remote_archive = staging + '/' + archive.name
 subprocess.run(['scp', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', str(archive), 'applications:' + remote_archive], check=True)
 remote = '''
 import hashlib, json, os, re, shutil, subprocess, tarfile
@@ -42,6 +44,7 @@ release = Path('/var/www') / tag
 release.mkdir(exist_ok=False)
 with tarfile.open(archive) as tar:
     tar.extractall(release, filter='data')
+archive.unlink()
 for relative in ['index.html','en/index.html','en/brand/index.html','marca/index.html']:
     if not (release / relative).is_file(): raise RuntimeError('Missing page: ' + relative)
 caddy = Path('/etc/caddy/Caddyfile')

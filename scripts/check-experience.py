@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
-from browser_site import use_built_site
+from browser_site import use_built_site, wait_for_condition
 
 origin = os.environ.get('DESIGN_ORIGIN', 'http://127.0.0.1:3000')
 output = Path('reports/design')
@@ -31,7 +31,7 @@ with sync_playwright() as p:
             href = toc.locator('nav a').first.get_attribute('href')
             toc.locator('nav a').first.click()
             assert not toc.evaluate('(el) => el.open')
-            page.wait_for_function('''id => {
+            wait_for_condition(page, '''id => {
                 const target = document.getElementById(id);
                 const top = target.getBoundingClientRect().top;
                 const bottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
@@ -45,7 +45,7 @@ with sync_playwright() as p:
                 const box = document.querySelector('.reading-content').getBoundingClientRect();
                 window.scrollTo(0, box.top + scrollY + box.height - innerHeight);
             }''')
-            page.wait_for_function('document.querySelector(".reading-progress").value >= 95')
+            wait_for_condition(page, 'document.querySelector(".reading-progress").value >= 95')
         assert abs(page.locator('.site-header').bounding_box()['y']) <= 1
         assert page.locator('.site-header').evaluate('(el) => el.classList.contains("is-scrolled")')
         assert page.locator('.reading-progress').evaluate('(el) => el.value > 0')
@@ -62,14 +62,14 @@ with sync_playwright() as p:
             page.keyboard.press('Escape')
             assert abs(page.evaluate('window.scrollY') - previous_scroll) < 3
         click_fixed(page.get_by_role('link', name='Voltar ao início do artigo'))
-        page.wait_for_function('window.scrollY < 150')
+        wait_for_condition(page, 'window.scrollY < 150')
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         checks.append(f'Reading navigation at {width}px')
 
     page.set_viewport_size({'width': 760, 'height': 920})
     page.goto(origin + '/blog/?q=whatsapp&tema=Vendas&mostrar=24&utm_source=teste', wait_until='networkidle')
     search = page.get_by_role('searchbox', name='Buscar na biblioteca')
-    page.wait_for_function('document.getElementById("content-search").value === "whatsapp"')
+    wait_for_condition(page, 'document.getElementById("content-search").value === "whatsapp"')
     assert page.get_by_role('button', name='Vendas', exact=True).get_attribute('aria-pressed') == 'true'
     assert 0 < page.locator('.resource-card').count() <= 24
     page.get_by_role('button', name='Limpar filtros', exact=True).click()
@@ -80,10 +80,10 @@ with sync_playwright() as p:
     page.get_by_role('button', name='Vendas', exact=True).click()
     assert parse_qs(urlparse(page.url).query)['tema'] == ['Vendas']
     page.go_back()
-    page.wait_for_function('document.querySelector(".category-filters button[aria-pressed=true]").textContent.startsWith("Todos")')
+    wait_for_condition(page, 'document.querySelector(".category-filters button[aria-pressed=true]").textContent.startsWith("Todos")')
     assert search.input_value() == 'whatsapp'
     page.go_forward()
-    page.wait_for_function('document.querySelector(".category-filters button[aria-pressed=true]").textContent.startsWith("Vendas")')
+    wait_for_condition(page, 'document.querySelector(".category-filters button[aria-pressed=true]").textContent.startsWith("Vendas")')
     page.reload(wait_until='networkidle')
     assert search.input_value() == 'whatsapp'
     assert page.get_by_role('button', name='Vendas', exact=True).get_attribute('aria-pressed') == 'true'
@@ -92,7 +92,7 @@ with sync_playwright() as p:
     assert page.locator('.resource-card').count() == 24
     assert parse_qs(urlparse(page.url).query)['mostrar'] == ['24']
     page.reload(wait_until='networkidle')
-    page.wait_for_function('document.querySelectorAll(".resource-card").length === 24')
+    wait_for_condition(page, 'document.querySelectorAll(".resource-card").length === 24')
     search.fill('atendimento whatsapp')
     assert page.locator('.resource-card').count() > 0
     page.screenshot(path=str(output / 'library-shared-search-760.png'), full_page=True)

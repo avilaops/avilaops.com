@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from browser_site import use_built_site
+from browser_site import use_built_site, wait_for_condition
 
 origin = os.environ.get('DESIGN_ORIGIN', 'http://127.0.0.1:3000')
 output = Path('reports/design')
@@ -18,7 +18,7 @@ with sync_playwright() as p:
         for route in ['/', '/servicos/', '/blog/', '/contato/', '/crm/', '/blog/abertura-caiu-o-que-investigar/', '/blog/pagina/2/', '/guias/ia/prompts-para-ia/']:
             response = page.goto(origin + route, wait_until='networkidle', timeout=90000)
             page.locator('img').evaluate_all("imgs => imgs.forEach(i => i.loading = 'eager')")
-            page.wait_for_function('Array.from(document.images).every(i => i.complete)')
+            wait_for_condition(page, 'Array.from(document.images).every(i => i.complete)')
             data = page.evaluate('''() => ({
                 overflow: document.documentElement.scrollWidth > innerWidth,
                 brokenImages: Array.from(document.images).filter(i => !i.naturalWidth).map(i => i.currentSrc),

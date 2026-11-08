@@ -1,8 +1,18 @@
 """Optionally serve the real static build through Playwright request interception."""
 import mimetypes
 import os
+import time
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+
+def wait_for_condition(page, expression, arg=None, timeout=30000):
+    """Poll through the debugger, without requiring unsafe-eval in the site's CSP."""
+    deadline = time.monotonic() + timeout / 1000
+    while time.monotonic() < deadline:
+        if page.evaluate(expression, arg):
+            return
+        time.sleep(0.05)
+    raise TimeoutError('Browser condition timed out: ' + expression)
 
 def use_built_site(page, origin):
     if os.environ.get('DESIGN_STATIC_DIST') != '1':

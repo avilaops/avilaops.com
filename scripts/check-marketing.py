@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
-from browser_site import use_built_site
+from browser_site import use_built_site, wait_for_condition
 
 origin = os.environ.get('DESIGN_ORIGIN', 'http://127.0.0.1:3000')
 errors = []
@@ -22,7 +22,7 @@ with sync_playwright() as p:
         assert page.get_by_role('link', name='Descrever meu projeto').first.get_attribute('href') == '/criar-meu-resumo/'
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         page.goto(origin + '/criar-meu-resumo/?interesse=crm', wait_until='networkidle')
-        page.wait_for_function('document.querySelector("select[name=solution]").value === "crm"')
+        wait_for_condition(page, 'document.querySelector("select[name=solution]").value === "crm"')
         page.locator('[name=name]').fill('Pessoa Teste')
         page.locator('[name=company]').fill('Empresa Teste')
         assert page.locator('form :required').count() == 3

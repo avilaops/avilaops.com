@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
-from browser_site import use_built_site
+from browser_site import use_built_site, wait_for_condition
 
 origin = os.environ.get('DESIGN_ORIGIN', 'http://127.0.0.1:3000')
 errors = []
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     suggestion.wait_for()
     assert page.url == origin + '/'
     page.evaluate('window.scrollTo(0, 650)')
-    page.wait_for_function('document.querySelector(".site-header").classList.contains("is-scrolled")')
+    wait_for_condition(page, 'document.querySelector(".site-header").classList.contains("is-scrolled")')
     box = suggestion.bounding_box()
     assert box['y'] > 100 and box['y'] + box['height'] <= 900
     page.get_by_role('button', name='Dismiss language suggestion').click()

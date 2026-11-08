@@ -87,7 +87,7 @@ with sync_playwright() as p:
     assert 'wa.me/' in page.evaluate('window.__preparedWhatsApp')
     page.goto(origin+'/en/guias/ia/prompts-para-ia/',wait_until='networkidle')
     page.locator('[data-copy-code]').first.click()
-    assert page.locator('[data-copy-code]').first.inner_text()=='Copied!'
+    wait_for_condition(page, 'document.querySelector("[data-copy-code]").textContent.trim() === "Copied!"')
     assert 'Transform this image' in page.evaluate('navigator.clipboard.readText()')
     page.goto(origin+'/en/',wait_until='networkidle')
     page.mouse.move(0,0)

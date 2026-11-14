@@ -7,11 +7,15 @@
 | `/sitemap-paginas.xml` | Páginas comerciais e legais | 100 URLs |
 | `/sitemap-posts.xml` | Artigos | 746 URLs |
 | `/sitemap-categorias.xml` | Listagens, categorias e paginação | 174 URLs |
-| `/sitemap-imagens.xml` | Páginas com uma imagem local existente | 1.018 URLs e imagens |
+| `/sitemap-imagens.xml` | Imagens locais existentes, agrupadas por página | Inventário completo calculado no build |
 
-Os três primeiros filhos preservam as mesmas 1.020 URLs canônicas do sitemap público anterior. Os vínculos `pt-BR`, `en-US` e `x-default` permanecem nos filhos HTML, com 3.060 relações. O filho de imagens mantém o mesmo inventário anterior.
+Os três primeiros filhos preservam as mesmas 1.020 URLs canônicas do sitemap público anterior. Os vínculos `pt-BR`, `en-US` e `x-default` permanecem nos filhos HTML, com 3.060 relações. O filho de imagens preserva as referências anteriores e acrescenta as outras imagens efetivamente referenciadas pelas páginas publicadas.
 
-`src/lib/sitemap.ts` concentra a serialização e os filtros. Uma página entra somente quando sua canônica corresponde à sua própria rota interna indexável. Rotas de demonstração, 404, API, painel, assets, canônicas externas, aliases e entradas duplicadas ficam de fora. As traduções precisam existir no mesmo inventário. Imagens precisam usar o domínio do site, uma extensão de imagem e um arquivo real em `static/`; a verificação de arquivos ocorre durante o build.
+`src/lib/sitemap.ts` concentra a serialização e os filtros. Uma página entra somente quando sua canônica corresponde à sua própria rota interna indexável. Rotas de demonstração, 404, API, painel, assets, canônicas externas, aliases e entradas duplicadas ficam de fora. As traduções precisam existir no mesmo inventário. Imagens precisam usar o domínio do site, uma extensão de imagem e um arquivo real no site publicado; a verificação de arquivos ocorre durante o build.
+
+`scripts/image-sitemap.mjs` completa o sitemap no hook `astro:build:done`, lendo o HTML gerado das páginas já presentes nos três sitemaps HTML. Reúne `img`, variantes de `srcset`, Open Graph, Twitter e referências de imagens em JSON-LD. O `contentUrl` de um ImageObject identifica o arquivo; seu `url` pode identificar uma página de apresentação e não é tratado como arquivo quando há `contentUrl`. Os arquivos originais do sitemap permanecem como referências iniciais.
+
+Cada página recebe vários elementos `image:image`, com deduplicação por URL e somente `image:loc`. O limite de 1.000 imagens por página é validado; excedê-lo interrompe o build em vez de omitir imagens silenciosamente. Tags depreciadas de título, legenda e licença não são adicionadas ao XML. A geração também rejeita arquivos ausentes, imagens de rotas privadas, caminhos que escapem de `dist`, páginas sem canônica correspondente e diretivas que impeçam indexação.
 
 Os XMLs usam indentação, namespaces próprios para HTML e imagens e escape de entidades. `/sitemap.css` oferece títulos e separação visual no navegador por meio de CSS para XML, sem XSLT ou JavaScript. A representação continua sendo XML de sitemap. O índice e os quatro rótulos foram verificados no Brave.
 
@@ -19,7 +23,9 @@ Ferramentas que consumiam diretamente todos os `<loc>` de `/sitemap.xml` precisa
 
 ## Verificação • 14/11/2026
 
-Os testes de `tests/sitemap.test.ts` verificam descoberta dos filhos, partição, rejeição de URLs legadas e assets, hreflang existente, imagens locais e entidades XML. Os cinco testes falharam com a implementação vazia antes de passar com a implementação real. A suíte completa passou com 59 testes e `npm run check` terminou com zero erros, avisos ou hints. Os cinco documentos gerados também foram lidos por um parser XML real.
+Na organização inicial, os testes de `tests/sitemap.test.ts` verificaram descoberta dos filhos, partição, rejeição de URLs legadas e assets, hreflang existente, imagens locais e entidades XML. Os cinco testes falharam com a implementação vazia antes de passar com a implementação real. A suíte completa daquele momento passou com 59 testes e `npm run check` terminou com zero erros, avisos ou hints. Os cinco documentos gerados também foram lidos por um parser XML real.
+
+A ampliação para várias imagens acrescenta testes de deduplicação, limite por página e geração completa pelo hook, em `tests/image-sitemap-build.test.ts`. Os testes usam HTML com componentes já renderizados, metadados, URLs escapadas, strings de scripts, srcset com data URI e vírgulas, além de arquivos temporários para verificar existência e contenção no diretório de saída. A auditoria que motivou a ampliação conferiu 1.011 URLs de imagens e encontrou 540 fora do sitemap original, embora acessíveis aos buscadores.
 
 O inventário foi comparado literalmente às 1.020 URLs verificadas em produção no relatório `reports/search-console-redirects/sitemap-after.json` do checkout principal: nenhuma adição e nenhuma exclusão. Evidências desta tarefa ficam em `reports/sitemap/`, diretório ignorado pelo Git. A publicação e o build integrado são coordenados pela alteração principal de SEO.
 

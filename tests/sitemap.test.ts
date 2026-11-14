@@ -139,3 +139,40 @@ test('page locations escape ampersands without changing the canonical route', ()
   assert.match(xml, /<loc>https:\/\/avilaops.com\/a&amp;b\/<\/loc>/);
   assert.doesNotMatch(xml, /<loc>[^<]*&(?!amp;)/);
 });
+
+test('image sitemap includes every valid image on a page once and rejects private files', () => {
+  const xml = renderSitemap(
+    [
+      {
+        ...page('/crm'),
+        images: [
+          '/og-default.png',
+          origin + '/screen.webp?size=2&crop=center',
+          '/screen.webp?size=2&crop=center',
+          '/missing.webp',
+          '/painel/private.png',
+          'https://other.example/photo.jpg',
+        ],
+      },
+    ],
+    'sitemap-imagens',
+    origin,
+    (path) =>
+      ['/og-default.png', '/screen.webp', '/painel/private.png'].includes(path),
+  );
+  assert.equal((xml.match(/<url>/g) ?? []).length, 1);
+  assert.equal((xml.match(/<image:image>/g) ?? []).length, 2);
+  assert.match(xml, /screen\.webp\?size=2&amp;crop=center/);
+  assert.doesNotMatch(xml, /private|missing|other\.example/);
+});
+
+test('a page exceeding the Google image limit fails instead of silently dropping images', () => {
+  const entry = {
+    ...page('/gallery', 'landing', { image: '' }),
+    images: Array.from({ length: 1001 }, (_, i) => `/image-${i}.webp`),
+  };
+  assert.throws(
+    () => renderSitemap([entry], 'sitemap-imagens', origin, () => true),
+    /1000/,
+  );
+});

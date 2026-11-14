@@ -4,13 +4,16 @@ import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 import ts from 'typescript';
 import { createConsentController } from '../src/lib/consent.ts';
+import { createMicrosoftUet, MICROSOFT_UET_ID } from '../src/lib/microsoft-uet.ts';
 
 test('um GTM já inicializado não recebe uma segunda visita ao conectar a CMP', () => {
   const component = readFileSync(new URL('../src/components/layout/CookiePreferences.astro', import.meta.url), 'utf8');
-  const source = component.split('<script>')[1].split('</script>')[0].replace(/^\s*import .*;\s*$/m, '');
+  const source = component.split('<script>')[1].split('</script>')[0].replace(/^\s*import .*;\s*$/gm, '');
   const context = {
     exports: {},
     createConsentController,
+    createMicrosoftUet,
+    MICROSOFT_UET_ID,
     window: {
       dataLayer: [{ event: 'gtm.js' }],
       google_tag_manager: { 'GTM-MTG7CHVV': {} },

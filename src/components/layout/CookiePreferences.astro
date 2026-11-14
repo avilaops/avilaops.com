@@ -8,6 +8,7 @@ const { language = 'pt-BR' } = Astro.props;
 
 <script>
   import { createConsentController } from '../../lib/consent';
+  import { createMicrosoftUet, MICROSOFT_UET_ID } from '../../lib/microsoft-uet';
 
   interface ConsentApi {
     APIReady: boolean;
@@ -20,6 +21,8 @@ const { language = 'pt-BR' } = Astro.props;
       google_tag_manager?: Record<string, unknown>;
       zaraz?: { consent?: ConsentApi };
       'ga-disable-G-T7DZ51MVZK'?: boolean;
+      uetq?: { push: (...args: unknown[]) => unknown };
+      UET?: new (options: Record<string, unknown>) => { push: (...args: unknown[]) => unknown };
     }
   }
 
@@ -28,6 +31,32 @@ const { language = 'pt-BR' } = Astro.props;
     location.hostname,
   );
   if (enabled) window['ga-disable-G-T7DZ51MVZK'] = true;
+  const uetPush = (...args: unknown[]) => {
+    const queue = (window.uetq ||= [] as unknown[]);
+    queue.push(...args);
+  };
+  const microsoft = createMicrosoftUet({
+    enabled,
+    push: uetPush,
+    load() {
+      if (document.getElementById('avila-microsoft-uet')) return;
+      const script = document.createElement('script');
+      script.id = 'avila-microsoft-uet';
+      script.async = true;
+      script.src = `https://bat.bing.net/bat.js?ti=${MICROSOFT_UET_ID}`;
+      script.onload = () => {
+        if (!window.UET) return;
+        window.uetq = new window.UET({
+          ti: MICROSOFT_UET_ID,
+          q: window.uetq,
+          ts: Date.now(),
+          enableAutoSpaTracking: false,
+        });
+        uetPush('pageLoad');
+      };
+      document.head.append(script);
+    },
+  });
   const push = (event: Record<string, unknown>) => {
     if (event.event === 'avila_consent_update') {
       window['ga-disable-G-T7DZ51MVZK'] =
@@ -72,7 +101,7 @@ const { language = 'pt-BR' } = Astro.props;
       ];
       for (const name of names) {
         const analytics = /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name);
-        const advertising = /^_gcl(?:_|$)/.test(name);
+        const advertising = /^_gcl(?:_|$)|^_uet(?:vid|sid)$|^_cl(?:ck|sk)$/.test(name);
         if (!(
           (analytics && !choice.analytics) ||
           (advertising && !choice.marketing)
@@ -88,6 +117,7 @@ const { language = 'pt-BR' } = Astro.props;
     const api = window.zaraz?.consent;
     if (!enabled || !api?.APIReady) return;
     const choices = api.getAll();
+    microsoft.apply(choices.marketing === true);
     measurement.apply({
       analytics: choices.analytics,
       marketing: choices.marketing,

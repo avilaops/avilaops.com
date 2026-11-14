@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "consultar-conteudo-avila-ops",
+      "type": "skill-md",
+      "description": "Consulte fontes públicas da Avila Ops para responder sobre software sob medida, produtos, integrações e parcerias, ou localizar um artigo do site. Use para pesquisa e orientação comercial sobre a Avila Ops.",
+      "url": "/.well-known/agent-skills/consultar-conteudo-avila-ops/SKILL.md",
+      "digest": "sha256:266310ff916002dd7d25bfb832ad0405cf9fe80ac86d4821588a461b064b160e"
+    }
+  ]
+}

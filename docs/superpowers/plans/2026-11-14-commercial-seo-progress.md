@@ -14,3 +14,7 @@ Decisão: usar Service para a contratação das aplicações; Google exige preç
 - Tarefa 4 • pendente.
 
 Decisão de integração: os scripts de verificação e a preparação de redirects agora percorrem os filhos do índice. Imagens recebem nomes a partir de descrições verificadas, sem inferir novos créditos ou licenças. Os 5 slugs históricos de Bereta conferidos estão fora do sitemap atual; 5 produtos presentes retornaram 200. App e PK terminaram em timeout; não foram apresentados como validados.
+
+Revisão independente: removida availableLanguage de Service. O vocabulário aceita essa propriedade em canais/contatos, e o idioma da página não comprova idioma de atendimento. O teste de regressão foi observado falhar antes da remoção.
+
+Revisão final aprovada após a correção, sem P1/P2 abertos. Suíte completa final: 71/71. Os runs43582723053 e43582723100 aprovaram check/build do SHA anterior; o SHA final será novamente verificado pela CI. O build local foi interrompido por falha de alocação de memória no compilador nativo do Vite; a publicação usa o build Linux da CI e não reaproveita esse artefato parcial.

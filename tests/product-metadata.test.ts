@@ -45,3 +45,8 @@ test('o idioma inglês conserva o produto e tem trilha e categoria localizadas',
     ['CRM', 'https://avilaops.com/en/crm/'],
   ]);
 });
+
+test('o idioma da página não é declarado como idioma de atendimento do serviço', () => {
+  const result = createProductService({ ...page, path: '/en/crm', language: 'en-US' })!;
+  assert.equal(result.availableLanguage, undefined);
+});

@@ -56,7 +56,6 @@ export function createProductService(page: ProductPage): ServiceSchema | undefin
     url: canonical,
     image: new URL('/midia/' + product.image, url.origin).href,
     provider: { '@id': url.origin + '/#organizacao' },
-    availableLanguage: page.language,
     ...(product.name === 'Mail' ? {
       offers: {
         '@type': 'Offer', price: 10, priceCurrency: 'BRL', url: canonical,

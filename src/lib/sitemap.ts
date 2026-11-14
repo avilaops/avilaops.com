@@ -13,6 +13,7 @@ export type SitemapType = (typeof sitemapDefinitions)[number]['name'];
 
 export interface SitemapPage {
   data: { path: string; canonical: string; kind: string; image: string };
+  images?: readonly string[];
 }
 
 const namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
@@ -37,7 +38,7 @@ export function renderSitemapIndex(origin: string): string {
 
 function canonicalEntries(pages: readonly SitemapPage[], origin: string) {
   const seen = new Set<string>();
-  return pages.flatMap(({ data }) => {
+  return pages.flatMap(({ data, images }) => {
     try {
       const path = data.path.replace(/\/+$/, '') || '/';
       if (
@@ -56,7 +57,7 @@ function canonicalEntries(pages: readonly SitemapPage[], origin: string) {
       )
         return [];
       seen.add(url.href);
-      return [{ data, loc: url.href }];
+      return [{ data, images, loc: url.href }];
     } catch {
       return [];
     }
@@ -71,9 +72,15 @@ function imageUrl(
   if (!image) return;
   try {
     const url = new URL(image, origin);
+    const decoded = new URL(origin);
+    decoded.pathname = decodeURIComponent(url.pathname).replaceAll('\\', '/');
+    const pathname = decoded.pathname.replace(/^\/+/, '/');
     if (
       url.origin === new URL(origin).origin &&
+      !url.username &&
+      !url.password &&
       !url.hash &&
+      !/^\/(?:api|painel|_next)(?:\/|$)/.test(pathname) &&
       /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(url.pathname) &&
       imageExists(url.pathname)
     )
@@ -92,19 +99,33 @@ export function renderSitemap(
   const entries = canonicalEntries(pages, origin);
   const canonicalUrls = new Set(entries.map(({ loc }) => loc));
   const images = type === 'sitemap-imagens';
-  const urls = entries.flatMap(({ data, loc }) => {
+  const urls = entries.flatMap(({ data, images: references = [], loc }) => {
     if (
       (type === 'sitemap-posts' && data.kind !== 'article') ||
       (type === 'sitemap-categorias' && data.kind !== 'listing') ||
       (type === 'sitemap-paginas' && ['article', 'listing'].includes(data.kind))
     )
       return [];
-    const image = images
-      ? imageUrl(data.image, origin, imageExists)
-      : undefined;
-    if (images && !image) return [];
+    const pageImages = images
+      ? [
+          ...new Set(
+            [data.image, ...references]
+              .map((image) => imageUrl(image, origin, imageExists))
+              .filter((image): image is string => Boolean(image)),
+          ),
+        ]
+      : [];
+    if (images && !pageImages.length) return [];
+    if (pageImages.length > 1000) {
+      throw new Error(`Image sitemap exceeds 1000 images on ${loc}`);
+    }
     const extra = images
-      ? `    <image:image>\n      <image:loc>${escapeXml(image!)}</image:loc>\n    </image:image>`
+      ? pageImages
+          .map(
+            (image) =>
+              `    <image:image>\n      <image:loc>${escapeXml(image)}</image:loc>\n    </image:image>`,
+          )
+          .join('\n')
       : languageAlternates(data.path)
           .filter((alt) => canonicalUrls.has(new URL(alt.href, origin).href))
           .map(

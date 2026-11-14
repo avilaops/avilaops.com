@@ -6,6 +6,8 @@ O workflow `.github/workflows/cloudflare-pages.yml` publica cada push na main. O
 
 Domínios e redirecionamento de www são configurados na zona Cloudflare. Não alterar MX, TXT nem subdomínios de outros aplicativos.
 
+`static/_headers` mantém os arquivos versionados em `/_astro/` no navegador por um ano, com `immutable`. A regra Cloudflare `avilaops_pages_browser_cache` respeita os cabeçalhos da origem somente em `avilaops.com` e `www.avilaops.com`, exceto `/cdn-cgi/` e `/avmetrics`. Assim, o HTML pode ser revalidado em novas publicações sem reduzir o cache dos arquivos versionados.
+
 ## MDX e Markdown na publicação
 
 O workflow gera as versões textuais depois do build e da preparação de `dist`,

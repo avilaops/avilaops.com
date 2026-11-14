@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { canonicalPageUrl, isIndexablePage } from '../lib/seo';
 export function getStaticPaths() {
   return [
     'sitemap-paginas',
@@ -11,7 +12,7 @@ export async function GET({ params }: { params: { sitemap: string } }) {
   const pages = await getCollection('pages');
   const type = params.sitemap;
   const filtered = pages
-    .filter((p) => !p.data.path.startsWith('/us/demo/'))
+    .filter((p) => isIndexablePage(p.data.path))
     .filter((p) =>
       type === 'sitemap-posts'
         ? p.data.kind === 'article'
@@ -26,7 +27,7 @@ export async function GET({ params }: { params: { sitemap: string } }) {
   const urls = filtered
     .map(
       (p) =>
-        `<url><loc>${escape(p.data.canonical)}</loc>${type === 'sitemap-imagens' ? `<image:image><image:loc>${escape(p.data.image)}</image:loc></image:image>` : ''}</url>`,
+        `<url><loc>${escape(canonicalPageUrl(p.data.canonical))}</loc>${type === 'sitemap-imagens' ? `<image:image><image:loc>${escape(p.data.image)}</image:loc></image:image>` : ''}</url>`,
     )
     .join('');
   return new Response(

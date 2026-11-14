@@ -1,17 +1,8 @@
----
-const { language = 'pt-BR' } = Astro.props;
----
-
-<button type="button" class="consent-preferences" data-consent-preferences hidden>
-  {language === 'en-US' ? 'Cookie preferences' : 'Preferências de cookies'}
-</button>
-
 <script>
   import { createConsentController } from '../../lib/consent';
 
   interface ConsentApi {
     APIReady: boolean;
-    modal: boolean;
     getAll: () => Record<string, boolean>;
   }
   declare global {
@@ -24,11 +15,14 @@ const { language = 'pt-BR' } = Astro.props;
   }
 
   const container = 'GTM-MTG7CHVV';
-  const enabled = ['avilaops.com', 'www.avilaops.com'].includes(location.hostname);
+  const enabled = ['avilaops.com', 'www.avilaops.com'].includes(
+    location.hostname,
+  );
   if (enabled) window['ga-disable-G-T7DZ51MVZK'] = true;
   const push = (event: Record<string, unknown>) => {
     if (event.event === 'avila_consent_update') {
-      window['ga-disable-G-T7DZ51MVZK'] = event.avila_consent_analytics !== true;
+      window['ga-disable-G-T7DZ51MVZK'] =
+        event.avila_consent_analytics !== true;
     }
     (window.dataLayer ||= []).push(event);
   };
@@ -43,8 +37,12 @@ const { language = 'pt-BR' } = Astro.props;
       const existing = [...document.scripts].some((script) => {
         if (!script.src) return false;
         const url = new URL(script.src, location.href);
-        return (url.origin === location.origin && url.pathname.startsWith('/avmetrics/')) ||
-          (url.hostname === 'www.googletagmanager.com' && url.searchParams.get('id') === container);
+        return (
+          (url.origin === location.origin &&
+            url.pathname.startsWith('/avmetrics/')) ||
+          (url.hostname === 'www.googletagmanager.com' &&
+            url.searchParams.get('id') === container)
+        );
       });
       if (existing) return;
       const script = document.createElement('script');
@@ -53,12 +51,24 @@ const { language = 'pt-BR' } = Astro.props;
       document.head.append(script);
     },
     clear(choice) {
-      const names = document.cookie.split(';').map((cookie) => cookie.trim().split('=')[0]);
-      const domains = [undefined, location.hostname, `.${location.hostname}`, 'avilaops.com', '.avilaops.com'];
+      const names = document.cookie
+        .split(';')
+        .map((cookie) => cookie.trim().split('=')[0]);
+      const domains = [
+        undefined,
+        location.hostname,
+        `.${location.hostname}`,
+        'avilaops.com',
+        '.avilaops.com',
+      ];
       for (const name of names) {
         const analytics = /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name);
         const advertising = /^_gcl(?:_|$)/.test(name);
-        if (!((analytics && !choice.analytics) || (advertising && !choice.marketing))) continue;
+        if (!(
+          (analytics && !choice.analytics) ||
+          (advertising && !choice.marketing)
+        ))
+          continue;
         for (const domain of domains) {
           document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax; Secure${domain ? `; Domain=${domain}` : ''}`;
         }
@@ -69,31 +79,12 @@ const { language = 'pt-BR' } = Astro.props;
     const api = window.zaraz?.consent;
     if (!enabled || !api?.APIReady) return;
     const choices = api.getAll();
-    measurement.apply({ analytics: choices.analytics, marketing: choices.marketing });
-    document.querySelectorAll<HTMLButtonElement>('[data-consent-preferences]').forEach((button) => {
-      button.hidden = false;
+    measurement.apply({
+      analytics: choices.analytics,
+      marketing: choices.marketing,
     });
   };
   document.addEventListener('zarazConsentAPIReady', sync);
   document.addEventListener('zarazConsentChoicesUpdated', sync);
-  document.querySelectorAll<HTMLButtonElement>('[data-consent-preferences]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const api = window.zaraz?.consent;
-      if (api?.APIReady) api.modal = true;
-    });
-  });
   sync();
 </script>
-
-<style>
-  .consent-preferences {
-    background: none;
-    border: 0;
-    color: inherit;
-    cursor: pointer;
-    font: inherit;
-    padding: 0;
-    text-align: left;
-    text-decoration: underline;
-  }
-</style>

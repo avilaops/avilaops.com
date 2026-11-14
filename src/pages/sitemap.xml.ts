@@ -1,13 +1,14 @@
 import { getCollection } from 'astro:content';
 import { languageAlternates } from '../lib/i18n';
 import { site } from '../data/site';
+import { canonicalPageUrl, isIndexablePage } from '../lib/seo';
 export async function GET() {
   const pages = await getCollection('pages');
   const urls = pages
-    .filter((p) => !/^\/(en\/)?us\/demo\//.test(p.data.path))
+    .filter((p) => isIndexablePage(p.data.path))
     .map(
       (p) =>
-        `<url><loc>${p.data.canonical.replaceAll('&', '&amp;')}</loc>${languageAlternates(
+        `<url><loc>${canonicalPageUrl(p.data.canonical).replaceAll('&', '&amp;')}</loc>${languageAlternates(
           p.data.path,
         )
           .map(

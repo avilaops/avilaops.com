@@ -21,7 +21,7 @@ Referências editoriais e canonicals dos documentos MDX continuam pertencendo a 
 
 `src/components/Home.astro` organiza nove seções independentes em `src/components/home/`: hero, faixa de produtos, soluções, plataforma, conhecimento, processo, depoimentos, FAQ e chamada final. O arquivo MDX da home mantém a mesma entrada pública. A FAQ continua usando as perguntas do próprio documento, preservando a correspondência com o JSON-LD.
 
-Componentes React cuidam do menu, da biblioteca e do briefing. Os componentes MDX em `src/components/mdx/` compõem páginas com cartões, seções, ações, conteúdo incorporado e blocos de código copiáveis.
+O menu é renderizado em Astro e recebe interações de `src/lib/navigation-client.ts`, incluindo foco, teclado e preferência de idioma. React fica na biblioteca e no briefing, sem hidratação na home. Os componentes MDX em `src/components/mdx/` compõem páginas com cartões, seções, ações, conteúdo incorporado e blocos de código copiáveis.
 
 `src/components/reading/` acrescenta sumário expansível no celular, progresso da rolagem do artigo e retorno ao início. O progresso usa `src/lib/reading.ts`; a atualização visual é agrupada por frame e reage a mudanças de tamanho do conteúdo. O cabeçalho continua disponível ao rolar e o foco do menu retorna sem mover a leitura.
 

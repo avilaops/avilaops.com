@@ -1,0 +1,183 @@
+---
+import AccountLinks from './AccountLinks';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  Menu,
+  X,
+  ArrowRight,
+} from 'lucide-react';
+import {
+  brand,
+  site,
+  primaryLinks,
+  navigationGroups,
+  englishNavigationGroups,
+  englishPrimaryLinks,
+} from '../data/site';
+import { languageForPath, languageLink } from '../lib/i18n';
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = '/' } = Astro.props;
+const english = languageForPath(currentPath) === 'en-US';
+const groups = english ? englishNavigationGroups : navigationGroups;
+const links = english ? englishPrimaryLinks : primaryLinks;
+const localHref = (path: string) => (english ? `/en${path}` : path);
+const targetLanguage = english ? 'pt-BR' : 'en-US';
+const target = languageLink(currentPath, targetLanguage);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a
+      class="brand"
+      href={english ? '/en/' : '/'}
+      aria-label={`${site.name}, ${english ? 'home' : 'início'}`}
+    >
+      <img src={site.logo} alt="" width="128" height="128" />
+      <span>
+        {brand.primary}
+        <span class="brand-light"> {brand.secondary}</span>
+      </span>
+    </a>
+    <nav
+      class="desktop-nav"
+      aria-label={english ? 'Main navigation' : 'Principal'}
+    >
+      <button
+        type="button"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="navigation-dialog"
+      >
+        {english ? 'Products' : 'Produtos'} <ChevronDown size={13} />
+      </button>
+      {links.map(({ label, href }) => (
+        <a
+          href={href}
+          aria-current={
+            currentPath.startsWith(href.replace(/\/$/, '')) ? 'page' : undefined
+          }
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <a class="header-contact" href={localHref('/contato/')}>
+      {english ? "Let's talk" : 'Vamos conversar'} <ArrowUpRight size={16} />
+    </a>
+    <a
+      class="language-link"
+      href={target.href}
+      lang={targetLanguage}
+      hreflang={targetLanguage}
+      data-language-choice={targetLanguage}
+      title={
+        !target.translated
+          ? english
+            ? 'Página inicial em português'
+            : 'English homepage'
+          : undefined
+      }
+    >
+      {english ? 'Português' : 'English'}
+    </a>
+    <AccountLinks english={english} className="header-account-links" />
+    <button
+      type="button"
+      class="menu-toggle"
+      data-menu-open
+      aria-label={english ? 'Open menu' : 'Abrir menu'}
+      aria-expanded="false"
+      aria-controls="navigation-dialog"
+    >
+      <Menu size={21} />
+    </button>
+  </div>
+</header>
+<div class="menu-backdrop" hidden>
+  <div
+    id="navigation-dialog"
+    class="mega-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label={english ? 'Navigation' : 'Navegação'}
+  >
+    <div class="mega-top">
+      <button type="button" class="back-button" data-menu-close>
+        <ChevronLeft size={16} /> {english ? 'Back' : 'Voltar'}
+      </button>
+      <a class="mega-wordmark" href={english ? '/en/' : '/'}>
+        {site.name}
+      </a>
+      <button
+        type="button"
+        class="close-menu"
+        data-menu-close
+        aria-label={english ? 'Close menu' : 'Fechar menu'}
+      >
+        <X size={22} />
+      </button>
+    </div>
+    <div class="mega-groups">
+      <AccountLinks english={english} className="menu-account-links" />
+      {groups.map((group) => (
+        <section class="mega-group">
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map(({ label, href, description }) => (
+              <li>
+                <a href={href}>
+                  <span>
+                    {label} <ArrowUpRight size={15} />
+                  </span>
+                  <small>{description}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <div class="mega-bottom">
+      <p>
+        {english
+          ? 'A good conversation is a great place to start.'
+          : 'Uma boa conversa é um ótimo começo.'}
+      </p>
+      <a class="button primary" href={localHref('/criar-meu-resumo/')}>
+        {english ? 'Describe your project' : 'Conte sua ideia'}{' '}
+        <ArrowRight size={16} />
+      </a>
+      <a class="button secondary" href={localHref('/contato/')}>
+        {english ? 'Talk to the team' : 'Fale com a equipe'}
+      </a>
+    </div>
+  </div>
+</div>
+{!english && (
+  <template data-language-suggestion>
+    <aside
+      class="language-suggestion"
+      aria-label="Language suggestion"
+      lang="en-US"
+    >
+      <p>Prefer this website in English?</p>
+      <a href={target.href} data-language-choice="en-US">
+        {target.translated ? 'View in English' : 'Visit the English homepage'} ↗
+      </a>
+      <button
+        type="button"
+        data-language-dismiss
+        aria-label="Dismiss language suggestion"
+      >
+        ×
+      </button>
+    </aside>
+  </template>
+)}
+<script>
+  import '../lib/navigation-client';
+</script>

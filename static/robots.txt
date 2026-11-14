@@ -4,3 +4,4 @@ Disallow: /painel
 Disallow: /api
 
 Sitemap: https://avilaops.com/sitemap.xml
+Sitemap: https://avilaops.com/sitemap-imagens.xml

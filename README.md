@@ -10,7 +10,7 @@ npm run build     # exportação estática em dist/
 npm run preview   # prévia da exportação
 ```
 
-O código-fonte está no repositório privado `avilaops/avilaops.com`. O comando antigo `cf deploy` foi renomeado para `deploy:legacy-preview`, pois publica o snapshot antigo e não o projeto Astro. A publicação Astro usa `dist/` e `scripts/deploy-caddy.py --publish`, com release separado, validação do Caddy, backup e rollback.
+O código-fonte está no repositório privado `avilaops/avilaops.com`. O site atual é publicado em Cloudflare Pages pelo workflow `.github/workflows/cloudflare-pages.yml`, usando `dist/` e as versões textuais geradas no CI. Veja [a publicação Pages](cloudflare/README.md). `deploy:legacy-preview` e `scripts/deploy-caddy.py` pertencem aos fluxos legados e não atualizam a hospedagem atual.
 
 - Páginas e artigos: `src/content/pages/**/*.mdx`.
 - Esquema de conteúdo: `src/content.config.ts`.

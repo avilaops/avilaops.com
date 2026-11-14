@@ -2,12 +2,13 @@
 import type { CollectionEntry } from 'astro:content';
 import { site } from '../../data/site';
 import { languageAlternates } from '../../lib/i18n';
+import { canonicalPageUrl, isIndexablePage } from '../../lib/seo';
 interface Props {
   page: CollectionEntry<'pages'>['data'];
 }
 const { page } = Astro.props;
 const article = page.kind === 'article';
-const canonical = page.canonical;
+const canonical = canonicalPageUrl(page.canonical);
 const socialImage = page.socialImage || page.image;
 const socialImageUrl = socialImage
   ? new URL(socialImage, site.origin).href
@@ -51,11 +52,9 @@ const schemas =
 <meta
   name="robots"
   content={
-    page.path === '/404' ||
-    /^\/(en\/)?us\/demo\//.test(page.path) ||
-    /^\/(en\/)?exemplo-landing$/.test(page.path)
-      ? 'noindex, follow'
-      : 'index, follow, max-image-preview:large'
+    isIndexablePage(page.path)
+      ? 'index, follow, max-image-preview:large'
+      : 'noindex, follow'
   }
 />
 <link rel="canonical" href={canonical} />
@@ -85,6 +84,18 @@ const schemas =
 {schemas.map((schema: unknown) => (
   <script
     type="application/ld+json"
-    set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+    set:html={JSON.stringify(schema, (key, value) => {
+      if (typeof value !== 'string') return value;
+      // The legacy license page no longer exists; retain credits without a false license URL.
+      if (
+        ['license', 'acquireLicensePage'].includes(key) &&
+        value === new URL('/licenca-de-imagens', site.origin).href
+      )
+        return undefined;
+      if (value === page.canonical) return canonical;
+      return value.startsWith(page.canonical + '#')
+        ? canonical + value.slice(page.canonical.length)
+        : value;
+    }).replace(/</g, '\\u003c')}
   />
 ))}

@@ -9,9 +9,11 @@ import { businessFlowTopic } from '../lib/business-flows';
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import { toPageHref } from '../lib/content';
-import Navigation from '../components/Navigation.jsx';
+import Navigation from '../components/Navigation.astro';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/manrope';
+import manropeFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import dmSansFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 interface Props {
   page: CollectionEntry<'pages'>['data'];
@@ -37,6 +39,20 @@ const published = page.published
 <html lang={page.language}>
   <head>
     <SeoHead page={page} />
+    <link
+      rel="preload"
+      href={manropeFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={dmSansFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
   </head>
   <body
     class:list={[
@@ -48,7 +64,7 @@ const published = page.published
     <a class="skip-link" href="#conteudo">
       {english ? 'Skip to content' : 'Pular para o conteúdo'}
     </a>
-    <Navigation client:load currentPath={page.path} />
+    <Navigation currentPath={page.path} />
     {article && <ReadingTools english={english} />}
     <main id="conteudo" tabindex="-1">
       {home ? (

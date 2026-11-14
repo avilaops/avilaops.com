@@ -21,6 +21,8 @@
     "test:international": "python scripts/check-international.py",
     "test:english": "python scripts/check-english.py",
     "test:carousel": "python scripts/check-carousel.py",
+    "test:performance": "python scripts/check-performance.py",
+    "test:seo": "python scripts/check-seo.py",
     "export:public": "node scripts/export-public-site.mjs",
     "manifest:routes": "node scripts/create-route-manifest.mjs",
     "verify:export": "node scripts/verify-export.mjs",

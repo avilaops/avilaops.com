@@ -1,0 +1,81 @@
+@namespace sitemap url('http://www.sitemaps.org/schemas/sitemap/0.9');
+@namespace image url('http://www.google.com/schemas/sitemap-image/1.1');
+@namespace xhtml url('http://www.w3.org/1999/xhtml');
+
+sitemap|sitemapindex,
+sitemap|urlset {
+  display: block;
+  max-width: 1080px;
+  margin: 40px auto;
+  padding: 0 24px;
+  background: #fff;
+  color: #1b263b;
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+}
+
+sitemap|sitemapindex::before,
+sitemap|urlset::before {
+  display: block;
+  margin-bottom: 24px;
+  color: #0054fe;
+  font-size: 28px;
+  font-weight: 700;
+  content: 'Avila • Sitemap de URLs canônicas';
+}
+
+sitemap|sitemapindex::before {
+  content: 'Avila • Índice de sitemaps';
+}
+
+sitemap|sitemap,
+sitemap|url {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid #dfe5ed;
+  overflow-wrap: anywhere;
+}
+
+sitemap|sitemap::before {
+  display: block;
+  font-weight: 700;
+}
+
+sitemap|sitemap:nth-of-type(1)::before {
+  content: 'Páginas';
+}
+sitemap|sitemap:nth-of-type(2)::before {
+  content: 'Artigos';
+}
+sitemap|sitemap:nth-of-type(3)::before {
+  content: 'Categorias';
+}
+sitemap|sitemap:nth-of-type(4)::before {
+  content: 'Imagens';
+}
+
+sitemap|loc,
+image|image,
+image|loc,
+xhtml|link {
+  display: block;
+}
+
+sitemap|url > sitemap|loc {
+  font-weight: 600;
+}
+
+image|loc,
+xhtml|link {
+  margin-top: 4px;
+  color: #52627a;
+  font-size: 14px;
+}
+
+image|loc::before {
+  content: 'Imagem • ';
+}
+xhtml|link::before {
+  content: attr(hreflang) ' • ' attr(href);
+}

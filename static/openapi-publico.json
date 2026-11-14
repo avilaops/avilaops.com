@@ -1,0 +1,81 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Avila Ops • Consulta de conteúdo público",
+    "version": "1.0.0",
+    "description": "Consulta somente de leitura ao catálogo de páginas e conteúdos públicos do site institucional. O catálogo é atualizado a cada publicação. Não oferece operações comerciais ou acesso às APIs autenticadas dos produtos.",
+    "contact": { "name": "Avila Ops", "email": "comercial@avilaops.com" }
+  },
+  "servers": [{ "url": "https://avilaops.com" }],
+  "security": [],
+  "externalDocs": {
+    "description": "Instruções e limites da consulta pública",
+    "url": "https://avilaops.com/docs/api-publica.md"
+  },
+  "paths": {
+    "/ai-catalog.json": {
+      "get": {
+        "operationId": "consultarCatalogoPublico",
+        "summary": "Listar as páginas e os conteúdos públicos",
+        "description": "Retorna o catálogo completo em JSON. A consulta não exige autenticação e não recebe filtros, paginação ou parâmetros de escrita. Filtre o resultado no cliente.",
+        "responses": {
+          "200": {
+            "description": "Catálogo atual de conteúdo público",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CatalogoPublico" } }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/ai-catalog.json": {
+      "get": {
+        "operationId": "consultarCatalogoPublicoWellKnown",
+        "summary": "Consultar o mesmo catálogo pelo endereço de descoberta",
+        "responses": {
+          "200": {
+            "description": "Mesmo catálogo disponível em /ai-catalog.json",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CatalogoPublico" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CatalogoPublico": {
+        "type": "object",
+        "required": ["specVersion", "host", "entries"],
+        "properties": {
+          "specVersion": { "type": "string", "description": "Versão do formato do catálogo de conteúdo" },
+          "host": {
+            "type": "object",
+            "required": ["displayName", "identifier"],
+            "properties": {
+              "displayName": { "type": "string" },
+              "identifier": { "type": "string", "description": "Domínio do publicador" }
+            }
+          },
+          "entries": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ConteudoPublico" }
+          }
+        }
+      },
+      "ConteudoPublico": {
+        "type": "object",
+        "required": ["identifier", "displayName", "type", "url", "description", "representativeQueries"],
+        "properties": {
+          "identifier": { "type": "string", "description": "Identificador estável do recurso público" },
+          "displayName": { "type": "string", "description": "Título da página" },
+          "type": { "type": "string", "description": "Tipo de mídia do recurso indicado" },
+          "url": { "type": "string", "format": "uri", "description": "URL pública da página" },
+          "description": { "type": "string" },
+          "representativeQueries": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

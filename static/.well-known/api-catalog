@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://avilaops.com/ai-catalog.json",
+      "service-desc": [
+        {
+          "href": "https://avilaops.com/openapi-publico.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://avilaops.com/docs/api-publica.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}

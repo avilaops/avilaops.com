@@ -19,6 +19,7 @@
 
 ## Conteúdo e contato
 
+- [API de consulta do conteúdo público](https://avilaops.com/docs/api-publica.md): documentação da consulta JSON de páginas e artigos; [API Catalog](https://avilaops.com/.well-known/api-catalog) e [OpenAPI](https://avilaops.com/openapi-publico.json).
 - [Artigos e guias](https://avilaops.com/blog/): conteúdo sobre tecnologia e operação de empresas.
 - [WhatsApp comercial](https://wa.me/5517997811471): conversa direta sobre projetos ou parcerias.
 - E-mail: comercial@avilaops.com

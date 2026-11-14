@@ -10,6 +10,7 @@ import Process from './home/Process.astro';
 import Testimonials from './home/Testimonials.astro';
 import Faq from './home/Faq.astro';
 import FinalCta from './home/FinalCta.astro';
+import Partners from './home/Partners.astro';
 const home = (await getCollection('pages')).find(
   (entry) => entry.data.path === '/',
 );
@@ -21,14 +22,15 @@ const faq = home?.data.schemas.find(
 ---
 
 <Hero />
-<ProductRail />
 <Solutions />
+<Partners />
+<Process />
 <Platform />
+<ProductRail />
 <div class="container">
   <BusinessFlow topic="overview" />
 </div>
 <Knowledge />
-<Process />
 <Testimonials />
 <Faq faq={faq} />
 <FinalCta />

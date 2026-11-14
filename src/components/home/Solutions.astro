@@ -1,28 +1,50 @@
 ---
 import { ArrowUpRight } from 'lucide-react';
-import { services as catalog } from '../../data/home';
+import { services as catalog, englishServices } from '../../data/home';
 import { icons } from './icons';
-const services = catalog.map((s) => ({ ...s, icon: icons[s.icon] }));
+import WhatsAppLink from '../WhatsAppLink.astro';
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+const { language = 'pt-BR' } = Astro.props;
+const english = language === 'en-US';
+const services = (english ? englishServices : catalog).map((s) => ({
+  ...s,
+  icon: icons[s.icon],
+}));
 ---
 
-<section class="home-section solutions-section">
+<section
+  class="home-section solutions-section"
+  id="solutions"
+  aria-labelledby="solutions-title"
+>
   <div class="container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Comece pelo que faz diferença</p>
-        <h2>
-          Tecnologia que entende
-          <br />o seu próximo passo.
+        <p class="eyebrow">
+          {english ? 'Built around your company' : 'A partir da sua empresa'}
+        </p>
+        <h2 id="solutions-title">
+          {english
+            ? 'What does your software need to solve?'
+            : 'O que seu software precisa resolver?'}
         </h2>
       </div>
       <p>
-        Você não precisa fazer tudo de uma vez. Precisa de uma estrutura que
-        faça sentido agora e acompanhe o que vem depois.
+        {english
+          ? 'Start with the process, the people who use it and the systems it needs to connect. Together, we define what to build.'
+          : 'Começamos pelo processo, por quem vai usar e pelos sistemas que precisam se conectar. A partir disso, definimos o que construir.'}
       </p>
     </div>
     <div class="solution-grid">
       {services.map((s) => (
-        <a class="solution-card" href={s.href}>
+        <WhatsAppLink
+          class="solution-card"
+          intent="project"
+          language={language}
+          subject={s.label}
+        >
           <div class="service-icon">
             <s.icon size={25} strokeWidth={1.5} />
           </div>
@@ -30,10 +52,30 @@ const services = catalog.map((s) => ({ ...s, icon: icons[s.icon] }));
           <h3>{s.title}</h3>
           <p>{s.text}</p>
           <span>
-            Conheça a solução <ArrowUpRight size={17} />
+            {english ? 'Talk on WhatsApp' : 'Falar pelo WhatsApp'}{' '}
+            <ArrowUpRight size={17} />
           </span>
-        </a>
+        </WhatsAppLink>
       ))}
     </div>
+    <a
+      class="text-link solution-details"
+      href={
+        english
+          ? '/en/solutions/custom-software/'
+          : '/solucoes/software-sob-medida/'
+      }
+    >
+      {english
+        ? 'More about custom software development'
+        : 'Saiba mais sobre desenvolvimento sob medida'}{' '}
+      <ArrowUpRight size={16} />
+    </a>
   </div>
 </section>
+
+<style>
+  .solution-details {
+    margin-top: 28px;
+  }
+</style>

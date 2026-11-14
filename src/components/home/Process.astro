@@ -1,29 +1,57 @@
-<section class="process-section">
+---
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+const english = Astro.props.language === 'en-US';
+const steps = english
+  ? [
+      [
+        '01',
+        'Tell us what you need.',
+        'Start on WhatsApp. Describe the process, the people involved and what you want to build or connect.',
+      ],
+      [
+        '02',
+        'Agree on the scope.',
+        'We discuss requirements, integrations and investment before development begins.',
+      ],
+      [
+        '03',
+        'Build and review.',
+        'We develop the agreed project and review it with you. Further improvements can become the next scope.',
+      ],
+    ]
+  : [
+      [
+        '01',
+        'Conte o que você precisa.',
+        'Comece pelo WhatsApp. Descreva o processo, as pessoas envolvidas e o que você quer construir ou conectar.',
+      ],
+      [
+        '02',
+        'Alinhe o escopo.',
+        'Conversamos sobre funcionalidades, integrações e investimento antes de iniciar o desenvolvimento.',
+      ],
+      [
+        '03',
+        'Construa e acompanhe.',
+        'Desenvolvemos o projeto combinado e revisamos com você. Novas melhorias podem compor o próximo escopo.',
+      ],
+    ];
+---
+
+<section class="process-section" aria-labelledby="process-title">
   <div class="container">
-    <p class="eyebrow">Simples desde o primeiro contato</p>
-    <h2>
-      Uma boa conversa.
-      <br />
-      Três próximos passos.
+    <p class="eyebrow">
+      {english ? 'From the first conversation' : 'Desde a primeira conversa'}
+    </p>
+    <h2 id="process-title">
+      {english
+        ? 'A clear scope for the next step.'
+        : 'Um escopo claro para o próximo passo.'}
     </h2>
     <div class="process-grid">
-      {[
-        [
-          '01',
-          'Conte sua ideia.',
-          'Seu negócio, seu público e o que você quer conquistar. Esse é o nosso ponto de partida.',
-        ],
-        [
-          '02',
-          'Veja e ajuste.',
-          'Alinhamos a ideia, o escopo e o investimento antes de seguir. Sem promessas genéricas.',
-        ],
-        [
-          '03',
-          'Publique e evolua.',
-          'Construímos o projeto aprovado. Suporte e melhorias podem acompanhar a próxima fase.',
-        ],
-      ].map(([n, title, text]) => (
+      {steps.map(([n, title, text]) => (
         <div class="process-step">
           <span>{n}</span>
           <h3>{title}</h3>

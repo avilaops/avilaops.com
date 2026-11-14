@@ -1,24 +1,41 @@
 ---
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import WhatsAppLink from '../WhatsAppLink.astro';
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+const { language = 'pt-BR' } = Astro.props;
+const english = language === 'en-US';
 ---
 
 <section class="final-cta">
   <div class="container">
     <div>
-      <p class="eyebrow">Seu próximo capítulo começa aqui</p>
+      <p class="eyebrow">
+        {english
+          ? 'Your project starts with a conversation'
+          : 'Seu projeto começa com uma conversa'}
+      </p>
       <h2>
-        Vamos dar vida
-        <br />à sua próxima ideia?
+        {english
+          ? 'What do you need to build?'
+          : 'O que você precisa construir?'}
       </h2>
-      <p>Conte o que você faz. A gente ajuda a conectar os próximos passos.</p>
+      <p>
+        {english
+          ? 'Tell us about your company and what the software needs to do.'
+          : 'Conte sobre sua empresa e o que o software precisa fazer.'}
+      </p>
     </div>
     <div class="final-actions">
-      <a class="button primary" href="/criar-meu-resumo/">
-        Descrever meu projeto <ArrowUpRight size={17} />
-      </a>
-      <a class="text-link" href="/contato/">
-        Ou fale com a equipe <ArrowRight size={16} />
-      </a>
+      <WhatsAppLink intent="project" language={language} class="button primary">
+        {english ? 'Talk on WhatsApp' : 'Falar pelo WhatsApp'}{' '}
+        <ArrowUpRight size={17} />
+      </WhatsAppLink>
+      <WhatsAppLink intent="partnership" language={language} class="text-link">
+        {english ? 'Discuss a partnership' : 'Quero ser parceiro'}{' '}
+        <ArrowRight size={16} />
+      </WhatsAppLink>
     </div>
   </div>
 </section>

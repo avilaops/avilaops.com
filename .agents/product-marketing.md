@@ -1,12 +1,13 @@
 # Contexto de marketing da Avila Ops
 
-**Document version:** v3
-**Last updated:** 2026-11-08
+**Document version:** v4
+**Last updated:** 2026-11-14
 **Estado:** rascunho inicial baseado no código e nas decisões do usuário. Informações comerciais não confirmadas estão identificadas abaixo.
 
 ## Product Overview
 
 **Descrição:** produtos de software e projetos de tecnologia para empresas.
+**Prioridade confirmada em 14/11/2026:** desenvolvimento de software sob medida. A parceria prioritária atende agências e consultorias que precisam de execução técnica.
 **Oferta verificada no site:** sites e presença digital, automações, integrações e aplicações Mail, CRM, ERP, E-Commerce, CMS e TMS.
 **Idiomas:** as 509 páginas de origem têm versões em inglês, incluindo 373 artigos completos. A coleção bilíngue tem 1.018 páginas MDX, com seletor de idioma, menus, biblioteca e formulários localizados. Publicação e auditoria de URLs concluídas em 2026-11-08. Recursos originais de mídia, inclusive texto presente nas imagens, são preservados.
 **Modelo:** produtos próprios e serviços com escopo e investimento combinados por projeto. Preços, contratos padrão e prazos não foram informados.
@@ -63,7 +64,7 @@ Há depoimentos atribuídos no conteúdo local e um catálogo de aplicações. N
 ## Goals
 
 **Objetivo observado no fluxo:** iniciar uma conversa comercial qualificada pelo WhatsApp.
-**Fluxo real:** visitante preenche um resumo, revisa a mensagem no WhatsApp e decide enviá-la. O formulário não possui backend de leads ou entrega de e-mail.
+**Fluxo prioritário definido pelo usuário em 14/11/2026:** visitante abre o WhatsApp diretamente em um clique, com mensagem de projeto ou parceria. O briefing fica opcional para detalhar a demanda e não possui backend de leads ou entrega de e-mail.
 **Métricas atuais:** não fornecidas. Melhorias de copy e formulário são hipóteses até serem medidas.
 
 ## Paid Ads
@@ -75,6 +76,8 @@ Não há acesso a contas, orçamento ou autorização para publicar anúncios ne
 Decisões explícitas do usuário: preservar a identidade do símbolo, grafia Avila, aplicações sem prefixo e escrita sem travessões. Não existem testes comerciais concluídos neste projeto.
 
 ## Changelog
+
+- v4 (2026-11-14): usuário escolheu desenvolvimento de software sob medida como oferta principal e agências e consultorias que precisam de execução técnica como público de parcerias. Priorizou chegar ao WhatsApp o mais rápido possível, substituindo o formulário como entrada obrigatória. Páginas explicativas e briefing são apoio opcional.
 
 - v3 (2026-11-08): cobertura inglesa completa verificada; novo refinamento visual compartilhado, com foco em hierarquia, leitura e clareza dos caminhos comerciais, sem prometer ganhos de conversão medidos.
 

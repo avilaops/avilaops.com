@@ -1,34 +1,72 @@
 ---
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import WhatsAppLink from '../WhatsAppLink.astro';
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+const { language = 'pt-BR' } = Astro.props;
+const english = language === 'en-US';
+const copy = english
+  ? {
+      offer: 'Custom software development',
+      title: 'Custom software for your business.',
+      description:
+        'We build systems, integrations and web applications around the way your company works. Tell us what you need, directly on WhatsApp.',
+      project: 'Talk on WhatsApp',
+      partnership: 'Discuss a partnership',
+      note: 'Start a conversation about your project or a technical partnership.',
+    }
+  : {
+      offer: 'Desenvolvimento de software sob medida',
+      title: 'Software sob medida para sua empresa.',
+      description:
+        'Desenvolvemos sistemas, integrações e aplicações web para o jeito que sua empresa trabalha. Conte o que você precisa, direto no WhatsApp.',
+      project: 'Falar pelo WhatsApp',
+      partnership: 'Quero ser parceiro',
+      note: 'Converse sobre seu projeto ou sobre uma parceria de execução técnica.',
+    };
 ---
 
 <div class="home-gradient" aria-hidden="true"></div>
 <section class="hero container" aria-labelledby="hero-title">
   <div class="hero-content">
-    <a href="/servicos/" class="hero-announcement">
-      <span>Tecnologia com intenção</span>
-      <span class="announcement-divider"></span> Da ideia à operação{' '}
-      <ArrowRight size={14} />
-    </a>
-    <h1 id="hero-title">
-      Sua empresa tem
-      <br class="desktop-break" /> muito para <span>mostrar.</span>
-    </h1>
-    <p class="hero-description">
-      Do site ao ERP, reunimos produtos próprios e projetos sob medida para
-      vender, atender clientes e organizar sua operação.
+    <p class="hero-announcement">
+      <span>{copy.offer}</span>
+      <span aria-hidden="true">•</span>
+      <span>Avila Ops</span>
     </p>
+    <h1 id="hero-title">{copy.title}</h1>
+    <p class="hero-description">{copy.description}</p>
     <div class="hero-actions">
-      <a class="button primary" href="/criar-meu-resumo/">
-        Descrever meu projeto <ArrowUpRight size={17} />
-      </a>
-      <a class="hero-secondary" href="/servicos/">
-        Explore as soluções <ArrowRight size={16} />
-      </a>
+      <WhatsAppLink intent="project" language={language} class="button primary">
+        {copy.project} <ArrowUpRight size={17} />
+      </WhatsAppLink>
+      <WhatsAppLink
+        intent="partnership"
+        language={language}
+        class="hero-secondary"
+      >
+        {copy.partnership} <ArrowRight size={16} />
+      </WhatsAppLink>
     </div>
     <p class="hero-note">
-      <Check size={14} /> Você preenche um resumo e revisa a mensagem no
-      WhatsApp.
+      <Check size={14} /> {copy.note}
     </p>
   </div>
 </section>
+
+<style>
+  .hero h1 {
+    max-width: 850px;
+  }
+  @media (max-width: 600px) {
+    .hero {
+      min-height: 600px;
+      padding-top: 60px;
+      padding-bottom: 54px;
+    }
+    .hero-announcement {
+      line-height: 1.6;
+    }
+  }
+</style>

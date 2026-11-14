@@ -1,0 +1,167 @@
+---
+import { ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
+import WhatsAppLink from '../WhatsAppLink.astro';
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+const { language = 'pt-BR' } = Astro.props;
+const english = language === 'en-US';
+---
+
+<section class="partners-section" aria-labelledby="partners-title">
+  <div class="container partners-inner">
+    <div class="partners-copy">
+      <p class="eyebrow">
+        {english
+          ? 'For agencies and consultancies'
+          : 'Para agências e consultorias'}
+      </p>
+      <h2 id="partners-title">
+        {english
+          ? 'Technical execution for your client’s project.'
+          : 'Execução técnica para o projeto do seu cliente.'}
+      </h2>
+      <p>
+        {english
+          ? 'Does your client need a system, integration or web application? Bring the challenge. We can work with your team to define and develop the technical scope.'
+          : 'Seu cliente precisa de um sistema, integração ou aplicação web? Traga o desafio. Podemos trabalhar com sua equipe na definição e no desenvolvimento do escopo técnico.'}
+      </p>
+      <div class="partners-actions">
+        <WhatsAppLink
+          intent="partnership"
+          language={language}
+          class="button primary"
+        >
+          {english ? 'Discuss a partnership' : 'Quero ser parceiro'}{' '}
+          <ArrowUpRight size={17} />
+        </WhatsAppLink>
+        <a class="text-link" href={english ? '/en/partners/' : '/parceiros/'}>
+          {english
+            ? 'How we can work together'
+            : 'Como podemos trabalhar juntos'}{' '}
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </div>
+    <div class="partners-scope">
+      <div class="partners-icon">
+        <Code2 size={28} strokeWidth={1.5} aria-hidden="true" />
+      </div>
+      <p class="partners-label">
+        {english
+          ? 'Your context • our technical execution'
+          : 'Seu contexto • nossa execução técnica'}
+      </p>
+      <ul role="list">
+        <li>
+          {english
+            ? 'Custom systems and web applications'
+            : 'Sistemas e aplicações sob medida'}
+        </li>
+        <li>
+          {english
+            ? 'Integrations and workflow automation'
+            : 'Integrações e automação de processos'}
+        </li>
+        <li>
+          {english
+            ? 'Scope and responsibilities agreed together'
+            : 'Escopo e responsabilidades alinhados em conjunto'}
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners-section {
+    padding: 76px 0;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(120deg, var(--accent-soft), #fff 72%);
+  }
+  .partners-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+    gap: 72px;
+    align-items: center;
+  }
+  h2 {
+    max-width: 620px;
+    margin: 0 0 22px;
+    line-height: 1.2;
+  }
+  .partners-copy > p:not(.eyebrow) {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+  .partners-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+  }
+  .partners-scope {
+    padding: 32px;
+    background: #fff;
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+  }
+  .partners-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .partners-label {
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 20px;
+  }
+  ul {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  li::before {
+    content: '•';
+    color: var(--accent);
+  }
+  @media (max-width: 900px) {
+    .partners-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .partners-scope {
+      max-width: 620px;
+    }
+  }
+  @media (max-width: 600px) {
+    .partners-section {
+      padding: 54px 0;
+    }
+    .partners-scope {
+      padding: 24px;
+    }
+    .partners-actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

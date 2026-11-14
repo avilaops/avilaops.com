@@ -10,6 +10,8 @@ export default function BriefForm({ language = 'pt-BR' }) {
   const english = language === 'en-US';
   const text = (pt, en) => (english ? en : pt);
   const topicLabels = {
+    software: 'Custom software development',
+    parceria: 'Technical delivery partnership',
     site: 'Website and digital presence',
     automacao: 'Automation and integrations',
     crm: 'CRM and customer service',

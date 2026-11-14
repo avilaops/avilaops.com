@@ -1,3 +1,12 @@
-<div class="content-actions">
-  <slot />
-</div>
+---
+import { site } from '../../data/site';
+import { rewriteContactActions } from '../../lib/action-links';
+const html = rewriteContactActions(await Astro.slots.render('default'), {
+  phone: site.whatsapp,
+  email: site.email,
+  origin: site.origin,
+  pathname: Astro.url.pathname,
+});
+---
+
+<div class="content-actions" set:html={html} />

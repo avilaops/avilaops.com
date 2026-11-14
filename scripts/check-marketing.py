@@ -18,8 +18,20 @@ with sync_playwright() as p:
     for width in [390, 768, 1440]:
         page.set_viewport_size({'width': width, 'height': 900})
         page.goto(origin + '/', wait_until='networkidle')
-        assert page.locator('h1').inner_text().replace('\n', ' ').strip() == 'Sua empresa tem muito para mostrar.'
-        assert page.get_by_role('link', name='Descrever meu projeto').first.get_attribute('href') == '/criar-meu-resumo/'
+        assert page.locator('h1').inner_text().replace('\n', ' ').strip() == 'Software sob medida para sua empresa.'
+        direct = page.locator('.hero a[data-whatsapp-contact="project"]').first
+        href = direct.get_attribute('href')
+        assert urlparse(href).netloc == 'wa.me'
+        assert 'software sob medida' in parse_qs(urlparse(href).query)['text'][0]
+        assert page.locator('header .header-contact').is_visible()
+        assert page.locator('header .header-contact').bounding_box()['y'] < 100
+        assert direct.bounding_box()['y'] + direct.bounding_box()['height'] <= 900
+        page.screenshot(path=f'reports/design/marketing-home-{width}.png')
+        with context.expect_page() as popup:
+            direct.click()
+        popup.value.wait_for_load_state()
+        assert popup.value.url.startswith('https://wa.me/5517997811471')
+        popup.value.close()
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         page.goto(origin + '/criar-meu-resumo/?interesse=crm', wait_until='networkidle')
         wait_for_condition(page, 'document.querySelector("select[name=solution]").value === "crm"')
@@ -60,7 +72,35 @@ with sync_playwright() as p:
         page.goto(origin + '/blog/' + slug + '/', wait_until='networkidle')
         cta = page.locator('.article-cta')
         assert cta.locator(f'a[href="{resource}"]').count() == 1
-        assert cta.locator(f'a[href="/criar-meu-resumo/?interesse={topic}"]').count() == 1
+        assert cta.locator('a[data-whatsapp-contact="project"]').count() == 1
+        if topic == 'crm':
+            assert 'CRM' in parse_qs(urlparse(cta.locator('a[data-whatsapp-contact]').get_attribute('href')).query)['text'][0]
+    for path, phrase in [
+        ('/parceiros/', 'agência ou consultoria'),
+        ('/en/partners/', 'agency or consultancy'),
+        ('/solucoes/software-sob-medida/', 'software sob medida'),
+        ('/en/solutions/custom-software/', 'custom software'),
+    ]:
+        page.goto(origin + path, wait_until='networkidle')
+        direct = page.locator('main a[data-whatsapp-contact]').first
+        assert phrase.casefold() in parse_qs(urlparse(direct.get_attribute('href')).query)['text'][0].casefold(), path
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+    page.goto(origin + '/crm/', wait_until='networkidle')
+    assert page.locator('.content-actions a[href*="wa.me"]').count() > 0
+    assert page.locator('.content-actions a[href*="criar-meu-resumo"]').count() == 0
+    for width in [320, 1024, 1250]:
+        page.set_viewport_size({'width': width, 'height': 900})
+        for path in ['/', '/en/']:
+            page.goto(origin + path, wait_until='networkidle')
+            assert page.locator('header .header-contact').is_visible()
+            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), (width, path)
+            page.screenshot(path=f'reports/design/marketing-home-{path.strip("/") or "pt"}-{width}.png')
+    native = browser.new_context(java_script_enabled=False)
+    native_page = native.new_page()
+    use_built_site(native_page, origin)
+    native_page.goto(origin + '/', wait_until='networkidle')
+    assert native_page.locator('.hero a[href^="https://wa.me/"]').count() == 2
+    native.close()
     assert not errors, errors
     browser.close()
 Path('reports/marketing-browser.json').write_text(json.dumps({'passed': True, 'widths': [390, 768, 1440], 'errors': errors}, indent=2))

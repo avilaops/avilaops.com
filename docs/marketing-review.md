@@ -1,5 +1,11 @@
 # Revisão de marketing aplicada
 
+## Atualização de 14/11/2026 • WhatsApp direto
+
+O usuário definiu software sob medida como oferta principal e agências e consultorias como público de parcerias. Os CTAs comerciais agora abrem o WhatsApp diretamente, com mensagens de projeto ou parceria em português e inglês. O cabeçalho mantém o botão visível no celular; o formulário permanece opcional. A home e os metadados refletem essa oferta, com páginas de apoio em `/solucoes/software-sob-medida/` e `/parceiros/` e versões em inglês. Os resultados de conversão continuam sem medição. Abrir o WhatsApp não comprova envio de mensagem ou venda.
+
+O registro abaixo documenta a etapa anterior, que usava o briefing como entrada.
+
 As skills Product Marketing, CRO, Copywriting e Site Architecture orientaram esta etapa. O contexto compartilhado está em `.agents/product-marketing.md`, com fatos do projeto e informações ainda desconhecidas separados.
 
 ## Mudanças

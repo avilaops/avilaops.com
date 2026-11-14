@@ -30,10 +30,10 @@ test('um GTM já inicializado não recebe uma segunda visita ao conectar a CMP',
 
 test('o carregamento autorizado informa o próprio contêiner ao gateway sem depender de headers do browser', () => {
   const component = readFileSync(new URL('../src/components/layout/CookiePreferences.astro', import.meta.url), 'utf8');
-  const source = component.split('<script>')[1].split('</script>')[0].replace(/^\s*import .*;\s*$/m, '');
+  const source = component.split('<script>')[1].split('</script>')[0].replace(/^\s*import .*;\s*$/gm, '');
   const scripts: { src: string; async: boolean }[] = [];
   const context = {
-    exports: {}, createConsentController,
+    exports: {}, createConsentController, createMicrosoftUet, MICROSOFT_UET_ID,
     window: {
       dataLayer: [], google_tag_manager: {},
       zaraz: { consent: { APIReady: true, getAll: () => ({ analytics: true }) } },

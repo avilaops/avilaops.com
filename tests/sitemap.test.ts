@@ -176,3 +176,20 @@ test('a page exceeding the Google image limit fails instead of silently dropping
     /1000/,
   );
 });
+
+test('encoded private image paths are excluded after decoding the filesystem path', () => {
+  const entry = {
+    ...page('/gallery', 'landing', { image: '' }),
+    images: [
+      '/%70ainel/private.png',
+      '/painel%2fprivate.png',
+      '/api%2fsecret.png',
+      '/painel%5cprivate.png',
+      '/%2fpainel/private.png',
+      '/%5fpainel/normal.png',
+    ],
+  };
+  const xml = renderSitemap([entry], 'sitemap-imagens', origin, () => true);
+  assert.doesNotMatch(xml, /%70ainel|painel%2f|api%2f|painel%5c|%2fpainel/);
+  assert.match(xml, /%5fpainel\/normal\.png/);
+});

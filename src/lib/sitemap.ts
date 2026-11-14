@@ -72,12 +72,15 @@ function imageUrl(
   if (!image) return;
   try {
     const url = new URL(image, origin);
+    const decoded = new URL(origin);
+    decoded.pathname = decodeURIComponent(url.pathname).replaceAll('\\', '/');
+    const pathname = decoded.pathname.replace(/^\/+/, '/');
     if (
       url.origin === new URL(origin).origin &&
       !url.username &&
       !url.password &&
       !url.hash &&
-      !/^\/(?:api|painel|_next)(?:\/|$)/.test(url.pathname) &&
+      !/^\/(?:api|painel|_next)(?:\/|$)/.test(pathname) &&
       /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(url.pathname) &&
       imageExists(url.pathname)
     )

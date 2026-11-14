@@ -25,6 +25,8 @@ jobs:
         working-directory: .
         run: |
           npm ci
+          npm test
+          npm run check
           npm run build
           node cloudflare/prepare-pages.mjs
       - name: Check out text publisher

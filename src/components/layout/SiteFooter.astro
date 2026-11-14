@@ -5,6 +5,7 @@ import {
   footerGroups,
   englishFooterGroups,
 } from '../../data/site';
+import CookiePreferences from './CookiePreferences.astro';
 const { language = 'pt-BR' } = Astro.props;
 const english = language === 'en-US';
 const groups = english ? englishFooterGroups : footerGroups;
@@ -28,6 +29,7 @@ const groups = english ? englishFooterGroups : footerGroups;
       <a href={english ? '/en/brand/' : '/marca/'}>
         {english ? 'Brand and logo' : 'Marca e logotipo'}
       </a>
+      <CookiePreferences language={language} />
     </div>
     {groups.map((group) => (
       <div>

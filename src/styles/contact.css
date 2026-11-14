@@ -1,0 +1,65 @@
+/* Keep the direct conversation visible alongside the menu on smaller screens. */
+.header-contact {
+  padding: 10px 12px;
+  min-height: 40px;
+  border-radius: 5px;
+  color: white;
+  background: var(--accent);
+  white-space: nowrap;
+}
+.header-contact:hover {
+  background: var(--accent-strong);
+}
+@media (max-width: 1250px) {
+  .header-inner .header-contact {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .header-inner > .language-link {
+    margin-left: 0;
+  }
+  .header-inner {
+    gap: 12px;
+  }
+  .desktop-nav {
+    gap: 15px;
+  }
+  .header-inner .menu-toggle {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 9px;
+  }
+  .header-inner > .brand {
+    font-size: 20px;
+    letter-spacing: -0.9px;
+    gap: 6px;
+  }
+  .header-inner > .brand img {
+    width: 23px;
+  }
+  .header-contact {
+    font-size: 11px;
+    padding: 9px;
+    gap: 4px;
+  }
+  .header-inner > .language-link {
+    font-size: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .header-inner > .brand > span {
+    max-width: 48px;
+    white-space: normal;
+    line-height: 1;
+  }
+  .header-inner > .brand .brand-light {
+    display: block;
+  }
+  .header-contact svg {
+    display: none;
+  }
+}

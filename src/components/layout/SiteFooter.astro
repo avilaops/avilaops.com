@@ -6,6 +6,7 @@ import {
   englishFooterGroups,
 } from '../../data/site';
 import CookiePreferences from './CookiePreferences.astro';
+import WhatsAppLink from '../WhatsAppLink.astro';
 const { language = 'pt-BR' } = Astro.props;
 const english = language === 'en-US';
 const groups = english ? englishFooterGroups : footerGroups;
@@ -26,6 +27,12 @@ const groups = english ? englishFooterGroups : footerGroups;
           : 'Sua empresa em movimento.'}
       </p>
       <a href={`mailto:${site.email}`}>{site.email}</a>
+      <WhatsAppLink language={language}>
+        {english ? 'Talk on WhatsApp' : 'Falar pelo WhatsApp'}
+      </WhatsAppLink>
+      <a href={english ? '/en/partners/' : '/parceiros/'}>
+        {english ? 'Partnerships for agencies' : 'Parcerias para agências'}
+      </a>
       <a href={english ? '/en/brand/' : '/marca/'}>
         {english ? 'Brand and logo' : 'Marca e logotipo'}
       </a>
@@ -46,8 +53,8 @@ const groups = english ? englishFooterGroups : footerGroups;
     </span>
     <span>
       {english
-        ? 'Based in Brazil · Remote service'
-        : `${site.location} · ${site.coverage}`}
+        ? 'Based in Brazil • Remote service'
+        : `${site.location} • ${site.coverage}`}
     </span>
   </div>
 </footer>

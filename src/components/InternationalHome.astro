@@ -1,76 +1,56 @@
 ---
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { getCollection } from 'astro:content';
+import { ArrowRight } from 'lucide-react';
+import Hero from './home/Hero.astro';
+import Solutions from './home/Solutions.astro';
+import Partners from './home/Partners.astro';
+import Process from './home/Process.astro';
+import Platform from './home/Platform.astro';
 import ProductRail from './home/ProductRail.astro';
 import BusinessFlow from './BusinessFlow.astro';
-const services = [
-  {
-    title: 'Websites & e-commerce',
-    text: 'Fast, accessible websites and online stores built around your business.',
-    href: '/en/servicos/',
-  },
-  {
-    title: 'CRM & business systems',
-    text: 'Connect customer relationships, sales processes and daily operations.',
-    href: '/en/crm/',
-  },
-  {
-    title: 'Automation & integration',
-    text: 'Reduce repetitive work with dependable workflows and connected applications.',
-    href: '/en/automacao-para-pequenas-empresas/',
-  },
-];
+import FinalCta from './home/FinalCta.astro';
+interface Props {
+  language?: 'en-US';
+}
+const home = (await getCollection('pages')).find(
+  (entry) => entry.data.path === '/en/' || entry.data.path === '/en',
+);
+const faq = home?.data.schemas.find(
+  (schema: any) => schema?.['@type'] === 'FAQPage',
+) as
+  | { mainEntity: { name: string; acceptedAnswer: { text: string } }[] }
+  | undefined;
 ---
 
-<div class="home-gradient" aria-hidden="true"></div>
-<section class="hero container" aria-labelledby="hero-title">
-  <div class="hero-content">
-    <p class="eyebrow">Digital operations for growing businesses</p>
-    <h1 id="hero-title">Technology that works for your business.</h1>
-    <p class="hero-description">
-      Avila Ops builds business websites, online stores, digital experiences,
-      workflow automations and connected software that help companies build
-      trust, work smarter and grow.
-    </p>
-    <div class="hero-actions">
-      <a class="button primary" href="/en/criar-meu-resumo/">
-        Talk to us <ArrowUpRight size={17} />
-      </a>
-      <a class="hero-secondary" href="#services">
-        What we do <ArrowRight size={16} />
-      </a>
-    </div>
-    <p class="hero-note">
-      Serving businesses remotely, including clients in the United States.
-    </p>
-  </div>
-</section>
+<Hero language="en-US" />
+<Solutions language="en-US" />
+<Partners language="en-US" />
+<Process language="en-US" />
+<Platform language="en-US" />
 <ProductRail language="en-US" />
 <div class="container">
   <BusinessFlow topic="overview" english />
 </div>
-<section
-  class="container international-services"
-  id="services"
-  aria-labelledby="services-title"
->
-  <p class="eyebrow">What we do</p>
-  <h2 id="services-title">Connected technology for your operation.</h2>
-  <div class="resource-grid">
-    {services.map((service) => (
-      <a class="resource-card" href={service.href}>
-        <h3>{service.title}</h3>
-        <p>{service.text}</p>
-        <span>
-          Explore the solution <ArrowUpRight size={16} />
-        </span>
+{faq && (
+  <section class="home-faq container">
+    <div>
+      <p class="eyebrow">Start with clarity</p>
+      <h2>Questions about your next project?</h2>
+      <a class="text-link" href="/en/faq/">
+        More answers <ArrowRight size={16} />
       </a>
-    ))}
-  </div>
-  <div class="international-contact">
-    <h2>Build with Avila Ops</h2>
-    <p>Tell us about your business and the experience you want to create.</p>
-    <a class="button primary" href="/en/contato/">
-      Contact Avila Ops <ArrowUpRight size={16} />
-    </a>
-  </div>
-</section>
+    </div>
+    <div>
+      {faq.mainEntity.map((item) => (
+        <details>
+          <summary>
+            {item.name}
+            <span aria-hidden="true">+</span>
+          </summary>
+          <p>{item.acceptedAnswer.text}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+<FinalCta language="en-US" />

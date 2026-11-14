@@ -1,6 +1,8 @@
 ---
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { articleNextStep } from '../../lib/marketing';
+import WhatsAppLink from '../WhatsAppLink.astro';
+import { whatsappContext } from '../../lib/whatsapp';
 interface Props {
   title: string;
   description: string;
@@ -18,6 +20,10 @@ const next = english
       resourceLabel: 'Explore our services',
     }
   : articleNextStep(title, description);
+const contact = whatsappContext(
+  english ? '/en/' : '/',
+  `?interesse=${next.topic}`,
+);
 ---
 
 <section class="article-cta" data-topic={next.topic}>
@@ -27,17 +33,17 @@ const next = english
   <h2>{next.title}</h2>
   <p>{next.description}</p>
   <div class="article-next-actions">
-    <a class="button primary" href={next.briefingHref}>
-      {english ? 'Describe what I need' : 'Descrever minha necessidade'}{' '}
+    <WhatsAppLink class="button primary" subject={contact.subject}>
+      {english ? 'Talk on WhatsApp' : 'Falar pelo WhatsApp'}{' '}
       <ArrowUpRight size={16} />
-    </a>
+    </WhatsAppLink>
     <a class="text-link" href={next.resourceHref}>
       {next.resourceLabel} <ArrowRight size={16} />
     </a>
   </div>
   <p class="article-next-note">
     {english
-      ? 'Review your message in WhatsApp before sending it.'
-      : 'Você revisa a mensagem no WhatsApp antes de enviar.'}
+      ? 'Open WhatsApp directly and tell us what you need.'
+      : 'Abra o WhatsApp direto e conte o que você precisa.'}
   </p>
 </section>

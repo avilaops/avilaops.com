@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import { whatsappContactHref, whatsappContext } from '../lib/whatsapp';
+interface Props {
+  language?: string;
+  intent?: 'project' | 'partnership';
+  subject?: string;
+  class?: string;
+}
+const context = whatsappContext(Astro.url.pathname, Astro.url.search);
+const {
+  language = context.language,
+  intent = context.intent,
+  subject = context.subject,
+  class: className,
+} = Astro.props;
+const href = whatsappContactHref(site.whatsapp, { language, intent, subject });
+---
+
+<a
+  href={href}
+  class={className}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-whatsapp-contact={intent}
+>
+  <slot />
+</a>

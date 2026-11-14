@@ -1,4 +1,6 @@
 export const briefingTopics = [
+  { id: 'software', label: 'Software sob medida' },
+  { id: 'parceria', label: 'Parceria para execução técnica' },
   { id: 'site', label: 'Site e presença digital' },
   { id: 'automacao', label: 'Automação e integrações' },
   { id: 'crm', label: 'CRM e atendimento' },
@@ -29,7 +31,8 @@ export function buildBriefingMessage(
       : `Olá! Sou ${fields.name.trim()}, da empresa ${fields.company.trim()}.`,
     `${english ? 'I need' : 'Preciso de'}: ${fields.solution.trim()}`,
   ];
-  if (fields.email?.trim()) lines.push(`${english ? 'Email' : 'E-mail'}: ${fields.email.trim()}`);
+  if (fields.email?.trim())
+    lines.push(`${english ? 'Email' : 'E-mail'}: ${fields.email.trim()}`);
   if (fields.message?.trim()) lines.push('', fields.message.trim());
   return lines.join('\n');
 }

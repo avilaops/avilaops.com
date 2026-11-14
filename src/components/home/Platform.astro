@@ -2,30 +2,71 @@
 import { ArrowUpRight, Layers3 } from 'lucide-react';
 import { products as catalog } from '../../data/site';
 import { icons } from './icons';
-const products = catalog.map((p) => ({ ...p, icon: icons[p.icon] }));
+import { languageLink } from '../../lib/i18n';
+import WhatsAppLink from '../WhatsAppLink.astro';
+interface Props {
+  language?: 'pt-BR' | 'en-US';
+}
+const { language = 'pt-BR' } = Astro.props;
+const english = language === 'en-US';
+const englishProducts = [
+  [
+    'Your brand in every conversation.',
+    'Professional email with your own domain.',
+  ],
+  [
+    'Customer relationships in context.',
+    'Contacts, history and next steps in one place.',
+  ],
+  ['A view of your operation.', 'Connect business processes and information.'],
+  [
+    'Your next sales channel.',
+    'An online shopping experience with your company’s identity.',
+  ],
+  [
+    'Your content under your control.',
+    'A structure to publish, organize and evolve your website.',
+  ],
+  [
+    'Connected logistics.',
+    'Technology to connect transportation with the rest of your operation.',
+  ],
+];
+const products = catalog.map((p, index) => ({
+  ...p,
+  icon: icons[p.icon],
+  href: english ? languageLink(p.href, 'en-US').href : p.href,
+  text: english ? englishProducts[index][0] : p.text,
+  detail: english ? englishProducts[index][1] : p.detail,
+}));
 ---
 
-<section class="platform-section">
+<section class="platform-section" aria-labelledby="platform-title">
   <div class="container platform-inner">
     <div class="platform-intro">
-      <p class="eyebrow">Uma operação mais conectada</p>
-      <h2>
-        Ferramentas diferentes.
-        <br />
-        <span>A mesma direção.</span>
+      <p class="eyebrow">
+        {english ? 'Our own applications' : 'Aplicações que já desenvolvemos'}
+      </p>
+      <h2 id="platform-title">
+        {english
+          ? 'Software development in practice.'
+          : 'Desenvolvimento na prática.'}
       </h2>
       <p>
-        Seu negócio tem seu próprio jeito de funcionar. Nossos produtos ajudam a
-        organizar cada parte, sem perder a visão do todo.
+        {english
+          ? 'Mail, CRM, ERP, E-Commerce, CMS and TMS are part of our work. Explore the products and tell us what your company needs to build.'
+          : 'Mail, CRM, ERP, E-Commerce, CMS e TMS fazem parte do nosso trabalho. Conheça os produtos e conte o que sua empresa precisa construir.'}
       </p>
-      <a class="button light" href="/contato/">
-        Encontre a sua combinação <ArrowUpRight size={16} />
-      </a>
+      <WhatsAppLink intent="project" language={language} class="button light">
+        {english ? 'Talk on WhatsApp' : 'Falar pelo WhatsApp'}{' '}
+        <ArrowUpRight size={16} />
+      </WhatsAppLink>
       <div class="platform-caption">
         <Layers3 size={19} />
         <span>
-          Da primeira presença digital
-          <br />à gestão do dia a dia.
+          {english
+            ? 'Products, systems and integrations.'
+            : 'Produtos, sistemas e integrações.'}
         </span>
       </div>
     </div>

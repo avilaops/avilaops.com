@@ -1,5 +1,6 @@
 ---
 import AccountLinks from './AccountLinks';
+import WhatsAppLink from './WhatsAppLink.astro';
 import {
   ArrowUpRight,
   ChevronDown,
@@ -24,7 +25,6 @@ const { currentPath = '/' } = Astro.props;
 const english = languageForPath(currentPath) === 'en-US';
 const groups = english ? englishNavigationGroups : navigationGroups;
 const links = english ? englishPrimaryLinks : primaryLinks;
-const localHref = (path: string) => (english ? `/en${path}` : path);
 const targetLanguage = english ? 'pt-BR' : 'en-US';
 const target = languageLink(currentPath, targetLanguage);
 ---
@@ -65,9 +65,9 @@ const target = languageLink(currentPath, targetLanguage);
         </a>
       ))}
     </nav>
-    <a class="header-contact" href={localHref('/contato/')}>
-      {english ? "Let's talk" : 'Vamos conversar'} <ArrowUpRight size={16} />
-    </a>
+    <WhatsAppLink class="header-contact">
+      WhatsApp <ArrowUpRight size={16} />
+    </WhatsAppLink>
     <a
       class="language-link"
       href={target.href}
@@ -147,13 +147,13 @@ const target = languageLink(currentPath, targetLanguage);
           ? 'A good conversation is a great place to start.'
           : 'Uma boa conversa é um ótimo começo.'}
       </p>
-      <a class="button primary" href={localHref('/criar-meu-resumo/')}>
-        {english ? 'Describe your project' : 'Conte sua ideia'}{' '}
+      <WhatsAppLink class="button primary">
+        {english ? 'Talk on WhatsApp' : 'Falar pelo WhatsApp'}{' '}
         <ArrowRight size={16} />
-      </a>
-      <a class="button secondary" href={localHref('/contato/')}>
-        {english ? 'Talk to the team' : 'Fale com a equipe'}
-      </a>
+      </WhatsAppLink>
+      <WhatsAppLink class="button secondary" intent="partnership">
+        {english ? 'Discuss a partnership' : 'Quero ser parceiro'}
+      </WhatsAppLink>
     </div>
   </div>
 </div>

@@ -1,0 +1,21 @@
+{
+  "name": "Avila Ops • negociação de conteúdo público",
+  "kind": "zone",
+  "phase": "http_request_transform",
+  "rules": [
+    {
+      "ref": "avila_public_markdown",
+      "description": "Markdown explícito • arquivos públicos existentes",
+      "expression": "(http.host in {\"avilaops.com\" \"www.avilaops.com\"}) and (http.request.method in {\"GET\" \"HEAD\"}) and (lower(trim(http.request.headers[\"accept\"][0])) eq \"text/markdown\" or starts_with(lower(trim(http.request.headers[\"accept\"][0])), \"text/markdown,\")) and ends_with(http.request.uri.path, \"/\") and not starts_with(http.request.uri.path, \"/api/\") and not starts_with(http.request.uri.path, \"/painel/\") and not starts_with(http.request.uri.path, \"/.well-known/\") and not (starts_with(http.request.uri.path, \"/guias/\") and not starts_with(http.request.uri.path, \"/guias/ia/\")) and not (http.request.uri.path in {\"/automacao-de-atendimento/\" \"/automacao-instagram/\" \"/autor/nicolas-avila/pagina/2/\" \"/comparativos/avila-ops-vs-agencia-tradicional/\" \"/comparativos/avila-ops-vs-ferramentas-saas/\" \"/comparativos/site-profissional-vs-instagram/\" \"/criacao-de-site-profissional/\" \"/funil-de-vendas-whatsapp/\" \"/glossario/automacao/\" \"/glossario/crm/\" \"/glossario/dns/\" \"/glossario/dominio/\" \"/glossario/e-mail-profissional/\" \"/glossario/funil-de-vendas/\" \"/glossario/landing-page/\" \"/glossario/pixel-da-meta/\" \"/glossario/whatsapp-business-api/\" \"/guias/\" \"/identidade-visual/\" \"/integrar-instagram-whatsapp/\" \"/integrar-site-com-whatsapp/\" \"/loja-virtual/\" \"/meta-ads-para-empresas/\" \"/portal-do-cliente/\" \"/prompts/\" \"/sistema-para-pequenas-empresas/\" \"/whatsapp-business-api/\"})",
+      "action": "rewrite",
+      "action_parameters": {
+        "uri": {
+          "path": {
+            "expression": "concat(http.request.uri.path, \"index.md\")"
+          }
+        }
+      },
+      "enabled": true
+    }
+  ]
+}

@@ -27,9 +27,9 @@
 
 ### Task 1: Metadados e conteúdo do site
 
-**Files:** src/lib/schema.ts, src/lib/product-metadata.ts, src/components/layout/SeoHead.astro, src/layouts/PageLayout.astro, src/pages/[...slug].astro, src/content/pages/{mail,crm,erp,lojas,cms,tms}.mdx e en equivalentes; tests/schema.test.ts e tests/product-metadata.test.ts.
+**Files:** src/lib/schema.ts, src/lib/product-metadata.ts, src/components/layout/SeoHead.astro, src/content/pages/{mail,crm,erp,lojas,cms,tms}.mdx e en equivalentes; tests/schema.test.ts e tests/product-metadata.test.ts.
 
-**Interfaces:** normalizeSiteSchema aceita contexto opcional de título e descrição de imagens. Funções de product-metadata consomem dados reais da página e imagens Markdown e retornam identidades Service e ImageObject, sem avaliações/ofertas fictícias.
+**Interfaces:** normalizeSiteSchema aceita contexto opcional de título, H1 e URL e nomeia ImageObject a partir da descrição existente. Funções de product-metadata consomem dados reais da página e imagens verificadas e retornam identidade Service e trilha localizada, sem avaliações/ofertas fictícias.
 
 - [ ] Escrever e executar testes que falham para nomes de ImageObject/BreadcrumbList e extração de imagens reais.
 - [ ] Implementar normalização imutável, nomes de imagens sem substituir créditos e identidade Service dos seis produtos.

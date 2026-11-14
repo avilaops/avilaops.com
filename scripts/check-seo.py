@@ -8,6 +8,7 @@ root = Path('dist')
 sitemaps = {
     file.name: {node.text for node in ET.parse(file).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
     for file in root.glob('sitemap*.xml')
+    if ET.parse(file).getroot().tag == '{http://www.sitemaps.org/schemas/sitemap/0.9}urlset'
 }
 urls = set().union(*sitemaps.values())
 excluded = []

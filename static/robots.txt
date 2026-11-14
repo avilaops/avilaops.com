@@ -1,7 +1,13 @@
 User-agent: *
 Allow: /
-Disallow: /painel
-Disallow: /api
+
+# Rotas privadas • raiz, parâmetros e subdiretórios.
+Disallow: /painel$
+Disallow: /painel?
+Disallow: /painel/
+Disallow: /api$
+Disallow: /api?
+Disallow: /api/
 
 Sitemap: https://avilaops.com/sitemap.xml
 Sitemap: https://avilaops.com/sitemap-imagens.xml

@@ -8,6 +8,7 @@ interface Props {
   page: CollectionEntry<'pages'>['data'];
 }
 const { page } = Astro.props;
+const displayTitle = page.title.replace(/\s+[|\u00b7\u2013\u2014]\s+/g, ' • ');
 const article = page.kind === 'article';
 const canonical = canonicalPageUrl(page.canonical);
 const socialImage = page.socialImage || page.image;
@@ -22,7 +23,7 @@ const schemas =
           '@type': article ? 'Article' : 'WebPage',
           '@id': canonical + '#content',
           url: canonical,
-          name: page.title,
+          name: displayTitle,
           headline: page.heading,
           description: page.description,
           inLanguage: 'en-US',
@@ -52,7 +53,7 @@ const normalizedSchemas = schemas.map((schema: unknown) => normalizeSiteSchema(s
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{page.title}</title>
+<title>{displayTitle}</title>
 <meta name="description" content={page.description} />
 <meta
   name="robots"
@@ -70,22 +71,25 @@ const normalizedSchemas = schemas.map((schema: unknown) => normalizeSiteSchema(s
     href={new URL(alternate.href, site.origin).href}
   />
 ))}
-<link rel="icon" type="image/png" href="/favicon-32.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content={page.language.replace('-', '_')} />
-<meta property="og:title" content={page.title} />
+<meta property="og:title" content={displayTitle} />
 <meta property="og:description" content={page.description} />
 <meta property="og:url" content={canonical} />
 {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
 {page.socialImage && <meta property="og:image:width" content="1200" />}
 {page.socialImage && <meta property="og:image:height" content="630" />}
-{socialImageUrl && <meta property="og:image:alt" content={page.title} />}
+{socialImageUrl && <meta property="og:image:alt" content={displayTitle} />}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={page.title} />
+<meta name="twitter:title" content={displayTitle} />
 <meta name="twitter:description" content={page.description} />
 {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
-{socialImageUrl && <meta name="twitter:image:alt" content={page.title} />}
+{socialImageUrl && <meta name="twitter:image:alt" content={displayTitle} />}
 {normalizedSchemas.map((schema: unknown) => (
   <script
     type="application/ld+json"

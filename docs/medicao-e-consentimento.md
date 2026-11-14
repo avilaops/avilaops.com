@@ -2,7 +2,7 @@
 
 O site usa o contêiner `GTM-MTG7CHVV`, destinado à propriedade `G-T7DZ51MVZK`, somente em `avilaops.com` e `www.avilaops.com`. O script passa pelo Google Tag Gateway em `/avmetrics/`.
 
-O consentimento do Zaraz é a fonte das preferências. Os propósitos têm IDs `analytics` e `marketing`. O componente do rodapé acompanha `zarazConsentAPIReady` e `zarazConsentChoicesUpdated` e publica `avila_consent_update` com dois booleanos na camada de dados. Ele não renderiza avisos nem controles de cookies. Por decisão do responsável pelo site em 2026-11-14, o Zaraz mantém `consent.hideModal: true`, sem abertura automática do modal. A ausência de uma preferência não concede consentimento.
+O consentimento do Zaraz é a fonte das preferências. Os propósitos têm IDs `analytics` e `marketing`. O componente do rodapé acompanha `zarazConsentAPIReady` e `zarazConsentChoicesUpdated` e publica `avila_consent_update` com dois booleanos na camada de dados. Por escolha do responsável em 2026-11-14, o rodapé oferece um controle discreto de preferências: o modal abre somente ao clicar. O Zaraz mantém `consent.hideModal: true`, sem abertura automática. A ausência de uma preferência não concede consentimento.
 
 O contêiner precisa de um modelo que aplique `setDefaultConsentState` e `updateConsentState` pelas APIs nativas do GTM. Inicialização e atualização ficam limitadas aos dois hosts comerciais. As tags GA4 exigem `analytics_storage`. A Google tag envia a visualização inicial; a tag separada de `page_view` fica pausada para evitar duplicidade.
 

@@ -36,7 +36,7 @@ const target = languageLink(currentPath, targetLanguage);
       href={english ? '/en/' : '/'}
       aria-label={`${site.name}, ${english ? 'home' : 'início'}`}
     >
-      <img src={site.logo} alt="" width="128" height="128" />
+      <img src={site.logo} alt={site.name} width="128" height="128" />
       <span>
         {brand.primary}
         <span class="brand-light"> {brand.secondary}</span>

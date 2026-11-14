@@ -42,6 +42,7 @@ const applications = railApplications.map((application) => ({
               <li>
                 <a
                   href={application.href}
+                  aria-label={application.name}
                   tabindex={copy ? -1 : undefined}
                   hreflang={
                     english && application.href.startsWith('/')
@@ -52,7 +53,7 @@ const applications = railApplications.map((application) => ({
                   {application.image ? (
                     <img
                       src={application.image}
-                      alt=""
+                      alt={application.name}
                       width="46"
                       height="19"
                     />

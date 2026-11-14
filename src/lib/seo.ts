@@ -1,4 +1,4 @@
-import { toPageHref } from './content';
+import { toPageHref } from './content.ts';
 
 export function isIndexablePage(path: string): boolean {
   return (

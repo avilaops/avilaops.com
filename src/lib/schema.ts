@@ -1,6 +1,9 @@
 interface SchemaSite {
   origin: string;
   organizationImage: string;
+  pageTitle?: string;
+  pageUrl?: string;
+  pageHeading?: string;
 }
 
 /** Normalize migrated site entities without changing other organizations or source data. */
@@ -38,6 +41,25 @@ export function normalizeSiteSchema(value: unknown, site: SchemaSite): unknown {
       result['@id'] = organization;
       if (!result.image) result.image = site.organizationImage;
       if (previousLogos.has(String(result.logo))) result.logo = site.organizationImage;
+    }
+    if (result['@type'] === 'ImageObject') {
+      const description = typeof result.description === 'string' ? result.description.trim() : '';
+      if (description) {
+        if (!result.name || /\.(?:webp|png|jpe?g|svg)(?:\?.*)?$/i.test(String(result.name))) {
+          result.name = description;
+        }
+        if (!result.caption) result.caption = description;
+      }
+    }
+    if (result['@type'] === 'BreadcrumbList' && !result.name && site.pageTitle) {
+      result.name = site.pageTitle;
+    }
+    if (
+      result['@type'] === 'WebPage' && site.pageUrl && site.pageTitle &&
+      String(result.url).replace(/\/$/, '') === site.pageUrl.replace(/\/$/, '')
+    ) {
+      result.name = site.pageTitle;
+      if (site.pageHeading) result.headline = site.pageHeading;
     }
     return result;
   }

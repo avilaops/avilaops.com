@@ -74,11 +74,11 @@ with sync_playwright() as p:
     assert not errors, errors
     browser.close()
 
-sitemap = ET.parse('dist/sitemap.xml')
-urls = [element.text for element in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+sitemaps = [ET.parse(file) for file in Path('dist').glob('sitemap*.xml')]
+urls = {element.text for sitemap in sitemaps if sitemap.getroot().tag.endswith('urlset') for element in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 assert all('https://avilaops.com' + path in urls for path in ['/en/', '/marca/', '/en/brand/'])
 assert not any('/us/demo/' in url for url in urls)
-assert sitemap.findall('.//{http://www.w3.org/1999/xhtml}link')
+assert any(sitemap.findall('.//{http://www.w3.org/1999/xhtml}link') for sitemap in sitemaps)
 assert Path('static/avila-ops-logo.webp').read_bytes() == Path('reports/international-source/avila-ops-logo.webp').read_bytes()
 Path('reports/international-validation.json').write_text(json.dumps({'passed': True, 'responsiveChecks': 15, 'browserErrors': errors, 'logoPreserved': True}, indent=2))
 print('International integration: 15 responsive checks, language preferences, fallback, SEO and original logo passed.')

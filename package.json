@@ -7,7 +7,7 @@
     "check:brand": "node scripts/check-brand.mjs",
     "precheck": "npm run check:brand",
     "prebuild": "npm run check:brand",
-    "test": "node --test tests/*.test.ts",
+    "test": "node --test tests/*.test.ts cloudflare/google-tag-gateway/worker.test.mjs",
     "format": "prettier --write src/components src/layouts src/styles src/pages src/lib src/data src/content.config.ts astro.config.mjs config/*.json",
     "dev": "astro dev",
     "build": "astro build",

@@ -1,0 +1,21 @@
+{
+  "name": "avilaops-consent-google-gateway",
+  "account_id": "85b914dcdebf6fa2fce7b819bc542294",
+  "metadata": {
+    "main_module": "worker.mjs",
+    "compatibility_date": "2026-11-14",
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 0.01,
+      "redact_query_string": true,
+      "logs": { "enabled": true, "invocation_logs": false },
+      "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+    }
+  },
+  "workers_dev": false,
+  "previews_enabled": false,
+  "routes": [
+    { "pattern": "avilaops.com/avmetrics/*", "zone_id": "f892de4ea80c3ae2cf2dbc0c1ccf54dd" },
+    { "pattern": "www.avilaops.com/avmetrics/*", "zone_id": "f892de4ea80c3ae2cf2dbc0c1ccf54dd" }
+  ]
+}

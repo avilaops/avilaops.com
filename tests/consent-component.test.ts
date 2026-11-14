@@ -24,3 +24,30 @@ test('um GTM já inicializado não recebe uma segunda visita ao conectar a CMP',
   runInNewContext(script, context);
   assert.equal(context.window.dataLayer.filter(event => event.event === 'gtm.js').length, 1);
 });
+
+test('o carregamento autorizado informa o próprio contêiner ao gateway sem depender de headers do browser', () => {
+  const component = readFileSync(new URL('../src/components/layout/CookiePreferences.astro', import.meta.url), 'utf8');
+  const source = component.split('<script>')[1].split('</script>')[0].replace(/^\s*import .*;\s*$/m, '');
+  const scripts: { src: string; async: boolean }[] = [];
+  const context = {
+    exports: {}, createConsentController,
+    window: {
+      dataLayer: [], google_tag_manager: {},
+      zaraz: { consent: { APIReady: true, getAll: () => ({ analytics: true }) } },
+    },
+    document: {
+      scripts, cookie: '', addEventListener() {}, querySelectorAll: () => [],
+      createElement: () => ({ src: '', async: false }),
+      head: { append(script: { src: string; async: boolean }) { scripts.push(script); } },
+    },
+    location: { hostname: 'avilaops.com', origin: 'https://avilaops.com', href: 'https://avilaops.com/' }, URL,
+  };
+  const script = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
+  runInNewContext(script, context);
+  assert.equal(scripts.length, 1);
+  const url = new URL(scripts[0].src, context.location.origin);
+  assert.equal(url.origin, context.location.origin);
+  assert.equal(url.pathname, '/avmetrics/');
+  assert.equal(url.searchParams.get('id'), 'GTM-MTG7CHVV');
+  assert.equal(scripts[0].async, true);
+});

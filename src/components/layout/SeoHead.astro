@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { site } from '../../data/site';
 import { languageAlternates } from '../../lib/i18n';
 import { canonicalPageUrl, isIndexablePage } from '../../lib/seo';
+import { normalizeSiteSchema } from '../../lib/schema';
 interface Props {
   page: CollectionEntry<'pages'>['data'];
 }
@@ -43,6 +44,10 @@ const schemas =
         },
       ]
     : page.schemas;
+const normalizedSchemas = schemas.map((schema: unknown) => normalizeSiteSchema(schema, {
+  origin: site.origin,
+  organizationImage: new URL('/midia/avila-ops-logo-oficial-c8369715-512.webp', site.origin).href,
+}));
 ---
 
 <meta charset="utf-8" />
@@ -81,7 +86,7 @@ const schemas =
 <meta name="twitter:description" content={page.description} />
 {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
 {socialImageUrl && <meta name="twitter:image:alt" content={page.title} />}
-{schemas.map((schema: unknown) => (
+{normalizedSchemas.map((schema: unknown) => (
   <script
     type="application/ld+json"
     set:html={JSON.stringify(schema, (key, value) => {

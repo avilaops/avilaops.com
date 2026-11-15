@@ -1,8 +1,10 @@
 // Adapted from the reviewed RARA gateway; this Worker never injects HTML or grants consent.
 const HOSTS = new Set(['avilaops.com', 'www.avilaops.com']);
 const PREFIX = '/avmetrics/';
-const TAG = 'GTM-MTG7CHVV';
-const DESTINATION = 'G-T7DZ51MVZK';
+const TAG = 'GTM-MMTBHNRN';
+// Only the corporate business and the product landing pages verified in this host.
+const DESTINATIONS = new Set(['G-1RDXYS7THH', 'G-TPH4PY7RVN', 'G-B4SL3FH4KV', 'G-H8WNWY4KDX', 'G-MF4X1T1D7F', 'G-6H17Z6GW0F', 'G-FWPCJY448E', 'G-R0KTKLT0W9']);
+const COOKIE_NAMES = new Set(['_ga', ...Array.from(DESTINATIONS, id => '_ga_' + id.slice(2))]);
 const REDIRECT_HOSTS = new Set(['fps.goog', 'www.googletagmanager.com', 'www.google-analytics.com', 'region1.google-analytics.com']);
 const REDIRECT_STATUS = new Set([301, 302, 303, 307, 308]);
 
@@ -16,8 +18,8 @@ function reject(status, message = null) {
 }
 
 function validIds(url) {
-  return url.searchParams.getAll('id').every(id => [TAG, DESTINATION].includes(id)) &&
-    url.searchParams.getAll('tid').every(id => id === DESTINATION);
+  return url.searchParams.getAll('id').every(id => id === TAG || DESTINATIONS.has(id)) &&
+    url.searchParams.getAll('tid').every(id => DESTINATIONS.has(id));
 }
 
 function upstreamRequest(url, method, headers, body) {
@@ -51,7 +53,7 @@ export default {
     }
     // GA4 client/session identity stays in the browser. Never forward SSO, consent,
     // another property's cookies, advertising identifiers, or server-side FPID.
-    const cookies = (request.headers.get('cookie') || '').split(';').map(c => c.trim()).filter(c => /^(?:_ga|_ga_T7DZ51MVZK)=/.test(c));
+    const cookies = (request.headers.get('cookie') || '').split(';').map(c => c.trim()).filter(c => COOKIE_NAMES.has(c.split('=')[0]));
     if (cookies.length) headers.set('cookie', cookies.join('; '));
     headers.set('X-Gtg-Implementation', 'CloudflareWorker');
     headers.set('X-Gtg-Tag-Id', TAG);

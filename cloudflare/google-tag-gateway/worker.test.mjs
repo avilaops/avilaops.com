@@ -31,8 +31,8 @@ test('document navigation never runs a measurement script, including query bypas
   forbiddenUpstream(t);
   for (const path of [
     '/avmetrics/',
-    '/avmetrics/?id=GTM-MTG7CHVV',
-    '/avmetrics/gtm.js?id=GTM-MTG7CHVV',
+    '/avmetrics/?id=GTM-MMTBHNRN',
+    '/avmetrics/gtm.js?id=GTM-MMTBHNRN',
     '/avmetrics/?validate_geo=healthy',
     '/avmetrics/healthy',
   ]) {
@@ -51,8 +51,8 @@ test('unsupported methods and foreign or ambiguous destinations are rejected wit
   for (const [path, method, status] of [
     ['/avmetrics/?id=G-OTHER', 'GET', 400],
     ['/avmetrics/?tid=G-OTHER', 'GET', 400],
-    ['/avmetrics/?id=GTM-MTG7CHVV&id=G-OTHER', 'GET', 400],
-    ['/avmetrics/?tid=G-T7DZ51MVZK&tid=G-OTHER', 'GET', 400],
+    ['/avmetrics/?id=GTM-MMTBHNRN&id=G-OTHER', 'GET', 400],
+    ['/avmetrics/?tid=G-1RDXYS7THH&tid=G-OTHER', 'GET', 400],
     ['/avmetrics/', 'DELETE', 405],
     ['/avmetrics/', 'PUT', 405],
   ]) assert.equal((await worker.fetch(new Request('https://avilaops.com' + path, { method }))).status, status, path);
@@ -74,8 +74,8 @@ test('the existing consent loader works unchanged on root and www without an id 
   }
   assert.equal(requests.length, 2);
   for (const request of requests) {
-    assert.equal(request.url, 'https://fps.goog/avmetrics/?id=GTM-MTG7CHVV');
-    assert.equal(request.headers.get('x-gtg-tag-id'), 'GTM-MTG7CHVV');
+    assert.equal(request.url, 'https://fps.goog/avmetrics/?id=GTM-MMTBHNRN');
+    assert.equal(request.headers.get('x-gtg-tag-id'), 'GTM-MMTBHNRN');
     assert.equal(request.headers.get('x-gtg-implementation'), 'CloudflareWorker');
   }
 });
@@ -87,18 +87,28 @@ test('missing id is not silently interpreted as a script for fetch or collector 
   }
 });
 
+test('verified public product destinations are allowed while another business stays blocked', async t => {
+  const forwarded = [];
+  upstream(t, async request => { forwarded.push(request.url); return new Response(null, { status: 204 }); });
+  for (const id of ["G-1RDXYS7THH","G-TPH4PY7RVN","G-B4SL3FH4KV","G-H8WNWY4KDX","G-MF4X1T1D7F","G-6H17Z6GW0F","G-FWPCJY448E","G-R0KTKLT0W9"]) {
+    assert.equal((await worker.fetch(new Request('https://avilaops.com/avmetrics/g/collect?tid=' + id))).status, 204, id);
+  }
+  assert.equal((await worker.fetch(new Request('https://avilaops.com/avmetrics/g/collect?tid=G-N7Y6R9XVS4'))).status, 400);
+  assert.equal(forwarded.length, 8);
+});
+
 test('explicit own script IDs and health checks remain compatible with the upstream gateway', async t => {
   const urls = [];
   upstream(t, async request => { urls.push(request.url); return new Response('ok'); });
   for (const path of [
-    '/avmetrics/?id=GTM-MTG7CHVV&l=dataLayer',
-    '/avmetrics/gtag/js?id=G-T7DZ51MVZK',
+    '/avmetrics/?id=GTM-MMTBHNRN&l=dataLayer',
+    '/avmetrics/gtag/js?id=G-1RDXYS7THH',
     '/avmetrics/healthy',
     '/avmetrics/?validate_geo=healthy',
   ]) assert.equal((await worker.fetch(new Request('https://avilaops.com' + path))).status, 200, path);
   assert.deepEqual(urls, [
-    'https://fps.goog/avmetrics/?id=GTM-MTG7CHVV&l=dataLayer',
-    'https://fps.goog/avmetrics/gtag/js?id=G-T7DZ51MVZK',
+    'https://fps.goog/avmetrics/?id=GTM-MMTBHNRN&l=dataLayer',
+    'https://fps.goog/avmetrics/gtag/js?id=G-1RDXYS7THH',
     'https://fps.goog/avmetrics/healthy',
     'https://fps.goog/avmetrics/?validate_geo=healthy',
   ]);
@@ -114,7 +124,7 @@ test('only this GA4 property cookies survive and no original IP, auth or query-b
   });
   const request = new Request('https://www.avilaops.com/avmetrics/healthy', { headers: {
     authorization: 'Bearer private',
-    cookie: 'session=private; avila-consent=private; _ga=own-client; _ga_T7DZ51MVZK=own-session; _ga_OTHER=foreign-property; _gcl_au=ad-id; FPID=server-id',
+    cookie: 'session=private; avila-consent=private; _ga=own-client; _ga_1RDXYS7THH=own-session; _ga_OTHER=foreign-property; _gcl_au=ad-id; FPID=server-id',
     referer: 'https://www.avilaops.com/?email=private@example.com',
     origin: 'https://www.avilaops.com',
     'cf-connecting-ip': '192.0.2.10',
@@ -130,7 +140,7 @@ test('only this GA4 property cookies survive and no original IP, auth or query-b
   Object.defineProperty(request, 'cf', { value: { country: 'BR', regionCode: 'SP', latitude: '-23.5', longitude: '-46.6', city: 'Sao Paulo' } });
   const response = await worker.fetch(request);
   assert.equal(await response.text(), 'ok');
-  assert.equal(forwarded.headers.get('cookie'), '_ga=own-client; _ga_T7DZ51MVZK=own-session');
+  assert.equal(forwarded.headers.get('cookie'), '_ga=own-client; _ga_1RDXYS7THH=own-session');
   for (const name of ['authorization', 'cf-connecting-ipv6', 'true-client-ip', 'forwarded', 'x-secret', 'x-forwarded-geolocation']) {
     assert.equal(forwarded.headers.get(name), null, name);
   }
@@ -151,15 +161,15 @@ test('POST collector preserves the browser client/session identifiers and event 
   let forwarded;
   let body;
   upstream(t, async request => { forwarded = request; body = await request.text(); return new Response(null, { status: 204 }); });
-  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/ga/g/c?tid=G-T7DZ51MVZK&cid=123.456&sid=789&gcs=G101', {
-    method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8', cookie: '_ga=GA1.1.123.456; _ga_T7DZ51MVZK=session' },
+  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/ga/g/c?tid=G-1RDXYS7THH&cid=123.456&sid=789&gcs=G101', {
+    method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8', cookie: '_ga=GA1.1.123.456; _ga_1RDXYS7THH=session' },
     body: 'en=page_view\ndl=https%3A%2F%2Favilaops.com%2F',
   }));
   assert.equal(response.status, 204);
-  assert.equal(forwarded.url, 'https://fps.goog/avmetrics/ga/g/c?tid=G-T7DZ51MVZK&cid=123.456&sid=789&gcs=G101');
+  assert.equal(forwarded.url, 'https://fps.goog/avmetrics/ga/g/c?tid=G-1RDXYS7THH&cid=123.456&sid=789&gcs=G101');
   assert.equal(forwarded.method, 'POST');
   assert.equal(body, 'en=page_view\ndl=https%3A%2F%2Favilaops.com%2F');
-  assert.equal(forwarded.headers.get('cookie'), '_ga=GA1.1.123.456; _ga_T7DZ51MVZK=session');
+  assert.equal(forwarded.headers.get('cookie'), '_ga=GA1.1.123.456; _ga_1RDXYS7THH=session');
   assert.equal(response.headers.get('set-cookie'), null);
 });
 
@@ -168,16 +178,16 @@ test('approved redirects stay inside the Worker so the browser never receives a 
   upstream(t, async request => {
     urls.push(request.url);
     return urls.length === 1
-      ? new Response(null, { status: 302, headers: { location: 'https://www.googletagmanager.com/gtm.js?id=GTM-MTG7CHVV' } })
+      ? new Response(null, { status: 302, headers: { location: 'https://www.googletagmanager.com/gtm.js?id=GTM-MMTBHNRN' } })
       : new Response('/* tag */', { headers: { 'content-type': 'application/javascript' } });
   });
-  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/?id=GTM-MTG7CHVV'));
+  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/?id=GTM-MMTBHNRN'));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('location'), null);
   assert.equal(await response.text(), '/* tag */');
   assert.deepEqual(urls, [
-    'https://fps.goog/avmetrics/?id=GTM-MTG7CHVV',
-    'https://www.googletagmanager.com/gtm.js?id=GTM-MTG7CHVV',
+    'https://fps.goog/avmetrics/?id=GTM-MMTBHNRN',
+    'https://www.googletagmanager.com/gtm.js?id=GTM-MMTBHNRN',
   ]);
 });
 
@@ -186,14 +196,14 @@ test('307 collector redirect preserves the POST event once on each required hop'
   upstream(t, async request => {
     hops.push({ url: request.url, method: request.method, body: await request.text() });
     return hops.length === 1
-      ? new Response(null, { status: 307, headers: { location: 'https://www.google-analytics.com/g/collect?tid=G-T7DZ51MVZK' } })
+      ? new Response(null, { status: 307, headers: { location: 'https://www.google-analytics.com/g/collect?tid=G-1RDXYS7THH' } })
       : new Response(null, { status: 204 });
   });
-  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/ga/g/c?tid=G-T7DZ51MVZK', { method: 'POST', body: 'en=page_view&cid=123.456' }));
+  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/ga/g/c?tid=G-1RDXYS7THH', { method: 'POST', body: 'en=page_view&cid=123.456' }));
   assert.equal(response.status, 204);
   assert.deepEqual(hops, [
-    { url: 'https://fps.goog/avmetrics/ga/g/c?tid=G-T7DZ51MVZK', method: 'POST', body: 'en=page_view&cid=123.456' },
-    { url: 'https://www.google-analytics.com/g/collect?tid=G-T7DZ51MVZK', method: 'POST', body: 'en=page_view&cid=123.456' },
+    { url: 'https://fps.goog/avmetrics/ga/g/c?tid=G-1RDXYS7THH', method: 'POST', body: 'en=page_view&cid=123.456' },
+    { url: 'https://www.google-analytics.com/g/collect?tid=G-1RDXYS7THH', method: 'POST', body: 'en=page_view&cid=123.456' },
   ]);
 });
 
@@ -205,7 +215,7 @@ test('303 response changes POST to a bodyless GET', async t => {
       ? new Response(null, { status: 303, headers: { location: 'https://fps.goog/avmetrics/healthy' } })
       : new Response('ok');
   });
-  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/ga/g/c?tid=G-T7DZ51MVZK', { method: 'POST', body: 'en=page_view' }));
+  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/ga/g/c?tid=G-1RDXYS7THH', { method: 'POST', body: 'en=page_view' }));
   assert.equal(response.status, 200);
   assert.deepEqual(hops, [{ method: 'POST', body: 'en=page_view' }, { method: 'GET', body: '' }]);
 });
@@ -221,14 +231,14 @@ test('unapproved redirects and redirect loops fail closed without exposing priva
     ['https://www.googletagmanager.com:8443/gtm.js', 1],
     ['https://user:secret@www.googletagmanager.com/gtm.js', 1],
     ['https://www.googletagmanager.com/gtm.js?id=G-OTHER', 1],
-    ['https://fps.goog/avmetrics/?id=GTM-MTG7CHVV', 4],
+    ['https://fps.goog/avmetrics/?id=GTM-MMTBHNRN', 4],
   ];
   let target;
   let calls;
   upstream(t, async () => { calls++; return new Response(null, { status: 302, headers: { location: target } }); });
   for (const [redirect, expectedCalls] of cases) {
     target = redirect; calls = 0;
-    const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/?id=GTM-MTG7CHVV'));
+    const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/?id=GTM-MMTBHNRN'));
     assert.equal(response.status, 502, redirect);
     assert.equal(response.headers.get('location'), null);
     assert.equal(response.headers.get('cache-control'), 'no-store');
@@ -243,7 +253,7 @@ test('network failure returns a non-cacheable error and never logs a URL, cookie
   t.after(() => { console.error = originalError; });
   console.error = message => messages.push(message);
   upstream(t, async () => { throw new Error('private request details'); });
-  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/?id=GTM-MTG7CHVV&private=secret'));
+  const response = await worker.fetch(new Request('https://avilaops.com/avmetrics/?id=GTM-MMTBHNRN&private=secret'));
   assert.equal(response.status, 502);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal(await response.text(), 'Measurement unavailable');

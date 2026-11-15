@@ -20,17 +20,16 @@ const { language = 'pt-BR' } = Astro.props;
       dataLayer?: Record<string, unknown>[];
       google_tag_manager?: Record<string, unknown>;
       zaraz?: { consent?: ConsentApi };
-      'ga-disable-G-T7DZ51MVZK'?: boolean;
+      'ga-disable-G-1RDXYS7THH'?: boolean;
       uetq?: { push: (...args: unknown[]) => unknown };
       UET?: new (options: Record<string, unknown>) => { push: (...args: unknown[]) => unknown };
     }
   }
 
-  const container = 'GTM-MTG7CHVV';
   const enabled = ['avilaops.com', 'www.avilaops.com'].includes(
     location.hostname,
   );
-  if (enabled) window['ga-disable-G-T7DZ51MVZK'] = true;
+  if (enabled) window['ga-disable-G-1RDXYS7THH'] = true;
   const uetPush = (...args: unknown[]) => {
     const queue = (window.uetq ||= [] as unknown[]);
     queue.push(...args);
@@ -59,7 +58,7 @@ const { language = 'pt-BR' } = Astro.props;
   });
   const push = (event: Record<string, unknown>) => {
     if (event.event === 'avila_consent_update') {
-      window['ga-disable-G-T7DZ51MVZK'] =
+      window['ga-disable-G-1RDXYS7THH'] =
         event.avila_consent_analytics !== true;
     }
     (window.dataLayer ||= []).push(event);
@@ -68,24 +67,15 @@ const { language = 'pt-BR' } = Astro.props;
     enabled,
     push,
     start() {
-      if (!window.dataLayer?.some((event) => event?.event === 'gtm.js')) {
-        push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      }
-      if (window.google_tag_manager?.[container]) return;
       const existing = [...document.scripts].some((script) => {
         if (!script.src) return false;
         const url = new URL(script.src, location.href);
-        return (
-          (url.origin === location.origin &&
-            url.pathname.startsWith('/avmetrics/')) ||
-          (url.hostname === 'www.googletagmanager.com' &&
-            url.searchParams.get('id') === container)
-        );
+        return url.origin === location.origin && url.pathname === '/measurement/entry.mjs';
       });
       if (existing) return;
       const script = document.createElement('script');
-      script.async = true;
-      script.src = `/avmetrics/?id=${container}`;
+      script.type = 'module';
+      script.src = '/measurement/entry.mjs';
       document.head.append(script);
     },
     clear(choice) {

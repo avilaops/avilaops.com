@@ -40,7 +40,7 @@ with sync_playwright() as p:
         assert page.locator('form :required').count() == 3
         # Simulate a blocked popup: the native fallback link must still work.
         page.evaluate('window.open = () => null')
-        page.get_by_role('button', name='Continuar pelo WhatsApp').click()
+        page.get_by_role('button', name='Solicitar meu protótipo grátis').click()
         fallback = page.get_by_role('link', name='Abrir WhatsApp', exact=True)
         fallback.wait_for()
         text = parse_qs(urlparse(fallback.get_attribute('href')).query)['text'][0]
@@ -61,10 +61,23 @@ with sync_playwright() as p:
         page.screenshot(path=f'reports/design/marketing-brief-{width}.png', full_page=True)
         page.locator('[name=company]').fill('Empresa atualizada')
         assert page.locator('.form-follow-up').count() == 0
+        page.locator('.prototype-optional summary').click()
         page.locator('[name=email]').fill('invalido')
-        page.get_by_role('button', name='Continuar pelo WhatsApp').click()
+        page.get_by_role('button', name='Solicitar meu protótipo grátis').click()
         assert page.locator('.form-follow-up').count() == 0
         assert not page.locator('[name=email]').evaluate('(el) => el.validity.valid')
+        page.goto(origin + '/criar-meu-resumo/?solucao=erp&utm_source=teste', wait_until='networkidle')
+        wait_for_condition(page, 'document.querySelector("select[name=solution]").value === "erp"')
+        assert page.locator('.prototype-context').is_visible()
+        assert not page.locator('.prototype-optional').evaluate('(el) => el.open')
+        page.locator('.prototype-optional summary').click()
+        page.locator('[name=reference]').fill('https://example.com/')
+        page.locator('[name=name]').fill('Pessoa Teste')
+        page.locator('[name=company]').fill('Empresa Teste')
+        page.evaluate('window.open = () => null')
+        page.get_by_role('button', name='Solicitar meu protótipo grátis').click()
+        message = parse_qs(urlparse(page.get_by_role('link', name='Abrir WhatsApp', exact=True).get_attribute('href')).query)['text'][0]
+        assert 'utm_source=teste' in message and 'https://example.com/' in message and 'ERP e gestão' in message
     for slug, resource, topic in [
         ('o-que-e-crm-cadastro-de-clientes-que-trabalha', '/crm/', 'crm'),
         ('whatsapp-clonado-como-evitar-e-o-que-fazer', '/servicos/', 'orientacao'),

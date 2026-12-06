@@ -82,7 +82,7 @@ with sync_playwright() as p:
     page.get_by_label('Conte um pouco sobre a sua ideia').fill('Teste local da navegação. Nenhuma mensagem enviada.')
     page.context.route('https://wa.me/**', lambda route: route.fulfill(status=200, body='Preview intercepted locally'))
     with page.expect_popup() as popup_info:
-        page.get_by_role('button', name='Continuar pelo WhatsApp').click()
+        page.get_by_role('button', name='Solicitar meu protótipo grátis').click()
     popup = popup_info.value
     popup.wait_for_load_state()
     form_ok = 'wa.me/5517997811471?text=' in popup.url and 'Empresa%20de%20teste' in popup.url

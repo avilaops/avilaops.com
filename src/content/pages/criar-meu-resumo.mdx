@@ -1,7 +1,7 @@
 ---
 path: "/criar-meu-resumo"
-title: "Protótipo grátis: conte sobre o seu negócio | Avila Ops"
-description: "Responda algumas perguntas rápidas sobre o seu projeto e receba um resumo pronto para a gente começar a conversa."
+title: "Protótipo grátis em até 48 horas | Avila Ops"
+description: "Solicite um protótipo navegável gratuito para sua empresa, em até 48 horas após o alinhamento do escopo inicial, sem compromisso de contratação."
 image: "https://avilaops.com/media/previews/business.webp"
 socialImage: "https://avilaops.com/og/brand-2026/criar-meu-resumo.jpg"
 canonical: "https://avilaops.com/criar-meu-resumo/"
@@ -11,20 +11,10 @@ schemas: [{"@context":"https://schema.org","@type":"Organization","@id":"https:/
 author: "Equipe Avila Ops"
 published: ""
 modified: ""
-heading: "Qual é o seu nível de familiaridade com a criação de sites?"
-words: 77
+heading: "Veja sua ideia ganhar vida em até 48 horas."
+words: 270
 ---
 
-import Section from '@components/mdx/Section.astro';
-import Hero from '@components/mdx/Hero.astro';
-import Cards from '@components/mdx/Cards.astro';
-import Card from '@components/mdx/Card.astro';
-import Actions from '@components/mdx/Actions.astro';
-import BriefForm from '@components/BriefForm.jsx';
-import Embed from '@components/mdx/Embed.astro';
+import PrototypeLanding from '@components/PrototypeLanding.jsx';
 
-# Vamos construir o próximo passo da sua empresa.
-
-Conte o que você precisa. Organizamos suas informações e continuamos a conversa pelo WhatsApp.
-
-<BriefForm client:load />
+<PrototypeLanding client:load />

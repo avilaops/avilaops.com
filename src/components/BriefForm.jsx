@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { site } from '../data/site';
 import {
@@ -6,7 +6,7 @@ import {
   briefingPreset,
   buildBriefingMessage,
 } from '../lib/marketing';
-export default function BriefForm({ language = 'pt-BR' }) {
+export default function BriefForm({ language = 'pt-BR', prototype = false, onSolutionChange }) {
   const english = language === 'en-US';
   const text = (pt, en) => (english ? en : pt);
   const topicLabels = {
@@ -24,10 +24,21 @@ export default function BriefForm({ language = 'pt-BR' }) {
   const [result, setResult] = useState(null);
   const [copyStatus, setCopyStatus] = useState('');
   const helpId = useId();
+  const started = useRef(false);
+  function track(name, parameters = {}) {
+    if (!prototype) return;
+    window.__avilaMeasurement?.track(name, { form_type: 'prototype', ...parameters });
+  }
+  function start() {
+    if (!started.current) {
+      started.current = true;
+      track('form_start');
+    }
+  }
   useEffect(() => {
-    setSolution(
-      briefingPreset(window.location.search, window.location.pathname),
-    );
+    const preset = briefingPreset(window.location.search, window.location.pathname);
+    setSolution(preset);
+    onSolutionChange?.(preset);
   }, []);
   function submit(event) {
     event.preventDefault();
@@ -35,7 +46,7 @@ export default function BriefForm({ language = 'pt-BR' }) {
     const topic = briefingTopics.find(
       (item) => item.id === data.get('solution'),
     );
-    const messageText = buildBriefingMessage(
+    let messageText = buildBriefingMessage(
       {
         name: String(data.get('name') ?? ''),
         company: String(data.get('company') ?? ''),
@@ -50,6 +61,19 @@ export default function BriefForm({ language = 'pt-BR' }) {
       },
       language,
     );
+    if (prototype) {
+      const reference = String(data.get('reference') ?? '').trim();
+      const params = new URLSearchParams(window.location.search);
+      const campaign = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+        .map(key => [key, params.get(key)])
+        .filter(([, value]) => value && /^[a-zA-Z0-9._-]{1,80}$/.test(value) && !/\d{9,}/.test(value))
+        .map(([key, value]) => key + '=' + value);
+      messageText = text('Gostaria de solicitar um protótipo grátis.', 'I would like to request a free prototype.') + '\n\n' + messageText;
+      if (reference) messageText += '\n' + text('Referência: ', 'Reference: ') + reference;
+      if (campaign.length) messageText += '\n\n' + text('Campanha: ', 'Campaign: ') + campaign.join(' | ');
+      track('form_submit', { feature_name: topic?.id || 'orientacao' });
+      track('whatsapp_click', { contact_channel: 'whatsapp' });
+    }
     const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(messageText)}`;
     setResult({ text: messageText, url });
     setCopyStatus('');
@@ -73,6 +97,8 @@ export default function BriefForm({ language = 'pt-BR' }) {
     <form
       className="brief-form"
       onSubmit={submit}
+      onFocusCapture={start}
+      onInvalidCapture={(event) => { const details = event.target.closest("details"); if (details) details.open = true; }}
       onChange={() => {
         if (result) setResult(null);
         setCopyStatus('');
@@ -99,6 +125,7 @@ export default function BriefForm({ language = 'pt-BR' }) {
           />
         </label>
       </div>
+      {!prototype && <>
       <label>
         {text('E-mail profissional', 'Work email')}{' '}
         <span className="optional-field">
@@ -119,13 +146,19 @@ export default function BriefForm({ language = 'pt-BR' }) {
           'The conversation continues on WhatsApp. Add your email if you would like to include it in the summary.',
         )}
       </p>
+      </>}
       <label>
         {text('Como podemos ajudar?', 'How can we help?')}
         <select
           name="solution"
           required
           value={solution}
-          onChange={(event) => setSolution(event.target.value)}
+          onChange={(event) => {
+            const value = event.target.value;
+            setSolution(value);
+            onSolutionChange?.(value);
+            track('solution_selected', { feature_name: value });
+          }}
         >
           <option value="" disabled>
             {text('Escolha um ponto de partida', 'Choose a starting point')}
@@ -147,7 +180,7 @@ export default function BriefForm({ language = 'pt-BR' }) {
         </span>
         <textarea
           name="message"
-          rows={4}
+          rows={prototype ? 3 : 4}
           maxLength={3000}
           placeholder={text(
             'Ex.: recebemos pedidos pelo WhatsApp e precisamos acompanhar cada cliente.',
@@ -155,6 +188,36 @@ export default function BriefForm({ language = 'pt-BR' }) {
           )}
         />
       </label>
+      {prototype && <details className="prototype-optional">
+        <summary>{text('Adicionar e-mail ou link de referência (opcional)', 'Add email or reference link (optional)')}</summary>
+        <div className="prototype-extra">
+      <label>
+        {text('E-mail profissional', 'Work email')}{' '}
+        <span className="optional-field">
+          {text('(opcional)', '(optional)')}
+        </span>
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          maxLength={200}
+          placeholder={text('voce@empresa.com.br', 'you@company.com')}
+          aria-describedby={helpId}
+        />
+      </label>
+      <p className="field-hint" id={helpId}>
+        {text(
+          'A conversa continua pelo WhatsApp. Informe o e-mail se quiser incluí-lo no resumo.',
+          'The conversation continues on WhatsApp. Add your email if you would like to include it in the summary.',
+        )}
+      </p>
+
+          <label>
+            {text('Link de referência (opcional)', 'Reference link (optional)')}
+            <input name="reference" type="url" placeholder="https://" maxLength={500} />
+          </label>
+        </div>
+      </details>}
       <p className="form-note">
         {text(
           'Ao continuar, suas informações serão incluídas em uma mensagem no WhatsApp. Você confere e envia quando quiser.',
@@ -172,7 +235,7 @@ export default function BriefForm({ language = 'pt-BR' }) {
         .
       </p>
       <button className="button primary" type="submit">
-        {text('Continuar pelo WhatsApp', 'Continue on WhatsApp')}{' '}
+        {prototype ? text('Solicitar meu protótipo grátis', 'Request my free prototype') : text('Continuar pelo WhatsApp', 'Continue on WhatsApp')}{' '}
         <ArrowUpRight size={17} />
       </button>
       {result && (
@@ -188,6 +251,7 @@ export default function BriefForm({ language = 'pt-BR' }) {
             <a
               className="button secondary"
               href={result.url}
+              onClick={() => track("whatsapp_click", { contact_channel: "whatsapp" })}
               target="_blank"
               rel="noopener noreferrer"
             >

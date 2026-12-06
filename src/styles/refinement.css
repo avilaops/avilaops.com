@@ -136,3 +136,22 @@
   .solution-card:hover,
   .button:hover svg { transform: none; }
 }
+
+/* Temporary homepage purple palette experiment. Keep global brand tokens intact. */
+.home-page .home-gradient {
+  background: linear-gradient(122deg, #ede9fe 8%, #c4b5fd 29%, #a78bfa 49%, #7c3aed 72%, #5b21b6 98%);
+}
+.home-page .hero,
+.home-page .site-header:not(.is-scrolled) {
+  --accent: #6d28d9;
+  --accent-strong: #5b21b6;
+  --accent-soft: #ede9fe;
+  --brand-blue: #7c3aed;
+}
+.home-page .hero .button.primary {
+  border-color: #6d28d9;
+  box-shadow: 0 1px 2px #0a254018, 0 5px 14px #7c3aed30, inset 0 1px #ffffff30;
+}
+.home-page .hero .button.primary:hover {
+  box-shadow: 0 2px 4px #0a254018, 0 8px 22px #7c3aed40;
+}

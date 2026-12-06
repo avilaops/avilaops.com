@@ -2,7 +2,7 @@ const RESERVED = /^\/(api|oauth|\.well-known|_next|cdn-cgi)(\/|$)/i;
 const BLOCKED = new Set(['redirect', 'sso']);
 const MATCH_ID = /^[A-Z]+-[A-Z0-9]{6,20}$/;
 const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-const EVENTS = new Set(['page_view', 'click', 'contact_click', 'form_submitted', 'sign_up', 'login', 'activation_completed', 'feature_used', 'subscription_started', 'view_item_list', 'select_item', 'view_item', 'add_to_cart', 'remove_from_cart', 'view_cart', 'begin_checkout', 'add_shipping_info', 'add_payment_info', 'purchase', 'refund']);
+const EVENTS = new Set(['page_view', 'click', 'contact_click', 'form_submitted', 'form_start', 'solution_selected', 'form_submit', 'whatsapp_click', 'sign_up', 'login', 'activation_completed', 'feature_used', 'subscription_started', 'view_item_list', 'select_item', 'view_item', 'add_to_cart', 'remove_from_cart', 'view_cart', 'begin_checkout', 'add_shipping_info', 'add_payment_info', 'purchase', 'refund']);
 
 function matches(path, prefix) {
   return prefix === '/' ? path === '/' : path === prefix || path.startsWith(prefix + '/');

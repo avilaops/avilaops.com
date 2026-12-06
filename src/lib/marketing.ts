@@ -38,7 +38,9 @@ export function buildBriefingMessage(
 }
 
 export function briefingPreset(search: string, pathname = ''): string {
-  const requested = new URLSearchParams(search).get('interesse');
+  const params = new URLSearchParams(search);
+  const raw = params.get('solucao') ?? params.get('interesse');
+  const requested = raw === 'ecommerce' || raw === 'e-commerce-b2b' ? 'e-commerce' : raw;
   if (requested !== null)
     return briefingTopics.some((topic) => topic.id === requested)
       ? requested

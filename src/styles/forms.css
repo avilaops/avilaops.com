@@ -97,3 +97,41 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+
+/* Dedicated prototype landing. No changes to shared forms. */
+.prototype-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(28px, 6vw, 90px); align-items: start; }
+.prototype-offer { padding-top: clamp(0px, 3vw, 36px); }
+.prototype-landing .prototype-kicker { font-size: 12px; letter-spacing: .09em; font-weight: 700; color: var(--accent); margin: 0 0 18px; }
+.prototype-landing h1 { font-size: clamp(2.45rem, 4.5vw, 4rem); line-height: 1.08; letter-spacing: -.045em; }
+.prototype-landing .prototype-description { font-size: 18px; line-height: 1.65; }
+.prototype-landing .prototype-context { color: var(--accent); font-size: 14px; font-weight: 600; }
+.prototype-benefits { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 10px; }
+.prototype-benefits li { display: flex; gap: 10px; align-items: center; color: var(--ink); font-weight: 550; margin: 0; }
+.prototype-benefits svg, .prototype-steps svg { color: var(--accent); flex-shrink: 0; }
+.prototype-landing .prototype-condition { font-size: 13px; max-width: 440px; }
+.prototype-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 3vw, 34px); box-shadow: 0 12px 40px -25px #0a254044; }
+.prototype-landing .prototype-card h2 { margin: 0 0 10px; font-size: 26px; }
+.prototype-card .brief-form { margin-top: 0; gap: 16px; max-width: none; }
+.prototype-card .form-grid { gap: 12px; }
+.prototype-card .brief-form > .button { width: 100%; justify-content: center; min-height: 48px; text-align: center; }
+.prototype-optional summary, .prototype-faq summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.prototype-optional summary { font-size: 13px; padding: 8px 0; }
+.prototype-extra { display: grid; gap: 16px; padding-top: 12px; }
+.prototype-extra .field-hint { margin-top: -7px; }
+.prototype-process, .prototype-faq { border-top: 1px solid var(--line); margin-top: 52px; padding-top: 32px; }
+.prototype-landing .prototype-process h2, .prototype-landing .prototype-faq h2 { margin: 0 0 24px; font-size: 30px; }
+.prototype-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.prototype-steps > div { padding: 22px; border: 1px solid var(--line); border-radius: 12px; }
+.prototype-landing .prototype-steps h3 { font-size: 18px; margin: 14px 0 8px; }
+.prototype-landing .prototype-steps p { font-size: 14px; margin: 0; }
+.prototype-faq { max-width: 850px; }
+.prototype-faq details { padding: 17px 0; border-bottom: 1px solid var(--line); }
+.prototype-faq details p { margin: 12px 0 0; font-size: 15px; }
+@media (max-width: 800px) {
+  .prototype-grid, .prototype-steps { grid-template-columns: minmax(0, 1fr); }
+  .prototype-card .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .prototype-landing .prototype-description { font-size: 16px; }
+  .prototype-card { padding: 18px; }
+  .prototype-process, .prototype-faq { margin-top: 32px; }
+}

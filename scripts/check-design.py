@@ -77,6 +77,7 @@ with sync_playwright() as p:
     page.goto(origin + '/criar-meu-resumo/', wait_until='networkidle')
     page.get_by_label('Seu nome').fill('Teste de validação')
     page.get_by_label('Empresa', exact=True).fill('Empresa de teste')
+    page.locator('.prototype-optional summary').click()
     page.get_by_label('E-mail profissional').fill('teste@example.com')
     page.get_by_label('Como podemos ajudar?').select_option(label='Automação e integrações')
     page.get_by_label('Conte um pouco sobre a sua ideia').fill('Teste local da navegação. Nenhuma mensagem enviada.')

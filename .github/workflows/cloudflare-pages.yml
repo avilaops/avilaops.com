@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: avilaops/motor-web
-          ref: d5067bbbe3522f459367af3b58b4298324801f82
+          ref: a1bba366c848bf2df3634cba6de2649a8626435c
           path: .publicacao-texto
           persist-credentials: false
       - name: Install text publisher
@@ -104,6 +104,72 @@ jobs:
             JSON.parse(read(file));
           }
           console.log('SEO validado: ' + publicUrls.size + ' URLs publicas, ' + manifest.paginas.length + ' paginas de texto.');
+          NODE
+      - name: Audit Motor Web SEO migration (isolated)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          audit="$(mktemp -d)"
+          trap 'rm -rf "$audit"' EXIT
+          mkdir "$audit/dist"
+          cp -a dist/. "$audit/dist/"
+          node --input-type=module - "$audit/config.json" <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const site = JSON.parse(readFileSync('config/site.json', 'utf8'));
+          writeFileSync(process.argv[2], JSON.stringify({
+            origem: site.origin,
+            nome: site.name,
+            idioma: 'pt-BR',
+            imagem: site.logo,
+            excluirRotas: ['/404', '/us/demo', '/en/us/demo', '/exemplo-landing', '/en/exemplo-landing'],
+          }));
+          NODE
+          if ! node .publicacao-texto/bin/publicar-seo.mjs --diretorio "$audit/dist" --configuracao "$audit/config.json"; then
+            echo '::warning::Motor Web SEO failed on the isolated artifact; production sitemap and robots.txt are unchanged.'
+            echo '### Motor Web SEO: compatibility audit failed during generation' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          node --input-type=module - "$audit/dist" <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const shadow = process.argv[2];
+          const read = (root, file) => readFileSync(join(root, file), 'utf8');
+          const unescapeXml = (text) => text.replace(/&(?:amp|lt|gt|quot|apos);/g, value => ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'"}[value]));
+          const urls = (xml) => [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map(match => unescapeXml(match[1]));
+          const images = (xml) => new Set([...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].flatMap(match => {
+            const page = match[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+            return page ? [...match[1].matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(image => unescapeXml(page) + ' | ' + unescapeXml(image[1])) : [];
+          }));
+          const original = new Set(['sitemap-paginas.xml', 'sitemap-posts.xml', 'sitemap-categorias.xml'].flatMap(file => urls(read('dist', file))));
+          const generated = new Set(urls(read(shadow, 'sitemap.xml')));
+          const oldImages = images(read('dist', 'sitemap-imagens.xml'));
+          const newImages = images(read(shadow, 'sitemap-images.xml'));
+          const diff = (left, right) => [...left].filter(item => !right.has(item));
+          const missing = diff(original, generated);
+          const extra = diff(generated, original);
+          const missingImages = diff(oldImages, newImages);
+          const extraImages = diff(newImages, oldImages);
+          const robotsChanged = read('dist', 'robots.txt') !== read(shadow, 'robots.txt');
+          const summary = [
+            '### Motor Web SEO compatibility audit (isolated, not published)',
+            '- Production URLs: ' + original.size,
+            '- Motor Web URLs: ' + generated.size,
+            '- URLs missing from Motor Web: ' + missing.length,
+            '- Extra URLs in Motor Web: ' + extra.length,
+            '- Image associations missing from Motor Web: ' + missingImages.length,
+            '- Extra image associations in Motor Web: ' + extraImages.length,
+            '- robots.txt differs: ' + robotsChanged,
+            '- Existing sitemap names, hreflang, HTML metadata and headers remain owned by Astro.',
+          ];
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n');
+          console.log(summary.join('\n'));
+          for (const [name, values] of [['Missing URLs', missing], ['Extra URLs', extra], ['Missing image associations', missingImages], ['Extra image associations', extraImages]]) {
+            if (values.length) console.log(name + ':\n' + values.slice(0, 20).join('\n'));
+          }
+          if (missing.length || extra.length || missingImages.length || extraImages.length || robotsChanged) {
+            console.log('::warning::SEO output differs; direct replacement is not safe. No production files were modified.');
+            process.exitCode = 1;
+          }
           NODE
       - name: Publish Pages
         if: github.event_name != 'pull_request'

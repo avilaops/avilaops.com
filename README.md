@@ -10,7 +10,7 @@ npm run build     # exportação estática em dist/
 npm run preview   # prévia da exportação
 ```
 
-O código-fonte está no repositório privado `avilaops/avilaops.com`. O site atual é publicado em Cloudflare Pages pelo workflow `.github/workflows/cloudflare-pages.yml`, usando `dist/` e as versões textuais geradas no CI. Veja [a publicação Pages](cloudflare/README.md). `deploy:legacy-preview` e `scripts/deploy-caddy.py` pertencem aos fluxos legados e não atualizam a hospedagem atual.
+O código-fonte está no repositório privado `avilaops/avilaops.com`. O site atual é publicado em Cloudflare Pages pelo workflow `.github/workflows/cloudflare-pages.yml`, usando `dist/` e as versões textuais geradas no CI. Veja [a publicação Pages](cloudflare/README.md). O site fica somente no Cloudflare Pages: não há cópia nem deploy no servidor `applications`. `deploy:legacy-preview` é uma prévia separada e não atualiza a hospedagem atual.
 
 - Páginas e artigos: `src/content/pages/**/*.mdx`.
 - Esquema de conteúdo: `src/content.config.ts`.
@@ -33,13 +33,11 @@ Veja [a arquitetura do código](docs/architecture.md) para alterar componentes, 
 
 ## Reproduzir a migração
 
-Os snapshots `public/` e `reports/legacy-source/` são arquivos de recuperação, não a fonte editorial do site novo. Os assets usados pelo site em `static/` estão versionados para permitir builds a partir do clone. Para recuperar assets ausentes a partir das fontes preservadas:
+Os snapshots `public/` e `reports/legacy-source/` são arquivos de recuperação, não a fonte editorial do site novo. Os assets usados pelo site em `static/` estão versionados para permitir builds a partir do clone. As cópias antigas no servidor `applications` foram removidas em 01/12/2026; os snapshots versionados são a única fonte de recuperação.
 
 ```powershell
-python scripts/fetch-legacy.py       # leitura via SSH applications
 npm run migrate:collect             # BeautifulSoup 4 necessário
 npm run migrate:mdx                 # preserva MDX já existente
-python scripts/fetch-media.py       # apenas os assets ainda ausentes
 npm run build
 python scripts/verify-migration.py
 npm run test:design                 # Python Playwright + Chromium
@@ -48,6 +46,8 @@ npm run test:design                 # Python Playwright + Chromium
 Não use `migrate-mdx.mjs --force` depois de editar conteúdo: essa opção substitui os arquivos pelo snapshot. `reports/migration-inventory.json` registra a origem e a contagem; `reports/migration-validation.json` registra a cobertura e os links que precisam de revisão. Os scripts de migração leem produção; não publicam nem alteram o servidor.
 
 ## Histórico da migração estática anterior
+
+Em 01/12/2026 o domínio deixou de ter cópia no servidor `applications`: os releases em `/var/www`, o bloco do Caddy e os backups citados abaixo foram removidos. Os caminhos desta seção são apenas histórico.
 
 This project is the static replacement for the public Avila Ops website.
 Since 2026-11-07, `avilaops.com` is served independently from the CMS by Caddy

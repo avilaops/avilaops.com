@@ -21,3 +21,6 @@ __pycache__/
 out/
 pages-dist/
 .wrangler/
+
+# Shared build directories are links, so ignore both files and directories.
+/dist

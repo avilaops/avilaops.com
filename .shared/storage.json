@@ -1,0 +1,11 @@
+{
+  "id": "websites/avilaops.com",
+  "repositoriesRoot": "../..",
+  "projects": {
+    ".": {
+      "outputs": [
+        "dist"
+      ]
+    }
+  }
+}

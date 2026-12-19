@@ -7,6 +7,7 @@ export interface ContentPage {
     heading: string;
     description: string;
     language?: string;
+    published?: string;
   };
 }
 
@@ -61,6 +62,17 @@ export function createLibraryIndex(
         page.data.kind === 'article' &&
         (page.data.language ?? 'pt-BR') === language,
     )
+    .sort((a, b) => {
+      const date = (value?: string) => {
+        const timestamp = Date.parse(value ?? '');
+        return Number.isFinite(timestamp) ? timestamp : Number.NEGATIVE_INFINITY;
+      };
+      const first = date(a.data.published);
+      const second = date(b.data.published);
+      if (first !== second) return first > second ? -1 : 1;
+      return a.data.heading.localeCompare(b.data.heading, language) ||
+        a.data.path.localeCompare(b.data.path);
+    })
     .map(({ data }) => ({
       path: data.path,
       title: data.heading,

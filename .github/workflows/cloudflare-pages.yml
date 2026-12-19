@@ -43,6 +43,68 @@ jobs:
         run: node .publicacao-texto/bin/publicar-texto.mjs --diretorio dist --origem https://avilaops.com
       - name: Generate public agent discovery
         run: node .publicacao-texto/bin/publicar-descoberta.mjs --diretorio dist --origem https://avilaops.com
+      - name: Validate public SEO and text publication
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync, existsSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { parse } from './.publicacao-texto/node_modules/parse5/dist/index.js';
+          import { regrasRobots, noindexNosCabecalhos } from './.publicacao-texto/js/arquivos.mjs';
+
+          const origin = 'https://avilaops.com';
+          const read = (file) => readFileSync(join('dist', file), 'utf8');
+          const rules = regrasRobots(read('_headers'));
+          const manifest = JSON.parse(read('publicacao-texto.json'));
+          const llms = read('llms.txt');
+          assert.equal(read('robots.txt'), readFileSync('static/robots.txt', 'utf8'), 'robots.txt foi alterado durante o deploy');
+          assert.ok(manifest.paginas.length, 'Nenhuma pagina de texto gerada');
+
+          for (const page of manifest.paginas) {
+            for (const route of [page.md, page.mdx]) {
+              const url = new URL(route, origin);
+              assert.equal(url.origin, origin);
+              assert.ok(existsSync(join('dist', decodeURIComponent(url.pathname.slice(1)))), 'Texto ausente: ' + route);
+              assert.ok(noindexNosCabecalhos(rules, url.href), 'Versao textual sem noindex: ' + route);
+            }
+            assert.ok(llms.includes(new URL(page.md, origin).href), 'Markdown ausente do llms.txt: ' + page.md);
+          }
+
+          const sitemap = read('sitemap.xml');
+          const publicUrls = new Set();
+          for (const name of ['sitemap-paginas', 'sitemap-posts', 'sitemap-categorias', 'sitemap-imagens']) {
+            assert.ok(sitemap.includes(origin + '/' + name + '.xml'), 'Sitemap ausente do indice: ' + name);
+            const xml = read(name + '.xml');
+            for (const match of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)) {
+              publicUrls.add(match[1].replaceAll('&amp;', '&'));
+            }
+          }
+          assert.ok(publicUrls.size, 'Sitemaps publicos vazios');
+          for (const address of publicUrls) {
+            const url = new URL(address);
+            assert.equal(url.origin, origin);
+            assert.ok(!noindexNosCabecalhos(rules, url.href), 'Noindex HTTP em URL publica: ' + address);
+            const route = decodeURIComponent(url.pathname.slice(1));
+            const candidates = [join(route, 'index.html'), route.replace(/\/$/, '') + '.html', route];
+            const file = candidates.find((candidate) => candidate.endsWith('.html') && existsSync(join('dist', candidate)));
+            assert.ok(file, 'HTML publico ausente: ' + address);
+            const doc = parse(read(file));
+            const visit = (node) => {
+              if (node.tagName === 'meta') {
+                const attrs = Object.fromEntries((node.attrs || []).map(({ name, value }) => [name, value]));
+                if (['robots', 'googlebot', 'bingbot'].includes((attrs.name || '').toLowerCase())) {
+                  assert.ok(!/\b(?:noindex|none)\b/i.test(attrs.content || ''), 'Meta noindex em URL publica: ' + address);
+                }
+              }
+              for (const child of node.childNodes || []) visit(child);
+            };
+            visit(doc);
+          }
+          for (const file of ['ai-catalog.json', '.well-known/ai-catalog.json', '.well-known/ard.json']) {
+            JSON.parse(read(file));
+          }
+          console.log('SEO validado: ' + publicUrls.size + ' URLs publicas, ' + manifest.paginas.length + ' paginas de texto.');
+          NODE
       - name: Publish Pages
         if: github.event_name != 'pull_request'
         env:

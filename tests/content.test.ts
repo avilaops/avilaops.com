@@ -48,3 +48,22 @@ test('relacionados excluem a própria página e páginas que não são artigos',
   assert.deepEqual(relatedArticles(pages, current, 1).map(p => p.data.path), ['/blog/b']);
   assert.deepEqual(relatedArticles(pages, current).map(p => p.data.path), ['/blog/b', '/blog/d']);
 });
+
+ test('biblioteca ordena por publicação, com desempate e datas ausentes no final, em ambos os idiomas', () => {
+  for (const language of ['pt-BR', 'en-US']) {
+    const dated = (path: string, published: string, modified = '') => {
+      const base = page(path);
+      return { ...base, data: { ...base.data, language, published, modified } };
+    };
+    const pages = [
+      dated('/a-antigo', '2026-01-01', '2026-12-31'),
+      dated('/z-novo', '2026-12-19T12:00:00Z'),
+      dated('/b-novo', '2026-12-19T12:00:00Z'),
+      dated('/sem-data', ''),
+      dated('/invalido', 'invalid'),
+    ];
+    const entries = createLibraryIndex(pages, language);
+    assert.deepEqual(entries.map(e => e.path), ['/b-novo', '/z-novo', '/a-antigo', '/invalido', '/sem-data']);
+    assert.deepEqual(filterLibrary(entries, '', 'Operação'), entries);
+  }
+});

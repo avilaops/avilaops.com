@@ -157,6 +157,11 @@ export const englishNavigationGroups = [
         description: 'From possibility to practice',
       },
       {
+        label: 'QR Code generator',
+        href: enHref('/ferramentas/gerador-qrcode/'),
+        description: 'Create and download free QR Codes',
+      },
+      {
         label: 'Glossary',
         href: enHref('/glossario/'),
         description: 'Technology in plain language',
@@ -185,6 +190,7 @@ export const englishFooterGroups = [
       { label: 'B2B library', href: enHref('/blog/') },
       { label: 'Comparisons', href: enHref('/comparativos/') },
       { label: 'Artificial intelligence', href: enHref('/guias/ia/') },
+      { label: 'QR Code generator', href: enHref('/ferramentas/gerador-qrcode/') },
       { label: 'Glossary', href: enHref('/glossario/') },
     ],
   },
@@ -257,6 +263,11 @@ export const navigationGroups = [
         description: 'Da possibilidade à prática',
       },
       {
+        label: 'Gerador de QR Code',
+        href: '/ferramentas/gerador-qrcode/',
+        description: 'Crie e baixe códigos grátis',
+      },
+      {
         label: 'Glossário',
         href: '/glossario/',
         description: 'Tecnologia em bom português',
@@ -286,6 +297,7 @@ export const footerGroups = [
       { label: 'Biblioteca B2B', href: '/blog/' },
       { label: 'Comparativos', href: '/comparativos/' },
       { label: 'Inteligência artificial', href: '/guias/ia/' },
+      { label: 'Gerador de QR Code', href: '/ferramentas/gerador-qrcode/' },
       { label: 'Glossário', href: '/glossario/' },
     ],
   },

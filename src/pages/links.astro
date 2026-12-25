@@ -1,0 +1,191 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight, Box, Mail, PanelsTopLeft, Users } from 'lucide-react';
+import SeoHead from '../components/layout/SeoHead.astro';
+import CookiePreferences from '../components/layout/CookiePreferences.astro';
+import { site } from '../data/site';
+import { whatsappContactHref } from '../lib/whatsapp';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/manrope';
+import '../styles/tokens.css';
+
+const page: CollectionEntry<'pages'>['data'] = {
+  path: '/links',
+  language: 'pt-BR',
+  translationOf: '',
+  title: 'Links | Avila Ops',
+  description:
+    'Acesse o ERP, o CRM e o Mail ou peça a criação da sua landing page.',
+  canonical: `${site.origin}/links/`,
+  image: '',
+  socialImage: '/og/brand-2026/home.jpg',
+  kind: 'landing',
+  category: '',
+  heading: site.name,
+  words: 0,
+  schemas: [],
+  author: 'Equipe Avila Ops',
+  published: '',
+  modified: '',
+};
+
+const apps = [
+  { name: 'ERP', href: 'https://erp.avilaops.com/', icon: Box, tone: 'blue' },
+  { name: 'CRM', href: 'https://crm.avilaops.com/', icon: Users, tone: 'red' },
+  { name: 'Mail', href: 'https://mail.avilaops.com/', icon: Mail, tone: 'yellow' },
+];
+const landingHref = whatsappContactHref(site.whatsapp, {
+  subject: 'uma landing page',
+});
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <SeoHead page={page} />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="/" aria-label="Avila Ops, página inicial">
+          <img src={site.logo} alt="" width="72" height="72" />
+        </a>
+        <h1>{site.name}</h1>
+        <p>Tecnologia que se adapta ao negócio.</p>
+      </header>
+      <nav aria-label="Links">
+        {apps.map(({ name, href, icon: Icon, tone }) => (
+          <a class:list={['link', tone]} href={href}>
+            <span class="icon"><Icon size={22} aria-hidden="true" /></span>
+            <span class="label">{name}</span>
+            <ArrowUpRight size={20} aria-hidden="true" />
+          </a>
+        ))}
+        <a
+          class="link primary"
+          href={landingHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-whatsapp-contact="project"
+        >
+          <span class="icon"><PanelsTopLeft size={22} aria-hidden="true" /></span>
+          <span class="label">Criação de landing page</span>
+          <ArrowUpRight size={20} aria-hidden="true" />
+        </a>
+      </nav>
+    </main>
+    <footer><CookiePreferences /></footer>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background: var(--soft);
+    color: var(--ink);
+    font-family: var(--font);
+  }
+  main {
+    width: min(100% - 40px, 440px);
+    margin: auto;
+    padding: 48px 0 32px;
+  }
+  header {
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  header a {
+    display: inline-block;
+    border-radius: 12px;
+  }
+  header img {
+    display: block;
+  }
+  h1 {
+    margin: 16px 0 6px;
+    font: 750 1.75rem/1.2 var(--display);
+    letter-spacing: -0.03em;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  nav {
+    display: grid;
+    gap: 12px;
+  }
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 12px 18px 12px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 1.0625rem;
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+  .link:hover {
+    border-color: var(--accent);
+  }
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .label {
+    flex: 1;
+  }
+  .icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: #fff;
+  }
+  .blue .icon {
+    background: var(--brand-blue);
+  }
+  .red .icon {
+    background: var(--brand-red);
+  }
+  .yellow .icon {
+    background: var(--brand-yellow);
+    color: var(--ink);
+  }
+  .primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .primary:hover {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+  }
+  .primary .icon {
+    background: #fff;
+    color: var(--accent);
+  }
+  footer {
+    padding-bottom: 20px;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link {
+      transition: none;
+    }
+  }
+</style>
